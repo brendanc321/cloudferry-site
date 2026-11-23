@@ -1,0 +1,43 @@
+:root{--bg:#0c0d0f;--panel:#15171a;--panel2:#1b1e22;--text:#eef1f3;--muted:#9aa6ad;--line:rgba(255,255,255,.08);--accent:#2ee3cc;--inv:#f4f5f6;--invtext:#0c0d0f}
+@media (prefers-color-scheme:light){:root{--bg:#f5f5f4;--panel:#ffffff;--panel2:#f0f1f2;--text:#111214;--muted:#5d676d;--line:rgba(0,0,0,.08);--accent:#0b9e92;--inv:#111214;--invtext:#ffffff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{font:0.88em ui-monospace,"SF Mono",Menlo,monospace;background:var(--panel2);padding:1px 6px}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.brand img{border-radius:6px}
+.nav nav a{color:var(--muted);margin-left:22px;font-size:15px}.nav nav a:hover{color:var(--text);text-decoration:none}
+main{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:72px 0 8px}
+.hero{text-align:center;padding-top:72px}
+.eyebrow{font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.035em;font-weight:900;margin:14px 0 18px}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.025em;font-weight:850;margin:0 0 26px}
+h3{font-size:19px;letter-spacing:-.01em;margin:0 0 8px}
+.lede{max-width:760px;margin:0 auto;color:var(--muted);font-size:20px}
+.lede strong{color:var(--text)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 12px}
+.btn{display:inline-block;padding:13px 22px;font-weight:700;color:var(--text);background:var(--panel2);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.btn.primary{background:var(--inv);color:var(--invtext)}
+.fine{color:var(--muted);font-size:14px}
+.shot{display:block;width:100%;height:auto;margin:40px auto 0;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.tile{background:var(--panel);padding:24px 24px 18px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.tile p{color:var(--muted);margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 34px}
+.list{padding-left:20px;color:var(--muted)}.list li{margin:6px 0}.list strong{color:var(--text)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left;color:var(--muted)}
+th:nth-child(2),td:nth-child(2){background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:700}
+details{background:var(--panel);margin:8px 0;padding:14px 20px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 2px}
+.closing{text-align:center;padding:96px 0 40px}
+.foot{max-width:1120px;margin:40px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:640px){.nav nav a{margin-left:12px;font-size:14px}.nav nav a:not(:last-child){display:none}.lede{font-size:18px}section{padding-top:56px}}

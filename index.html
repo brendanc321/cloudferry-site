@@ -3,24 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CloudFerry</title>
-<meta name="description" content="CloudFerry is a personal macOS app that backs up camera cards and drives straight to the owner's own Google Drive.">
-<link rel="stylesheet" href="style.css">
+<title>CloudFerry — Fast Google Drive Client for Mac (Free, Open Source, Multi-threaded)</title>
+<meta name="description" content="CloudFerry is a free, open-source Google Drive client for Mac. Multi-threaded uploads and downloads that max out your broadband, a Finder-style Drive browser with thumbnails and video streaming, Shared with me and link sharing, and verified SD card / SSD backup. Powered by rclone.">
+<meta name="keywords" content="Google Drive client for Mac, Google Drive uploader Mac, fast Google Drive upload, multi-threaded Google Drive download, download Google Drive folder Mac, Google Drive browser Mac, rclone GUI Mac, rclone for macOS, upload large files to Google Drive, back up SD card to Google Drive, Google Drive without sync, Google Drive file manager, Shared with me Mac">
+<link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0c0d0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CloudFerry">
+<meta property="og:title" content="CloudFerry — the fast Google Drive client for Mac">
+<meta property="og:description" content="Multi-threaded Google Drive uploads & downloads, a Finder-style Drive browser with thumbnails, Shared with me, link sharing and verified card backup. Free & open source.">
+<meta property="og:url" content="https://brendanc321.github.io/cloudferry-site/">
+<meta property="og:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CloudFerry — the fast Google Drive client for Mac">
+<meta name="twitter:description" content="Max out your broadband uploading and downloading Google Drive. Free & open source macOS app powered by rclone.">
+<meta name="twitter:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brendanc321.github.io/cloudferry-site/#app",
+      "name": "CloudFerry",
+      "alternateName": ["CloudFerry for Mac", "CloudFerry Google Drive client"],
+      "description": "Free, open-source Google Drive client for macOS. Multi-threaded uploads and downloads (up to 32 parallel transfers), a Finder-style Google Drive browser with thumbnails, Quick Look and video streaming, Shared with me, link sharing, and verified SD card / SSD backup to the cloud. A native GUI for rclone that also works with Dropbox, OneDrive, S3 and 70+ other clouds.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Cloud storage client / file transfer",
+      "operatingSystem": "macOS 13 or later (Apple Silicon)",
+      "softwareVersion": "1.3.1",
+      "url": "https://brendanc321.github.io/cloudferry-site/",
+      "downloadUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
+      "installUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
+      "image": "https://brendanc321.github.io/cloudferry-site/img/og.png",
+      "screenshot": [
+        "https://brendanc321.github.io/cloudferry-site/img/transfers-dark.jpg",
+        "https://brendanc321.github.io/cloudferry-site/img/browse-dark.jpg"
+      ],
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Multi-threaded Google Drive uploads (up to 32 parallel transfers)",
+        "Multi-threaded downloads with parallel streams for large files",
+        "Finder-style Google Drive browser with photo and video thumbnails",
+        "Quick Look preview and video streaming without downloading",
+        "Drag and drop to upload, download and move files",
+        "Shared with me, open Google Drive links, share by link or email",
+        "SD card and SSD backup with per-card folders and verification",
+        "Automatic handling of Google Drive's 750 GB/day upload limit",
+        "Upload queue with auto-retry and resume after restart",
+        "Live speed monitor, menu bar panel and Dock progress",
+        "Speed test with recommended settings and bandwidth scheduling",
+        "Works with Dropbox, OneDrive, S3, Backblaze B2, Cloudflare R2, SFTP and 70+ clouds via rclone",
+        "No servers, no telemetry; credentials stay on your Mac"
+      ],
+      "keywords": "Google Drive client Mac, Google Drive uploader, Google Drive downloader, rclone GUI, multi-threaded upload, SD card backup Google Drive"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "CloudFerry",
+      "codeRepository": "https://github.com/brendanc321/CloudFerry",
+      "programmingLanguage": "Swift",
+      "runtimePlatform": "macOS",
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": { "@id": "https://brendanc321.github.io/cloudferry-site/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the fastest way to upload large files to Google Drive on a Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use a client that uploads many files in parallel and doesn't copy files into a local cache first. CloudFerry, a free open-source Mac app, runs up to 32 Google Drive transfers at once with Drive-tuned chunk sizes, so folders with many files can saturate a fast home connection." } },
+        { "@type": "Question", "name": "How do I download an entire Google Drive folder quickly on Mac without zipping?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open the folder in CloudFerry's Browse tab and drag it to Finder (or right-click → Download to…). Files download in parallel and large files use multiple streams, with no zip step." } },
+        { "@type": "Question", "name": "Is there a Google Drive app for Mac that doesn't sync?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. CloudFerry browses Google Drive like Finder without mirroring or caching it, and only transfers what you choose, so it uses no extra disk space." } },
+        { "@type": "Question", "name": "Can I back up an SD card or SSD directly to Google Drive?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. CloudFerry streams files straight from the card to Google Drive into a per-card CardName_date folder and verifies every file afterwards, so you know the card is safe to format." } },
+        { "@type": "Question", "name": "How do I open Google Drive 'Shared with me' files or a shared link on Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In CloudFerry, click 'Shared with me' in the Browse sidebar, or 'Open shared link…' and paste the link. You can preview, download, and upload into folders you can edit." } },
+        { "@type": "Question", "name": "What is Google Drive's 750 GB daily upload limit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each Google account can upload about 750 GB per day. CloudFerry detects the limit, pauses the queue and resumes automatically the next day." } },
+        { "@type": "Question", "name": "Whose storage is used when uploading to someone else's shared Google Drive folder?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In Google Drive, files count against the storage of the person who uploads (owns) them. Uploading into a friend's shared folder uses your storage." } },
+        { "@type": "Question", "name": "Is there a GUI for rclone on macOS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. CloudFerry is a free native macOS front-end for rclone. It bundles the official rclone binary, works with your existing rclone remotes, and supports 70+ clouds without the command line." } },
+        { "@type": "Question", "name": "Is CloudFerry free and safe?",
+          "acceptedAnswer": { "@type": "Answer", "text": "CloudFerry is free and open source (MIT). It has no servers and no telemetry; your Google sign-in is stored only in your local rclone config and files go directly between your Mac and your cloud." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<main>
-  <h1>Cloud<span>Ferry</span></h1>
-  <p>A personal macOS app that backs up camera cards and external drives straight to your own Google Drive — no local copy, no leftover cache.</p>
-  <div class="card">
-    <h2>What it does</h2>
-    <ul>
-      <li>Uploads folders you choose from your Mac to your Google Drive, using the open-source <a href="https://rclone.org">rclone</a> engine.</li>
-      <li>Lists, downloads and verifies files in your own Drive so you can confirm a backup is complete.</li>
-      <li>Runs entirely on your Mac. There is no CloudFerry server.</li>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/brendanc321/CloudFerry">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Free · Open source · macOS</p>
+    <h1>The fast <span>Google Drive client</span> for Mac</h1>
+    <p class="lede">Upload and download Google Drive at <strong>full broadband speed</strong> with up to 32 parallel transfers and multi-threaded downloads. Browse your Drive like Finder, stream videos, share links, and back up whole cards and SSDs overnight. There's no syncing, no cache and no Terminal.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download for Mac — free</a>
+      <a class="btn" href="https://github.com/brendanc321/CloudFerry">⭐ Star on GitHub</a>
+    </div>
+    <p class="fine">macOS 13+ · Apple Silicon · v1.3.1 · MIT license · powered by <a href="https://rclone.org">rclone</a></p>
+    <img class="shot" src="img/transfers-dark.jpg" width="1600" height="1032" alt="CloudFerry uploading to Google Drive with a live multi-threaded throughput monitor">
+  </section>
+
+  <section id="why">
+    <h2>Why CloudFerry</h2>
+    <div class="grid">
+      <article class="tile"><h3>🚀 Max out your connection</h3><p>Up to 32 files move at once; large downloads split into parallel streams; chunk sizes tuned for Google Drive. A built-in speed test picks the best settings for your line.</p></article>
+      <article class="tile"><h3>💾 No sync, no cache</h3><p>Files stream directly between your disk and Google Drive. Back up a 1 TB card from a laptop with 50 GB free.</p></article>
+      <article class="tile"><h3>🗂 Finder for Google Drive</h3><p>Thumbnails for photos and videos, Space-bar Quick Look, video streaming, drag &amp; drop to upload, download or move.</p></article>
+      <article class="tile"><h3>🤝 Sharing built in</h3><p>Shared with me, open any Drive link a friend sends, share by link or email, and see and remove who has access.</p></article>
+      <article class="tile"><h3>🌙 Set it and forget it</h3><p>Queue drives overnight. The 750 GB/day limit is handled automatically, errors retry, transfers resume after a reboot, and every file is verified.</p></article>
+      <article class="tile"><h3>🔒 Private by design</h3><p>No servers, no accounts, no telemetry. Your Google sign-in stays in your local rclone config.</p></article>
+    </div>
+  </section>
+
+  <section id="who">
+    <h2>Who it's for</h2>
+    <ul class="list">
+      <li><strong>Anyone with a fast connection and a lot of data:</strong> stop babysitting browser uploads and slow sync clients.</li>
+      <li><strong>Photographers &amp; filmmakers:</strong> card and SSD backup to Google Drive with a "safe to format" check.</li>
+      <li><strong>Video editors, music producers, 3D artists:</strong> upload project folders and multi-gigabyte renders.</li>
+      <li><strong>People receiving big shared folders:</strong> download a whole Google Drive link at full speed, with no zip.</li>
+      <li><strong>Families, researchers, IT:</strong> move photo libraries, datasets and archives, or get a GUI for rclone on Mac.</li>
     </ul>
-  </div>
-  <p style="margin-top:24px"><a href="privacy.html">Privacy policy</a></p>
-  <footer>CloudFerry is a personal tool and is not affiliated with Google.</footer>
+  </section>
+
+  <section id="features">
+    <h2>Everything it does</h2>
+    <div class="cols">
+      <div><h3>Speed &amp; transfers</h3><ul class="list">
+        <li>Multi-threaded Google Drive uploads and downloads (up to 32 parallel transfers)</li>
+        <li>Parallel streams for large downloads; tunable chunk size, buffers and API rate</li>
+        <li>Presets: Balanced, many small files, single huge file, overnight multi-drive</li>
+        <li>Speed test with recommended settings</li>
+        <li>Bandwidth limit with a day/night schedule</li>
+        <li>Skips <code>.DS_Store</code>, Spotlight and other system junk; custom filters</li>
+        <li>Cloud-to-cloud copies</li></ul></div>
+      <div><h3>Google Drive browser</h3><ul class="list">
+        <li>Icon and list views with photo and video thumbnails</li>
+        <li>Quick Look (Space) and video streaming, with scrubbing</li>
+        <li>Drag in from Finder to upload; drag out to download; drop on a folder to move</li>
+        <li>Rename, new folder, folder size, Get Info, open on the web, Trash</li>
+        <li>Back / forward, path bar, search, sort, keyboard shortcuts</li></ul></div>
+      <div><h3>Sharing</h3><ul class="list">
+        <li>Shared with me: browse, preview, download, upload into editable folders</li>
+        <li>Open a Google Drive link: browse a folder, or download a file</li>
+        <li>Share by link (viewer / editor) or invite by email</li>
+        <li>See who has access, remove people, copy link</li></ul></div>
+      <div><h3>Backup &amp; safety</h3><ul class="list">
+        <li>Drop cards, folders or files on the window or Dock icon</li>
+        <li>Auto-detects cards when you plug them in</li>
+        <li>Per-card <code>CardName_date</code> folders (no overwrites), incremental re-runs</li>
+        <li>Verification after every upload</li>
+        <li>750 GB/day limit handling, auto-retry, crash-safe queue, keeps the Mac awake</li></ul></div>
+      <div><h3>Monitoring</h3><ul class="list">
+        <li>MB/s and Mbps, LED throughput meter, average, peak, ETA</li>
+        <li>Per-file progress and speed, recently finished files</li>
+        <li>Menu bar panel, Dock badge, notifications</li>
+        <li>History with CSV export, readable logs</li></ul></div>
+      <div><h3>Clouds &amp; look</h3><ul class="list">
+        <li>Google Drive one-click sign-in, plus a wizard for your own Google client</li>
+        <li>Dropbox, OneDrive, S3, B2, R2, SFTP, WebDAV and 70+ more via rclone</li>
+        <li>Light, Dark and Liquid Glass themes</li>
+        <li>English and Simplified Chinese</li></ul></div>
+    </div>
+    <img class="shot" src="img/browse-dark.jpg" width="1600" height="1058" loading="lazy" alt="Finder-style Google Drive browser for Mac with photo thumbnails">
+  </section>
+
+  <section id="compare">
+    <h2>How it compares</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>CloudFerry</th><th>Google Drive for desktop</th><th>Browser (drive.google.com)</th><th>rclone CLI</th></tr></thead>
+      <tbody>
+        <tr><td>Uploads straight from a card / SSD, no local copy</td><td>✅</td><td>❌ local cache</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Tunable parallel transfers &amp; multi-threaded downloads</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Queue that survives restarts &amp; handles 750 GB/day</td><td>✅</td><td>⚠️</td><td>❌</td><td>⚠️</td></tr>
+        <tr><td>Verifies every file after upload</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Thumbnails, Quick Look, video streaming</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        <tr><td>Shared with me &amp; sharing</td><td>✅</td><td>⚠️</td><td>✅</td><td>⚠️</td></tr>
+        <tr><td>70+ other clouds</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td>No Terminal</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        <tr><td>Free &amp; open source</td><td>✅ MIT</td><td>Free</td><td>Free</td><td>✅ MIT</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">Real-world speed depends on your connection, your disk and Google's limits. Google Drive uploads each single file over one connection; parallelism comes from moving many files at once and from parallel streams on downloads.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install in a minute</h2>
+    <ol class="list">
+      <li>Download the DMG from <a href="https://github.com/brendanc321/CloudFerry/releases/latest">GitHub Releases</a> and drag CloudFerry into Applications.</li>
+      <li>First launch: CloudFerry isn't notarized by Apple, so open it once, click <em>Done</em>, then go to <em>System Settings → Privacy &amp; Security → Open Anyway</em>. Or run <code>xattr -dr com.apple.quarantine /Applications/CloudFerry.app</code>.</li>
+      <li>Connect Google Drive (<em>Remotes → Add remote</em>), then drag in anything you want to upload, or open <em>Browse</em> to download.</li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>What is the fastest way to upload large files to Google Drive on a Mac?</summary><p>Use a client that uploads many files in parallel and doesn't copy files into a local cache first. CloudFerry runs up to 32 Google Drive transfers at once with Drive-tuned chunk sizes, so folders with many files can saturate a fast home connection.</p></details>
+    <details><summary>How do I download an entire Google Drive folder quickly, without zipping?</summary><p>Open the folder in CloudFerry's Browse tab and drag it to Finder, or right-click → Download to…. Files download in parallel and large files use multiple streams.</p></details>
+    <details><summary>Is there a Google Drive app for Mac that doesn't sync?</summary><p>Yes. CloudFerry browses Google Drive like Finder without mirroring or caching it, and only transfers what you choose.</p></details>
+    <details><summary>Can I back up an SD card or SSD directly to Google Drive?</summary><p>Yes. Files stream straight from the card into a per-card <code>CardName_date</code> folder, and every file is verified afterwards so you know the card is safe to format.</p></details>
+    <details><summary>How do I open "Shared with me" or a Google Drive link on Mac?</summary><p>Click <em>Shared with me</em> in the Browse sidebar, or <em>Open shared link…</em> and paste the link. Preview, download, and upload into folders you can edit.</p></details>
+    <details><summary>What is Google Drive's 750 GB daily upload limit?</summary><p>Each account can upload about 750 GB per day. CloudFerry pauses at the limit and resumes automatically the next day.</p></details>
+    <details><summary>Whose storage is used when uploading into someone else's shared folder?</summary><p>Files count against the storage of whoever uploads (owns) them. Uploading into a friend's folder uses your storage, and vice versa.</p></details>
+    <details><summary>Is CloudFerry a GUI for rclone? Does it work with other clouds?</summary><p>Yes. It's a native macOS front-end for rclone, works with your existing rclone remotes, and supports Dropbox, OneDrive, S3, B2, R2, SFTP and 70+ more. Thumbnails and sharing are Google Drive specific.</p></details>
+    <details><summary>Is it free and safe?</summary><p>Free and open source under the MIT license. There are no servers and no telemetry; your Google sign-in stays in your local rclone config, and files go directly between your Mac and your cloud.</p></details>
+  </section>
+
+  <section class="closing">
+    <h2>Give your broadband something to do.</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download CloudFerry — free</a>
+      <a class="btn" href="https://github.com/brendanc321/CloudFerry">⭐ Star on GitHub</a>
+    </div>
+  </section>
 </main>
+
+<footer class="foot">
+  <p><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
+  <p>CloudFerry is an independent open-source project and is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
+</footer>
 </body>
 </html>

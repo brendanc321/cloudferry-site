@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brendanc321.github.io/cloudferry-site/sitemap.xml

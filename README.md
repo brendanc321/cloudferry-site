@@ -1,6 +1,6 @@
 # cloudferry-site
 
-Homepage and privacy policy for CloudFerry's Google OAuth consent screen, served with GitHub Pages:
+Website for [CloudFerry](https://github.com/brendanc321/CloudFerry), the fast, free and open-source Google Drive client for Mac.
 
-- https://brendanc321.github.io/cloudferry-site/
-- https://brendanc321.github.io/cloudferry-site/privacy.html
+- Home: https://brendanc321.github.io/cloudferry-site/
+- Privacy policy: https://brendanc321.github.io/cloudferry-site/privacy.html
