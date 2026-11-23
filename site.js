@@ -227,3 +227,24 @@
     go.disabled = false;
   });
 })();
+
+// ---------- Heartbeat vs flat-line chart (illustration) ----------
+(() => {
+  const jag = document.getElementById('jag'), flat = document.getElementById('flat');
+  if (!jag || !flat) return;
+  const W = 600, H = 300, top = 40; // y=40 is "your line"
+  const y = (frac) => H - 10 - (H - 10 - top) * frac;
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  // website / app: bursts per file, gaps while each file is confirmed
+  let d = `M0 ${y(0.05)}`;
+  for (let x = 0; x <= W; x += 12) {
+    const burst = 0.25 + rnd() * 0.45;          // 25–70% of the line during a file
+    d += ` L${x + 4} ${y(burst)} L${x + 8} ${y(burst * (0.6 + rnd() * 0.3))} L${x + 12} ${y(0.04 + rnd() * 0.12)}`;
+  }
+  jag.setAttribute('d', d);
+  // CloudFerry: ramps up, then stays near the top
+  let f = `M0 ${y(0.05)} C 30 ${y(0.05)}, 40 ${y(0.9)}, 70 ${y(0.9)}`;
+  for (let x = 80; x <= W; x += 20) f += ` L${x} ${y(0.88 + rnd() * 0.07)}`;
+  flat.setAttribute('d', f);
+  for (const p of [jag, flat]) p.setAttribute('pathLength', '1');
+})();

@@ -224,3 +224,28 @@ details p{color:var(--muted);margin:10px 0 2px}
 .est li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 .est li b{color:var(--text);font-family:ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap}
 @media (max-width:900px){.sc{grid-template-columns:1fr}.cmp{grid-template-columns:90px 1fr 80px}}
+
+/* pain cards v2: two big lived-in pains + three smaller */
+.pains.big2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.pains.small3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:14px}
+.hero-pain{padding:30px 30px 26px}
+.hero-pain .pain-q{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin-bottom:14px}
+.hero-pain p{font-size:16.5px}
+.hero-pain p b,.hero-pain p i{color:var(--text)}
+@media (max-width:520px){.pains.big2{grid-template-columns:1fr}.hero-pain .pain-q{font-size:20px}}
+
+/* heartbeat vs flat-line chart */
+.chart-head{display:flex;justify-content:space-between;margin-bottom:12px}
+.chart{width:100%;height:250px;display:block;overflow:visible}
+.chart .cap{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;opacity:.6}
+.chart .cap-t{fill:var(--muted);font:600 12px ui-monospace,"SF Mono",Menlo,monospace}
+.chart path{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.chart .jag{stroke:var(--bad);opacity:.85}
+.chart .flat{stroke:var(--accent);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}
+.demo-chart path{stroke-dasharray:1;stroke-dashoffset:1}
+.demo-chart.run .jag{animation:draw 3.2s ease-out forwards}
+.demo-chart.run .flat{animation:draw 3.2s ease-out .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;gap:22px;margin-top:12px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:8px}
+.lg-jag{background:var(--bad)}.lg-flat{background:var(--accent)}

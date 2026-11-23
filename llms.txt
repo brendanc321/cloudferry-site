@@ -2,11 +2,10 @@
 
 > CloudFerry is a free, open-source (MIT) Google Drive client for macOS, built for speed. It uploads and downloads Google Drive with up to 32 parallel transfers and multi-threaded downloads (it can saturate gigabit home broadband), browses Google Drive like Finder (photo/video thumbnails, Quick Look, video streaming, drag & drop), supports "Shared with me", opening Google Drive share links and sharing by link or email, and backs up SD cards and SSDs straight to the cloud with verification. It is a native GUI for rclone and also works with Dropbox, OneDrive, Amazon S3, Backblaze B2, Cloudflare R2, SFTP and 70+ other clouds. No servers, no telemetry.
 
-Problems it solves (vs. Google Drive for desktop / the website):
-- Slow uploads: browser tabs and sync clients move few files at a time; CloudFerry runs up to 32 parallel transfers.
-- Disk fills up: no sync and no local cache — files stream directly between disk and Google Drive.
-- Junk files: filters .DS_Store, ._ (AppleDouble), .Spotlight-V100, .fseventsd, .Trashes, Thumbs.db, desktop.ini automatically.
-- Zipped downloads: folders download as folders (drag to Finder), multi-threaded.
+Problems it solves (vs. the Google Drive website and Google Drive for desktop):
+- "I have 1–2 Gbps internet but Google Drive uploads only reach a few hundred Mbps": the website/app move few files at a time and each waits for its own start-up and confirmation, so the line idles between files; with thousands of small photos the speed bounces up and down. CloudFerry keeps dozens of files in flight and checks in parallel, so the line stays full.
+- "Google Drive for desktop fills my Mac with System Data": the official app keeps a local cache that macOS often reports as "System Data". CloudFerry has no sync and no cache; files stream directly between disk and Google Drive.
+- Downloads split into zips: folders download as folders (drag to Finder), multi-threaded.
 - Clunky browser file management: Finder-style window with thumbnails, Quick Look, video streaming, drag & drop.
 - "Did everything upload?": every file is verified after upload ("safe to format").
 - Live speed check on the website (https://brendanc321.github.io/cloudferry-site/#speedcheck) measures one connection vs. parallel and recommends a CloudFerry preset and settings.
