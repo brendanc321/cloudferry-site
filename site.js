@@ -200,7 +200,7 @@
     $('rPreset').textContent = a.preset;
     $('rSettings').innerHTML = a.settings.map((x) => `<li>${x}</li>`).join('');
     $('rEst').innerHTML = a.est.map(([k2, v]) => `<li><span>${k2}</span><b>${v}</b></li>`).join('');
-    $('rNote').textContent = a.note + ' Estimates are based on your connection to Cloudflare’s servers; real Google Drive speed also depends on Google and your disk. CloudFerry’s built-in Speed test measures your real Drive speed.';
+    $('rNote').textContent = a.note + ' Estimates are based on your connection to Cloudflare’s servers; real Google Drive speed also depends on Google and your disk, and browsers often under-read very fast uploads. CloudFerry’s built-in Speed test measures your real Drive speed.';
   }
 
   go.addEventListener('click', async () => {
