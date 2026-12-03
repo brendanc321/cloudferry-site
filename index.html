@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CloudFerry — Fast Google Drive App for Mac | Full-Speed Upload &amp; Download, Finder-Style</title>
 <meta name="description" content="Gigabit internet but Google Drive uploads stuck at a few hundred Mbps? Mac full of Google Drive “System Data”? CloudFerry keeps your connection maxed out — even with thousands of photos — leaves no cache on your Mac, and lets you manage Google Drive like Finder. Free and open source.">
-<meta name="keywords" content="Google Drive upload slow gigabit, Google Drive System Data Mac, Google Drive for desktop taking up space, Google Drive app for Mac, Google Drive slow upload Mac, Google Drive for desktop alternative, Google Drive taking up space Mac, Google Drive .DS_Store files, Google Drive download split into zip, fast Google Drive upload, multi-threaded Google Drive download, Google Drive like Finder, Google Drive file manager Mac, rclone GUI Mac, back up SD card to Google Drive">
+<meta name="keywords" content="Google Drive upload slow gigabit, Google Drive System Data Mac, Google Drive for desktop taking up space, Google Drive app for Mac, Google Drive slow upload Mac, Google Drive for desktop alternative, Google Drive taking up space Mac, Google Drive .DS_Store files, Google Drive download split into zip, fast Google Drive upload, multi-threaded Google Drive download, Google Drive like Finder, Google Drive file manager Mac, rclone GUI Mac, back up SD card to Google Drive, back up camera card to Google Drive, organize footage by shoot and camera, Google Drive folder size Mac">
 <link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -35,11 +35,11 @@
         "CloudFerry for Mac",
         "CloudFerry Google Drive app"
       ],
-      "description": "Free, open-source Google Drive app for macOS. Uploads and downloads Google Drive at full speed with up to 32 parallel transfers and multi-threaded downloads, filters macOS junk files (.DS_Store, ._ files, .Spotlight-V100), uses no sync cache, and manages Google Drive like Finder with thumbnails, Quick Look, video streaming, drag and drop, Shared with me and link sharing. Also backs up SD cards and SSDs with verification. A native GUI for rclone that works with 70+ clouds.",
+      "description": "Free, open-source Google Drive app for macOS. Uploads and downloads Google Drive at full speed with up to 32 parallel transfers and multi-threaded downloads, filters macOS junk files (.DS_Store, ._ files, .Spotlight-V100), uses no sync cache, and manages Google Drive like Finder with thumbnails, Quick Look, video streaming, drag and drop, automatic folder sizes, Shared with me and link sharing. Backs up camera cards and SSDs straight to Google Drive into folders named by shoot date, project and camera, can back up only the clips you choose, shows 'safe to format' only after a check of the whole card passes, and resumes a pulled card when it is plugged back in. Guided first-run Google Drive setup. A native GUI for rclone that works with 70+ clouds.",
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Cloud storage client / file transfer",
       "operatingSystem": "macOS 13 or later (Apple Silicon)",
-      "softwareVersion": "1.3.2",
+      "softwareVersion": "1.4.0",
       "url": "https://brendanc321.github.io/cloudferry-site/",
       "downloadUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
       "installUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
@@ -61,11 +61,19 @@
         "No sync, no cache, no 'System Data': files stream directly between disk and Google Drive",
         "Filters macOS junk files (.DS_Store, ._ AppleDouble files, .Spotlight-V100, .fseventsd, .Trashes)",
         "Finder-style Google Drive browser with photo and video thumbnails",
+        "Automatic folder sizes while browsing, remembered between launches",
         "Quick Look preview and video streaming without downloading",
         "Drag and drop to upload, download and move files",
         "Shared with me, open Google Drive links, share by link or email",
-        "SD card and SSD backup with per-card folders and verification",
-        "Automatic handling of Google Drive's 750 GB/day upload limit",
+        "Camera card backup named by shoot: date, project, sub-shoot and camera; a second card from the same camera goes into Card 2",
+        "Back up a whole card or only chosen clips, by type, shooting day or folder; sidecar and card index files come along, and many multi-file recordings stay together",
+        "'Safe to format' only after a check that covered the whole card has passed",
+        "A pulled card waits and resumes when it is plugged back in, without re-sending finished files",
+        "'All done' summary with one notification per queue and a finish-time forecast",
+        "Plain-language errors, each with one fix button; live speed limit menu",
+        "Tracks Google Drive's ~750 GB/day upload limit per Drive over a rolling 24 hours; pauses and resumes automatically",
+        "Guided first-run Google Drive setup: Quick start, or your own free Google key with a step-by-step checklist",
+        "Check for Updates: one anonymous request to GitHub; never downloads or installs anything by itself",
         "Native Mac app: menu bar panel, Dock progress, Liquid Glass themes",
         "Works with Dropbox, OneDrive, S3, Backblaze B2, Cloudflare R2, SFTP and 70+ clouds via rclone"
       ],
@@ -130,7 +138,7 @@
           "name": "Can I use Google Drive like Finder on my Mac?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CloudFerry gives you a Finder-style window for Google Drive: icon and list views with thumbnails, Quick Look with the Space bar, video streaming, path bar, search, and drag and drop to upload, download and move. It is an app window, not a mounted disk, and it doesn't sync."
+            "text": "CloudFerry gives you a Finder-style window for Google Drive: icon and list views with thumbnails, Quick Look with the Space bar, video streaming, path bar, search, automatic folder sizes, and drag and drop to upload, download and move. It is an app window, not a mounted disk, and it doesn't sync."
           }
         },
         {
@@ -138,7 +146,23 @@
           "name": "Can I back up an SD card or SSD directly to Google Drive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. CloudFerry streams files straight from the card into a per-card folder and verifies every file afterwards, so you know the card is safe to format."
+            "text": "Yes. Insert a camera card and CloudFerry asks what you shot: the date (read from the clips), the project, an optional sub-shoot and the camera. Files stream straight from the card into a folder named after the shoot, such as '2026.12.02 Harbour Doc/Cam A', with the card's own folder structure kept underneath. A second card from the same camera goes into 'Card 2'. Afterwards every file is checked against the cloud copy, and 'safe to format' only appears when the whole card was uploaded and the check passed. Prefer the old 'CardName_date' folders? Pick the Classic layout in Settings → Card backups. Other drives, like an SSD, can be backed up from their row on the Transfers page or by dragging them onto the window."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I back up only some clips from a camera card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In CloudFerry's Back up cards window, choose 'Choose…' instead of 'Whole card' and tick clips by type, by shooting day or by folder. Sidecar files (such as Sony XML and thumbnails) and the card's index files come along automatically. A partial backup is marked 'Partly backed up' and is never shown as safe to format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I pull the card out in the middle of an upload?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The task waits for that exact card and shows 'Insert card' with the card's size and when it was last seen. Plug it back in, even if macOS mounts it somewhere else, and it resumes: files that already finished are not sent again, and a file that was cut off part-way starts over. A different card with the same name is never uploaded by mistake."
           }
         },
         {
@@ -146,7 +170,23 @@
           "name": "What is Google Drive's 750 GB daily upload limit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each Google account can upload about 750 GB per day. CloudFerry detects the limit, pauses the queue and resumes automatically the next day."
+            "text": "Each Google account can upload about 750 GB per day. CloudFerry keeps a running total of the last 24 hours for each Google Drive, pauses uploads to that Drive when it reaches the limit and resumes them automatically. Downloads are not paused."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Google Cloud account or my own API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The first time you open CloudFerry, a short setup connects Google Drive. Quick start signs in with rclone's shared key in about a minute. For big or daily backups, your own free Google key is recommended (about 5 minutes, once), because the shared key is used by many apps at once and Google throttles it. CloudFerry includes a step-by-step checklist, and the website has a setup guide at https://brendanc321.github.io/cloudferry-site/setup-google.html."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update CloudFerry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose CloudFerry → Check for Updates… (also in the menu bar menu and ⌘K). It sends one anonymous request to GitHub and, if a newer version exists, shows what's new with a button that opens the GitHub download page. CloudFerry never downloads or installs anything by itself. A weekly automatic check is available and is off by default."
           }
         },
         {
@@ -154,7 +194,7 @@
           "name": "Is CloudFerry free and safe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CloudFerry is free and open source (MIT). It has no servers and no telemetry; your Google sign-in is stored only in your local rclone config, and files go directly between your Mac and your cloud."
+            "text": "CloudFerry is free and open source (MIT). It has no servers and no telemetry; your Google sign-in is stored only in your local rclone config, and files go directly between your Mac and your cloud. Check for Updates sends one anonymous request to GitHub, only when you ask or if you turn on the weekly check."
           }
         }
       ]
@@ -167,9 +207,11 @@
 <header class="nav">
   <a class="brand" href="#top"><img src="img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
   <nav>
-    <a href="#problems">Why</a>
-    <a href="#finder">Finder for Drive</a>
+    <a class="nav-opt" href="#problems">Why</a>
+    <a class="nav-opt" href="#finder">Finder for Drive</a>
+    <a href="#cards">Card backup</a>
     <a href="#features">Features</a>
+    <a href="setup-google.html">Setup guide</a>
     <a href="#faq">FAQ</a>
     <a class="nav-cta" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download</a>
   </nav>
@@ -180,6 +222,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
+    <p class="new14-wrap reveal"><a class="new14" href="#cards"><span class="pill">New in 1.4</span>Name your shoots, pick clips, see folder sizes →</a></p>
     <p class="eyebrow reveal">The Google Drive app your Mac deserves</p>
     <h1 class="reveal">Google Drive at <span class="grad">full speed</span>.<br>Built for Mac.</h1>
     <p class="lede reveal">Your internet is fast. Your Mac is fast. So why does Google Drive crawl along at a fraction of both — and why is your disk full of mystery “System Data”? <strong>CloudFerry keeps your connection maxed out, even with thousands of photos, leaves nothing behind on your Mac, and lets you manage Google Drive like Finder.</strong></p>
@@ -226,12 +269,27 @@
       <article class="pain reveal">
         <div class="pain-q">🖱 “Managing files in a browser tab is painful.”</div>
         <p>No Quick Look, no real drag &amp; drop between folders, no idea how big a folder is.</p>
-        <div class="fix">→ <b>A Finder-style window for Google Drive</b>, with thumbnails, Space-bar preview and drag &amp; drop.</div>
+        <div class="fix">→ <b>A Finder-style window for Google Drive</b>, with thumbnails, Space-bar preview, drag &amp; drop — and folder sizes that fill in by themselves.</div>
       </article>
       <article class="pain reveal">
         <div class="pain-q">😵 “Did everything actually upload?”</div>
         <p>The bar hit 100%. But were all 4,128 files really there before you formatted the card?</p>
-        <div class="fix">→ <b>Every file is verified</b> after upload, with a clear “safe to format” badge.</div>
+        <div class="fix">→ <b>Every file is checked</b> against the cloud copy. “Safe to format” only appears when the whole card is there.</div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">🗂 “My Drive is a wall of folders called EOS_DIGITAL.”</div>
+        <p>Every card is named by the camera, so a week of shooting turns into look-alike folders and you're never sure which card went where.</p>
+        <div class="fix">→ <b>Name the shoot</b> when you insert the card: date, project, camera. A second card from the same camera goes into <i>Card 2</i>.</div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">🔌 “I pulled the card out halfway.”</div>
+        <p>A loose cable, a card reader hiccup, or you needed the card back — and now you don't know what made it.</p>
+        <div class="fix">→ <b>The task waits for that exact card</b> and resumes when it's back. Finished files aren't sent again.</div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">🔑 “Google says ‘Access blocked’ and I don't know why.”</div>
+        <p>Connecting Google Drive to a tool like rclone means client IDs, consent screens and errors like <code>redirect_uri_mismatch</code>.</p>
+        <div class="fix">→ <b>Guided setup:</b> Quick start in about a minute, or a checklist to your own free key. Errors come with a fix button.</div>
       </article>
     </div>
   </section>
@@ -247,6 +305,7 @@
         <li>Live MB/s and Mbps, with average, peak and ETA</li>
         <li>Big downloads split into parallel streams</li>
         <li>Bandwidth schedule: gentle by day, flat-out at night</li>
+        <li>Speed menu: cap at 50, 20 or 5 MB/s, or pause for an hour or until 23:00 — applied right away</li>
       </ul>
     </div>
     <div class="demo demo-chart reveal" aria-hidden="true">
@@ -346,23 +405,143 @@
     </div>
   </section>
 
-  <!-- BACKUP -->
+  <!-- FOLDER SIZES (1.4) -->
+  <section class="split reverse" id="sizes">
+    <div class="split-text reveal">
+      <p class="kicker">New in 1.4 · Folder sizes</p>
+      <h2>How big is that folder? Now you just know.</h2>
+      <p>Open a folder and CloudFerry sizes the folders inside it, in the background. Each number fills in as soon as it's ready. No right-click needed.</p>
+      <p>Sizes are <b>remembered</b>. Next time they appear instantly, marked with their age (“≈&nbsp;3&nbsp;h&nbsp;ago”), and refresh quietly. After you move, upload or delete, only the folders that changed are counted again. While a backup is running, automatic sizing waits, so it doesn't compete with the upload.</p>
+      <ul class="ticks">
+        <li>Sort by size to find what's eating your storage</li>
+        <li>Delete asks with the names and the total size</li>
+        <li><b>Recent backups</b> in the sidebar jump to where your last backups went</li>
+        <li>Videos the app can't play (MXF, BRAW, R3D…) show a poster with Download and Open in Google Drive</li>
+      </ul>
+      <p class="fine">Very large folders (50,000+ items) update when you open them. Shared-with-me folders are sized when you ask (right-click → Calculate size).</p>
+    </div>
+    <div class="demo demo-sizes reveal" aria-hidden="true">
+      <div class="chart-head"><span class="osd">My Drive › Projects</span><span class="osd dim">Size</span></div>
+      <ul class="files sizes">
+        <li><span><i class="fi"></i>Harbour Doc</span><b><i class="spin"></i><span>1.42 TB</span></b></li>
+        <li><span><i class="fi"></i>Lakeside Wedding</span><b><i class="spin"></i><span>860 GB</span></b></li>
+        <li><span><i class="fi"></i>Selects</span><b><i class="spin"></i><span>38.4 GB</span></b></li>
+        <li><span><i class="fi"></i>Archive 2025</span><b><i class="spin"></i><span class="old">≈ 2.1 TB<small class="age"> · 3 h ago</small></span></b></li>
+      </ul>
+      <div class="sz-total osd dim small"><span>Sizing 4 folders…</span><span>Total ≈ 4.4 TB · 61,204 files</span></div>
+    </div>
+  </section>
+
+  <!-- CARD BACKUP: NAME THE SHOOT (1.4) -->
+  <section class="split" id="cards">
+    <div class="split-text reveal">
+      <p class="kicker">New in 1.4 · Card backup</p>
+      <h2>Name the shoot, not the card.</h2>
+      <p>Insert a camera card and CloudFerry asks what you shot: the <b>date</b> (read from the clips), the <b>project</b>, an optional sub-shoot, and which <b>camera</b> the card came from. You see exactly where it will land before anything uploads. The card's own folders are kept underneath, so editing apps still recognise it.</p>
+      <p>A <b>second card from the same camera goes into Card 2</b> instead of mixing with the first. So does a card whose camera folder is already in your Drive with different footage. Re-insert a card and only what's new is added. A cloud file that would be replaced is moved to <code>_CloudFerry-replaced</code>, not deleted.</p>
+      <ul class="ticks">
+        <li>Remembers your cameras, cards and recent projects — re-insert a card and it's filled in</li>
+        <li>Several cards at once, with “Same as last card”</li>
+        <li>Your own folder layout in Settings → Card backups (or Classic: <code>CardName_date</code>)</li>
+        <li>Recognises Sony, Canon, Panasonic (incl. P2), RED, Blackmagic, AVCHD and DCIM cards</li>
+      </ul>
+    </div>
+    <div class="demo demo-ingest reveal" aria-hidden="true">
+      <div class="osd dim small">Back up cards · 2 cards inserted</div>
+      <div class="ing-f">
+        <div><span class="osd dim">Date</span><b>2026.12.02</b></div>
+        <div><span class="osd dim">Project</span><b>Harbour Doc</b></div>
+        <div><span class="osd dim">Sub-shoot</span><b>Interviews</b></div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-head"><span class="osd">A001</span>Camera <b>Cam A</b></div>
+        <div class="ing-path"><code>2026.12.02 Harbour Doc/Interviews/Cam A/</code><span class="pill">New folder</span></div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-head"><span class="osd">A002</span>Camera <b>Cam A</b><span class="dim">· Same as last card</span></div>
+        <div class="ing-path"><code>…/Interviews/Cam A/Card 2/</code><span class="pill warn">Card 2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD BACKUP: CHOOSE PART OF A CARD (1.4) -->
+  <section class="split reverse" id="choose">
+    <div class="split-text reveal">
+      <p class="kicker">New in 1.4 · Choose what to back up</p>
+      <h2>Only need today's clips? Take just those.</h2>
+      <p>Pick <b>Choose…</b> instead of <b>Whole card</b>. CloudFerry reads the card in the background, then lets you tick clips <b>by type</b> (video, RAW, photos, audio, proxies), <b>by shooting day</b> or <b>by folder</b>. Counts and sizes update as you go.</p>
+      <p>Sidecar files like Sony XML and thumbnails, and the card's own index files, always come along. Many recordings split across several files stay together as one choice: P2 audio tracks, GoPro chapters, RED and Canon XF clip folders, CinemaDNG frames.</p>
+      <p>A partial backup is marked <b>Partly backed up</b> and is never shown as safe to format.</p>
+    </div>
+    <div class="demo demo-pick reveal" aria-hidden="true">
+      <div class="chart-head"><span class="osd">Choose · A001</span><span class="tabs"><span>Type</span><span class="on">Day</span><span>Folder</span></span></div>
+      <ul class="pick">
+        <li class="p-on"><i class="cb"></i><span>Dec 1</span><em>38 of 38 clips · 214 GB</em></li>
+        <li class="p-mix"><i class="cb"></i><span>Dec 2</span><em>4 of 12 clips · 31 GB</em></li>
+        <li><i class="cb"></i><span>Dec 3</span><em>0 of 9 clips</em></li>
+      </ul>
+      <div class="pick-foot"><span>Partial · 42 clips · 2 days</span><b>245 GB</b></div>
+      <p class="cap">+ sidecars and card index files, automatically</p>
+    </div>
+  </section>
+
+  <!-- BACKUP: HONEST VERIFY -->
   <section class="split" id="backup">
     <div class="split-text reveal">
       <p class="kicker">Set it and forget it</p>
       <h2>Queue it tonight. Format with confidence tomorrow.</h2>
-      <p>Drop a few cards or drives and go to bed. Each card gets its own <code>CardName_date</code> folder so nothing overwrites anything. Google's 750 GB/day limit, network hiccups and restarts are handled for you — and when it's done, every file is checked against the cloud copy.</p>
+      <p>Insert a few cards, name the shoot and go to bed. Google's 750 GB/day limit, network drops and restarts are handled for you. When a card is done, every file is checked against the cloud copy — and <b>“safe to format” appears only if the whole card was uploaded and the check passed</b>. A failed check is always shown.</p>
+      <p>Card already out of the reader? The row says <b>Insert card to verify</b>, and the check runs by itself when that card comes back.</p>
       <ul class="ticks">
-        <li>Auto-detects cards when you plug them in</li>
-        <li>Auto-retry and crash-safe resume</li>
+        <li>Spots camera cards when you plug them in — without stealing your keyboard</li>
+        <li>Checks run one at a time in the background, keep the Mac awake and pick up again after a relaunch</li>
+        <li>Eject from the app, or automatically after a verified backup</li>
         <li>Menu bar panel &amp; Dock progress, history with CSV export</li>
       </ul>
     </div>
     <div class="demo demo-verify reveal" aria-hidden="true">
-      <div class="osd dim small">VERIFY · EOS_DIGITAL_2026-11-22</div>
+      <div class="osd dim small">VERIFY · 2026.12.02 HARBOUR DOC / CAM A</div>
       <div class="vbar"><span></span></div>
       <div class="vcount"><span id="vcount">0</span> / 4,128 files match</div>
-      <div class="badge-ok">✓ Verified — safe to format</div>
+      <div class="badge-ok">✓ A001 verified — safe to format</div>
+      <div class="badge-warn">◐ B001 partly backed up — keep the card</div>
+    </div>
+  </section>
+
+  <!-- HANDLED WHILE YOU'RE AWAY (1.4) -->
+  <section id="handled">
+    <p class="kicker reveal">New in 1.4 · Leave it running</p>
+    <h2 class="reveal">Walk away. Come back to a clear answer.</h2>
+    <p class="lede left reveal">CloudFerry knows each card by its identity, not by its name or where macOS mounted it, so a pulled card simply waits. Problems are explained in plain words with one button to fix them. The header tells you when the whole queue will finish (“All done ≈ 06:40”) — and when it does, you get one summary and one notification, not one per task.</p>
+    <div class="mini-grid">
+      <div class="demo demo-wait reveal" aria-hidden="true">
+        <div class="w-row"><span class="rec"></span><span>Insert card “A002” <span class="dim">(64 GB, last seen 23:10)</span>…</span></div>
+        <div class="w-row back"><span class="ok">✓</span><span>“A002” is back — resuming</span></div>
+        <div class="vbar"><span></span></div>
+        <div class="osd dim small">1,204 files already done · skipped</div>
+        <p class="cap">Pulled a card? The task waits for <b>that exact card</b> — a different card with the same name is never uploaded by mistake.</p>
+      </div>
+      <div class="demo demo-fix reveal" aria-hidden="true">
+        <div class="share-card">
+          <div class="prob-t"><i>!</i><b>Google Drive is full</b></div>
+          <p class="prob-p">The whole queue is paused. Free up space, then resume.</p>
+          <div class="row pill-row"><span class="copy">Resume</span><span class="pill">Open Drive Trash</span></div>
+          <div class="row osd dim small">Details · Copy details</div>
+        </div>
+        <p class="cap">Errors in plain words, each with <b>one fix</b>: macOS permission, unreadable card (“Do NOT format”), offline, Drive full, or retry just the files that failed.</p>
+      </div>
+      <div class="demo demo-done reveal" aria-hidden="true">
+        <div class="chart-head"><span class="osd">✓ All done</span><span class="osd dim">06:42</span></div>
+        <div class="sc-stats">
+          <div><div class="osd dim">Transferred</div><b>1.2</b><span>TB</span></div>
+          <div><div class="osd dim">Time</div><b>5:08</b><span>h</span></div>
+          <div><div class="osd dim">Average</div><b>65</b><span>MB/s</span></div>
+        </div>
+        <div class="badge-ok">✓ Safe to format: A001 · A002</div>
+        <div class="row dim">1 task needs attention · Retry failed (1)</div>
+        <div class="pill-row"><span class="copy">Show in CloudFerry</span><span class="pill">Open in Google Drive</span></div>
+        <p class="cap">One summary at the end: how much moved, how long it took and <b>which cards are safe to format</b>.</p>
+      </div>
     </div>
   </section>
 
@@ -375,11 +554,12 @@
       <div class="native-text reveal">
         <ul class="ticks big">
           <li>Native Swift &amp; AppKit — not a web wrapper</li>
-          <li>Light, Dark and <b>Liquid Glass</b> themes</li>
+          <li>Light, Dark and <b>Liquid Glass</b> themes — a floating glass sidebar on macOS 26</li>
           <li>Menu bar panel with live speed, Dock badge, notifications</li>
           <li>Drop a card on the Dock icon to back it up</li>
           <li>Keyboard shortcuts you already know (⌘[ ⌘] ⌘↑ ⌘I ⇧⌘N)</li>
-          <li>English &amp; Simplified Chinese</li>
+          <li><b>Check for Updates</b> — asks GitHub anonymously, never installs anything by itself</li>
+          <li>English &amp; Simplified Chinese — follows your Mac's language</li>
         </ul>
         <img class="menubar reveal" src="img/menubar.jpg" width="624" height="468" loading="lazy" alt="CloudFerry menu bar progress panel">
       </div>
@@ -396,31 +576,40 @@
         <li>Tunable chunk size, buffers and API rate</li>
         <li>Presets: Balanced, many small files, single huge file, overnight</li>
         <li>Speed test with recommended settings</li>
-        <li>Bandwidth limit with a day/night schedule</li>
+        <li>Bandwidth limit with a day/night schedule; live speed menu</li>
+        <li>“All done ≈” forecast for the whole queue</li>
         <li>Cloud-to-cloud copies</li></ul></div>
       <div class="reveal"><h3>Google Drive browser</h3><ul class="list">
         <li>Icon &amp; list views with photo and video thumbnails</li>
+        <li>Automatic folder sizes, remembered between launches</li>
         <li>Quick Look and video streaming with scrubbing</li>
         <li>Drag in to upload, drag out to download, drop to move</li>
-        <li>Rename, new folder, folder size, Get Info, Trash</li>
-        <li>Path bar, back / forward, search, sort</li></ul></div>
+        <li>Rename, new folder, Get Info, Trash</li>
+        <li>Path bar, back / forward, search, sort</li>
+        <li>Recent backups; make any folder the backup destination</li></ul></div>
       <div class="reveal"><h3>Sharing</h3><ul class="list">
         <li>Shared with me — browse, preview, download, upload</li>
         <li>Open any Google Drive link (folder or file)</li>
         <li>Share by link (viewer / editor) or by email</li>
         <li>See and remove who has access; copy link</li></ul></div>
-      <div class="reveal"><h3>Backup &amp; safety</h3><ul class="list">
-        <li>Per-card folders, incremental re-runs</li>
-        <li>Verification after every upload</li>
-        <li>750 GB/day handling, auto-retry, crash-safe queue</li>
+      <div class="reveal"><h3>Card backup &amp; safety</h3><ul class="list">
+        <li>Name the shoot on insert: date, project, camera; Card 2 for a second card</li>
+        <li>Whole card, or choose clips by type, day or folder</li>
+        <li>“Safe to format” only after a whole-card check passes</li>
+        <li>Pulled card waits, then resumes without re-sending finished files</li>
+        <li>Replaced cloud files kept in <code>_CloudFerry-replaced</code></li>
+        <li>750 GB/day per Drive, auto-retry, crash-safe queue</li>
+        <li>Plain-language errors with a one-click fix</li>
         <li>Skips .DS_Store / ._ system files; custom filters</li></ul></div>
       <div class="reveal"><h3>Clouds</h3><ul class="list">
-        <li>Google Drive one-click sign-in</li>
-        <li>Wizard to use your own Google client (higher limits)</li>
+        <li>Guided Google Drive setup on first launch</li>
+        <li>Quick start, or your own free Google key with a <a href="setup-google.html">step-by-step checklist</a></li>
+        <li>Sign-in errors explained, each with a fix button</li>
         <li>Dropbox, OneDrive, S3, B2, R2, SFTP, WebDAV and 70+ more via rclone</li></ul></div>
       <div class="reveal"><h3>Privacy</h3><ul class="list">
         <li>No servers, no accounts, no telemetry</li>
         <li>Sign-in stays in your local rclone config</li>
+        <li>Update check: one anonymous request to GitHub</li>
         <li>Open source — read every line</li></ul></div>
     </div>
   </section>
@@ -438,6 +627,8 @@
                 <tr><td>Folders download as folders (no split zips)</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td></tr>
         <tr><td>Queue that survives restarts &amp; handles 750 GB/day</td><td>✅</td><td>⚠️</td><td>❌</td><td>⚠️</td></tr>
         <tr><td>Verifies every file after upload</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Names card backups by shoot, project &amp; camera</td><td>✅</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
+        <tr><td>Picks up a pulled card when it's plugged back in</td><td>✅</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
         <tr><td>Finder-style browsing, thumbnails, Quick Look</td><td>✅</td><td>✅</td><td>⚠️</td><td>❌</td></tr>
         <tr><td>Shared with me &amp; sharing</td><td>✅</td><td>⚠️</td><td>✅</td><td>⚠️</td></tr>
         <tr><td>No Terminal · Free &amp; open source</td><td>✅ · ✅</td><td>✅ · Free</td><td>✅ · Free</td><td>❌ · ✅</td></tr>
@@ -452,9 +643,10 @@
     <p class="kicker reveal">Get started</p>
     <h2 class="reveal">Up and running in two minutes.</h2>
     <ol class="steps">
-      <li class="reveal"><b>Download</b> the DMG from <a href="https://github.com/brendanc321/CloudFerry/releases/latest">GitHub Releases</a> and drag CloudFerry to Applications.</li>
+      <li class="reveal"><b>Download</b> the DMG from <a href="https://github.com/brendanc321/CloudFerry/releases/latest">GitHub Releases</a> and drag CloudFerry to Applications. (Opened it straight from the disk image? CloudFerry offers to move itself there.)</li>
       <li class="reveal"><b>Allow it once.</b> CloudFerry isn't notarized by Apple: open it, click <em>Done</em>, then <em>System Settings → Privacy &amp; Security → Open Anyway</em>. (Or run <code>xattr -dr com.apple.quarantine /Applications/CloudFerry.app</code>.)</li>
-      <li class="reveal"><b>Connect Google Drive</b> in <em>Remotes → Add remote</em> — then drag in anything you want to upload, or open <em>Browse</em> to manage your Drive.</li>
+      <li class="reveal"><b>Connect Google Drive.</b> The first time you open CloudFerry, a short setup walks you through it: <em>Quick start</em> (about a minute) or <em>your own Google key</em> (about 5 minutes, free, best for big backups). <a href="setup-google.html">Step-by-step guide →</a></li>
+      <li class="reveal"><b>Insert a card or drag in a folder.</b> Name the shoot, press Return, and let it run — or open <em>Browse</em> to manage your Drive.</li>
     </ol>
   </section>
 
@@ -469,11 +661,15 @@
     <details class="reveal"><summary>How do I stop .DS_Store and ._ files from uploading to Google Drive?</summary><p>CloudFerry filters system junk automatically: <code>.DS_Store</code>, <code>._*</code> (AppleDouble) files, <code>.Spotlight-V100</code>, <code>.fseventsd</code>, <code>.Trashes</code>, <code>Thumbs.db</code>, <code>desktop.ini</code> and more.</p></details>
     <details class="reveal"><summary>How do I download a Google Drive folder without it being split into zip files?</summary><p>Open the folder in <em>Browse</em> and drag it to Finder (or right-click → <em>Download to…</em>). It arrives as a normal folder, downloaded in parallel.</p></details>
     <details class="reveal"><summary>Does it mount Google Drive as a disk?</summary><p>Not as a mounted volume — CloudFerry gives you a Finder-style window for Google Drive (thumbnails, Quick Look, drag &amp; drop), without syncing or caching anything on your disk.</p></details>
-    <details class="reveal"><summary>Can I back up an SD card or SSD directly to Google Drive?</summary><p>Yes. Files stream from the card into a per-card <code>CardName_date</code> folder and are verified afterwards, so you know the card is safe to format.</p></details>
-    <details class="reveal"><summary>What is Google Drive's 750 GB daily upload limit?</summary><p>Each account can upload about 750 GB per day. CloudFerry pauses at the limit and resumes automatically the next day.</p></details>
+    <details class="reveal"><summary>Can I back up an SD card or SSD directly to Google Drive?</summary><p>Yes. Insert a camera card and CloudFerry asks what you shot: the date (read from the clips), the project, an optional sub-shoot and the camera. Files stream straight from the card into a folder named after the shoot — for example <code>2026.12.02 Harbour Doc/Cam A/</code> — with the card's own folder structure kept underneath. A second card from the same camera goes into <code>Card 2</code>. Afterwards every file is checked against the cloud copy, and “safe to format” only appears when the whole card was uploaded and the check passed. Prefer the old <code>CardName_date</code> folders? Pick the Classic layout in Settings → Card backups. Other drives, like an SSD, can be backed up from their row on the Transfers page or by dragging them onto the window.</p></details>
+    <details class="reveal"><summary>Can I back up only some clips from a camera card?</summary><p>Yes. In the <em>Back up cards</em> window choose <em>Choose…</em> instead of <em>Whole card</em>, then tick clips by type, by shooting day or by folder. Sidecar files (such as Sony XML and thumbnails) and the card's index files come along automatically. A partial backup is marked <em>Partly backed up</em> and is never shown as safe to format.</p></details>
+    <details class="reveal"><summary>What happens if I pull the card out in the middle of an upload?</summary><p>The task waits for that exact card and shows “Insert card” with the card's size and when it was last seen. Plug it back in — even if macOS mounts it somewhere else — and it resumes: files that already finished aren't sent again, and a file that was cut off part-way starts over. A different card with the same name is never uploaded by mistake.</p></details>
+    <details class="reveal"><summary>What is Google Drive's 750 GB daily upload limit?</summary><p>Each Google account can upload about 750 GB per day. CloudFerry keeps a running total of the last 24 hours for each Google Drive, pauses uploads to that Drive when it reaches the limit, and resumes them automatically. Downloads aren't paused.</p></details>
+    <details class="reveal"><summary>Do I need a Google Cloud account or my own API key?</summary><p>No. The first time you open CloudFerry, a short setup connects Google Drive. <em>Quick start</em> signs in with rclone's shared key in about a minute. For big or daily backups we recommend your own free Google key (about 5 minutes, once): the shared key is used by many apps at once, so Google throttles it. The app has a step-by-step checklist, and so does our <a href="setup-google.html">Google Drive setup guide</a>.</p></details>
     <details class="reveal"><summary>When I upload into a friend's shared folder, whose storage does it use?</summary><p>Files count against the storage of whoever uploads (owns) them — uploading into a friend's folder uses your storage, and vice versa.</p></details>
-    <details class="reveal"><summary>Does it work with Dropbox, OneDrive or S3?</summary><p>Yes — it's a native Mac front-end for rclone, so it works with 70+ clouds and your existing rclone remotes. Thumbnails and sharing are Google Drive specific.</p></details>
-    <details class="reveal"><summary>Is it free and safe?</summary><p>Free and open source (MIT). No servers, no telemetry; your Google sign-in stays in your local rclone config and files go directly between your Mac and your cloud.</p></details>
+    <details class="reveal"><summary>Does it work with Dropbox, OneDrive or S3?</summary><p>Yes — it's a native Mac front-end for rclone, so it works with 70+ clouds and your existing rclone remotes. Google Drive is set up inside the app; for other clouds, CloudFerry opens rclone's own setup wizard in Terminal for you. Thumbnails, folder sizes and sharing are Google Drive specific.</p></details>
+    <details class="reveal"><summary>How do I update CloudFerry?</summary><p>Choose <em>CloudFerry → Check for Updates…</em> (also in the menu bar menu and ⌘K). It sends one anonymous request to GitHub and, if there's a newer version, shows what's new with a button that opens the download page. CloudFerry never downloads or installs anything by itself. A weekly automatic check is available and off by default.</p></details>
+    <details class="reveal"><summary>Is it free and safe?</summary><p>Free and open source (MIT). No servers, no telemetry; your Google sign-in stays in your local rclone config and files go directly between your Mac and your cloud. Check for Updates sends one anonymous request to GitHub, only when you ask or if you turn on the weekly check.</p></details>
   </section>
 
   <section class="closing">
@@ -486,7 +682,7 @@
 </main>
 
 <footer class="foot">
-  <p><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
+  <p><a href="privacy.html">Privacy policy</a> · <a href="setup-google.html">Google Drive setup guide</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
   <p>CloudFerry is an independent open-source project and is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
 </footer>
 <script src="site.js" defer></script>
