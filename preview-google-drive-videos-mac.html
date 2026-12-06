@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview Google Drive Videos Without Downloading | CloudFerry</title>
+<meta name="description" content="Stream and scrub Google Drive videos and zoom into photos on a Mac without downloading: frame by frame, J/K/L, frame grabs, clip export and camera EXIF.">
+<link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CloudFerry">
+<meta property="og:title" content="Preview Google Drive videos and photos on a Mac without downloading">
+<meta property="og:description" content="Stream the original file, step frame by frame, save a frame or export a clip, and zoom into photos with camera and lens info. Free and open source.">
+<meta property="og:url" content="https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html">
+<meta property="og:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Preview Google Drive videos on a Mac without downloading">
+<meta name="twitter:description" content="Stream, scrub, grab a frame, export a clip, zoom into RAW photos. Free and open source.">
+<meta name="twitter:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<link rel="stylesheet" href="site.css?v=20261205">
+<style>
+.guide-head h1{font-size:clamp(34px,4.8vw,56px)}
+.guide h3{margin-top:30px}
+.guide .related{margin-top:22px}
+.guide .keys code{white-space:nowrap}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#article",
+      "headline": "Preview Google Drive videos and photos on a Mac without downloading",
+      "description": "Stream and scrub Google Drive videos and zoom into photos on a Mac without downloading: frame by frame, J/K/L, frame grabs, clip export and camera EXIF.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "image": "https://brendanc321.github.io/cloudferry-site/img/viewer-video-dark.jpg",
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html",
+        "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html",
+        "name": "Preview Google Drive Videos Without Downloading | CloudFerry"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CloudFerry",
+          "item": "https://brendanc321.github.io/cloudferry-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Preview Google Drive videos and photos on a Mac",
+          "item": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I preview a Google Drive video on a Mac without downloading it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stream it instead. In CloudFerry, open the folder in Browse, select the video and press Space. It plays straight from Drive, you can scrub anywhere, and nothing is saved to your disk unless you export a clip or save a frame."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Google Drive say “Video is still processing”?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google prepares uploaded videos for its web player, and its help says large files can take a while. CloudFerry streams the original file directly, so it doesn't wait for that step: a video can be previewed as soon as it's in Drive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I watch 4K video from Google Drive at full resolution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google says the maximum playback resolution in Drive's player is 1920 × 1080. CloudFerry plays the original file, so 4K stays 4K, as long as macOS can decode the format and your connection keeps up with the clip's bitrate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I view RAW photos stored in Google Drive on a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select the photo in CloudFerry's Browse window and press Space. Drive's preview shows first; zoom in and the original loads and is decoded by macOS, with the camera, lens, aperture, shutter and ISO in the info panel (press I)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I save a still frame or a short clip from a Google Drive video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In CloudFerry's video viewer, press ⌘S to save the current frame as a JPEG. To save a clip, press I and O to mark the range, then ⌘E: it's saved as a .mov, without re-encoding when the format allows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why won't MXF, BRAW or R3D files play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CloudFerry's player is built on Apple's AVFoundation and doesn't play those camera formats. For them it shows a poster, the file's details, and Download and Open in Google Drive buttons, so you can open the file in an app that supports it."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#steps",
+      "name": "Preview, scrub and grab frames from Google Drive videos and photos on a Mac with CloudFerry",
+      "description": "Stream Google Drive videos and open photos on a Mac without downloading them first: scrub, step frame by frame, read camera EXIF, save a frame as JPEG and export an in-out clip.",
+      "inLanguage": "en",
+      "image": "https://brendanc321.github.io/cloudferry-site/img/viewer-video-dark.jpg",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "USD",
+        "value": "0"
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "CloudFerry for Mac (free, macOS 13+, Apple Silicon)"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "A Google account"
+        }
+      ],
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install CloudFerry and connect Google Drive",
+          "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#step-1",
+          "text": "Download it from GitHub and drag it into Applications (macOS 13 or later, Apple Silicon). It isn't notarized by Apple, so the first launch needs System Settings → Privacy & Security → Open Anyway. Then sign in with the first-run setup."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Open the folder in Browse",
+          "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#step-2",
+          "text": "Photos and videos show thumbnails, and videos show their duration. To hide everything else, choose Show only photos & videos in the “…” menu."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Select a file and press Space",
+          "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#step-3",
+          "text": "A photo opens from Drive's preview straight away. Zoom with a pinch, ⌘+ / ⌘− or a double-click for 100%, and the original loads only when you need the detail. T shows a filmstrip, P starts a slideshow and S stars the file in Drive."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Open the info panel",
+          "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#step-4",
+          "text": "Press I on a photo, or ⌘I on a video, where plain I sets the in point. Photos: size, dimensions, capture date, camera, lens, focal length, aperture, shutter, ISO and location. Videos: duration, resolution, frame rate, codec and bitrate."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Scrub through a video",
+          "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#step-5",
+          "text": "Videos stream from Drive and you can drag the playhead anywhere. K plays and pauses, L plays forward (press again for 2× and 4×), J plays backwards or jumps back 5 seconds, and ← / → step one frame while paused."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Save a frame",
+          "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#step-6",
+          "text": "Press ⌘S to save the exact frame under the playhead as a JPEG."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Export just the clip you need",
+          "url": "https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html#step-7",
+          "text": "Press I and O to mark a range, then ⌘E. CloudFerry saves that range as a .mov, without re-encoding when the format allows. Press ? for every shortcut, and Space to close."
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
+  <nav>
+    <a class="nav-opt" href="#steps">Steps</a>
+    <a class="nav-opt" href="#other-ways">Other ways</a>
+    <a href="#faq">FAQ</a>
+    <!-- i18n:switcher -->
+    <details class="lsw" data-cur="en" data-label="Language" data-close="Close">
+      <summary aria-label="Language: English" title="Language"><svg class="lsw-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13M2.7 4.7h10.6M2.7 11.3h10.6"/></svg><span>EN</span></summary>
+      <ul class="lsw-menu">
+        <li><a href="./" hreflang="en" lang="en" data-lang="en" data-hint="This page is available in English." data-go="View in English →" aria-current="true">English<small>EN</small></a></li>
+        <li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" data-hint="本页有简体中文版。" data-go="查看中文版 →">简体中文<small>简</small></a></li>
+        <li><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" data-hint="這個頁面也有繁體中文版。" data-go="以繁體中文瀏覽 →">繁體中文<small>繁</small></a></li>
+        <li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja" data-hint="このページは日本語でもご覧いただけます。" data-go="日本語で見る →">日本語<small>JA</small></a></li>
+        <li><a href="ko/" hreflang="ko" lang="ko" data-lang="ko" data-hint="이 페이지는 한국어로도 볼 수 있어요." data-go="한국어로 보기 →">한국어<small>KO</small></a></li>
+        <li><a href="es/" hreflang="es" lang="es" data-lang="es" data-hint="Esta página también está disponible en español." data-go="Ver en español →">Español<small>ES</small></a></li>
+        <li><a href="fr/" hreflang="fr" lang="fr" data-lang="fr" data-hint="Cette page existe aussi en français." data-go="Voir en français →">Français<small>FR</small></a></li>
+        <li><a href="de/" hreflang="de" lang="de" data-lang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen →">Deutsch<small>DE</small></a></li>
+        <li><a href="pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" data-hint="Esta página também está disponível em português." data-go="Ver em português →">Português (Brasil)<small>PT</small></a></li>
+      </ul>
+    </details>
+    <!-- /i18n:switcher -->
+    <a class="nav-cta" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download</a>
+  </nav>
+</header>
+
+<main id="top" class="guide">
+
+  <!-- ANSWER -->
+  <section class="guide-head" id="answer">
+    <p class="kicker reveal">Guide · Photos &amp; video</p>
+    <h1 class="reveal">Preview Google Drive videos and photos on a Mac <span class="grad">without downloading</span></h1>
+    <p class="lede reveal">Stream the file from Drive instead of downloading it. <strong>CloudFerry</strong>, a free, open-source Mac app, does this: select a video or photo in its Finder-style Browse window and press Space. Videos stream the original file with scrubbing, frame stepping and J/K/L. Photos open at once and load full resolution only when you zoom in. You can also save a frame or export a clip.</p>
+    <p class="fine reveal">Last updated: <time datetime="2026-12-05">December 5, 2026</time>.</p>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <p class="kicker reveal">Why it's awkward</p>
+    <h2 class="reveal">You only wanted to check one take.</h2>
+    <div class="pains">
+      <article class="pain reveal">
+        <div class="pain-q">The browser plays a 1080p version.</div>
+        <p>Google says the maximum playback resolution in Drive is 1920 × 1080, and its list of playable formats names H.264 and MPEG-4 video for MP4 and MOV. Checking focus on 4K footage that way is guesswork.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">“Video is still processing.”</div>
+        <p>Google's help says a new upload may not be ready to play yet, and that large files can take a while.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Downloading 30 GB to watch 10 seconds.</div>
+        <p>So you download the whole clip, find it's the wrong take, delete it and try the next. Drive for desktop keeps opened files in a local cache on your Mac.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Which lens was that?</div>
+        <p>For RAW stills you want the camera, lens, aperture, shutter and ISO next to the picture, without pulling every file down first.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <p class="kicker reveal">Step by step</p>
+    <h2 class="reveal">Preview, scrub and grab with CloudFerry</h2>
+    <ol class="steps">
+      <li class="reveal" id="step-1"><b>Install CloudFerry and connect Google Drive.</b>
+        <p>Download it from GitHub and drag it into Applications (macOS 13 or later, Apple Silicon). It isn't notarized by Apple, so the first launch needs <em>System Settings → Privacy &amp; Security → Open Anyway</em>. Then sign in with the <a href="setup-google.html">first-run setup</a>.</p></li>
+      <li class="reveal" id="step-2"><b>Open the folder in Browse.</b>
+        <p>Photos and videos show thumbnails, and videos show their duration. To hide everything else, choose <em>Show only photos &amp; videos</em> in the “…” menu.</p></li>
+      <li class="reveal" id="step-3"><b>Select a file and press Space.</b>
+        <p>A photo opens from Drive's preview straight away. Zoom with a pinch, <code>⌘+</code> / <code>⌘−</code> or a double-click for 100%, and the original loads only when you need the detail. <code>T</code> shows a filmstrip, <code>P</code> starts a slideshow and <code>S</code> stars the file in Drive.</p></li>
+      <li class="reveal" id="step-4"><b>Open the info panel.</b>
+        <p>Press <code>I</code> on a photo, or <code>⌘I</code> on a video, where plain <code>I</code> sets the in point. Photos: size, dimensions, capture date, camera, lens, focal length, aperture, shutter, ISO and location. Videos: duration, resolution, frame rate, codec and bitrate.</p></li>
+      <li class="reveal keys" id="step-5"><b>Scrub through a video.</b>
+        <p>Videos stream from Drive and you can drag the playhead anywhere. <code>K</code> plays and pauses, <code>L</code> plays forward (press again for 2× and 4×), <code>J</code> plays backwards or jumps back 5 seconds, and <code>←</code> / <code>→</code> step one frame while paused.</p></li>
+      <li class="reveal" id="step-6"><b>Save a frame.</b>
+        <p>Press <code>⌘S</code> to save the exact frame under the playhead as a JPEG.</p></li>
+      <li class="reveal" id="step-7"><b>Export just the clip you need.</b>
+        <p>Press <code>I</code> and <code>O</code> to mark a range, then <code>⌘E</code>. CloudFerry saves that range as a <code>.mov</code>, without re-encoding when the format allows. Press <code>?</code> for every shortcut, and Space to close.</p></li>
+    </ol>
+    <div class="mini-grid">
+      <div class="reveal"><img class="shot" src="img/viewer-video-dark.jpg" width="1200" height="816" loading="lazy" alt="CloudFerry video viewer streaming a clip from Google Drive with timecode, in and out points, Save frame and Export clip buttons"></div>
+      <div class="reveal"><img class="shot" src="img/viewer-photo-dark.jpg" width="1200" height="816" loading="lazy" alt="CloudFerry photo viewer showing a photo from Google Drive with camera, lens and exposure details in the info panel and a filmstrip below"></div>
+    </div>
+
+    <h3 class="reveal">RAW photos</h3>
+    <p class="reveal dim">If Drive has made a preview of the RAW file, it appears at once and zooming past “fit” loads the original; with no preview, the original loads straight away. macOS decodes it, so RAW support follows <a href="https://support.apple.com/127493" target="_blank" rel="noopener">Apple's list of supported cameras</a>. The info panel shows Drive's camera and exposure details, then the file's own EXIF once the original is loaded. Originals over 300 MB show the preview only.</p>
+    <h3 class="reveal">Formats that won't play</h3>
+    <p class="reveal dim">The viewer is built on Apple's AVFoundation and doesn't play MXF, BRAW, R3D, CRM, MKV or AVI files. They show a poster, the file's details, and <em>Download</em> / <em>Open in Google Drive</em> buttons.</p>
+  </section>
+
+  <!-- OTHER WAYS -->
+  <section id="other-ways">
+    <p class="kicker reveal">Without CloudFerry</p>
+    <h2 class="reveal">Other ways to do it</h2>
+    <h3 class="reveal">drive.google.com in a browser</h3>
+    <p class="reveal dim">Double-click a video to play it, at up to 1920 × 1080. For newly uploaded videos, hovering over the progress bar shows thumbnail previews.</p>
+    <h3 class="reveal">Google Drive for desktop + QuickTime Player</h3>
+    <p class="reveal dim">Open the file from the Google Drive folder in Finder. In streaming mode, Google says its data is stored in a local cache on your Mac. QuickTime Player can then step frames and trim (<em>Edit → Trim</em>), and Preview's Inspector shows a photo's EXIF.</p>
+    <h3 class="reveal">rclone</h3>
+    <p class="reveal dim"><code>rclone serve http gdrive:</code> serves your Drive locally so a player can stream from it. CloudFerry streams in a similar way, through its own password-protected rclone server on your Mac. More in <a href="rclone-gui-mac.html">rclone GUI for Mac</a>.</p>
+
+    <div class="table-wrap reveal" style="margin-top:34px">
+    <table>
+      <thead><tr><th></th><th>CloudFerry</th><th>Browser (drive.google.com)</th><th>Drive for desktop + QuickTime</th></tr></thead>
+      <tbody>
+        <tr><td>What plays</td><td>The original file, streamed*</td><td>Drive's player, up to 1920 × 1080</td><td>The original file</td></tr>
+        <tr><td>Space on your Mac</td><td>None for video; photo originals only when you zoom in</td><td>None</td><td>Opened files are kept in a local cache</td></tr>
+        <tr><td>Finding a moment</td><td>Scrub, J/K/L, frame by frame</td><td>Hover previews for new uploads</td><td>Scrub and frame steps in QuickTime</td></tr>
+        <tr><td>Frame grab · clip export</td><td><code>⌘S</code> · <code>⌘E</code>, in the viewer</td><td>Download first</td><td>Trim and export in QuickTime</td></tr>
+        <tr><td>RAW photos</td><td>Drive's preview, then the original decoded by macOS</td><td>Google's preview list names JPEG, PNG, GIF, BMP, TIFF and SVG</td><td>Quick Look or Preview, once the file is local</td></tr>
+        <tr><td>MXF / BRAW / R3D</td><td>Poster + Download</td><td>Not on Google's playable list</td><td>Needs an app that reads them</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine reveal">* If macOS can decode it and your connection keeps up with the clip's bitrate. A high-bitrate camera original needs a fast line to play smoothly. <a href="./#speedcheck">Check your line with the live speed check</a>.</p>
+    <p class="fine reveal">Sources: Google, <a href="https://support.google.com/drive/answer/2423694" target="_blank" rel="noopener">playing video in Drive</a>, <a href="https://support.google.com/drive/answer/37603" target="_blank" rel="noopener">previewable file types</a>, <a href="https://support.google.com/drive/answer/13470231" target="_blank" rel="noopener">Drive for desktop settings</a>, <a href="https://workspaceupdates.googleblog.com/2025/07/thumbnail-previews-show-video-progress-google-drive-videos.html" target="_blank" rel="noopener">video thumbnail previews</a> (July 2025); <a href="https://rclone.org/commands/rclone_serve_http/" target="_blank" rel="noopener">rclone serve http</a>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">Preview questions</h2>
+    <details class="reveal"><summary>How do I preview a Google Drive video on a Mac without downloading it?</summary><p>Stream it instead. In CloudFerry, open the folder in Browse, select the video and press Space. It plays straight from Drive, you can scrub anywhere, and nothing is saved to your disk unless you export a clip or save a frame.</p></details>
+    <details class="reveal"><summary>Why does Google Drive say “Video is still processing”?</summary><p>Google prepares uploaded videos for its web player, and its help says large files can take a while. CloudFerry streams the original file directly, so it doesn't wait for that step: a video can be previewed as soon as it's in Drive.</p></details>
+    <details class="reveal"><summary>Can I watch 4K video from Google Drive at full resolution?</summary><p>Google says the maximum playback resolution in Drive's player is 1920 × 1080. CloudFerry plays the original file, so 4K stays 4K, as long as macOS can decode the format and your connection keeps up with the clip's bitrate.</p></details>
+    <details class="reveal"><summary>How do I view RAW photos stored in Google Drive on a Mac?</summary><p>Select the photo in CloudFerry's Browse window and press Space. Drive's preview shows first; zoom in and the original loads and is decoded by macOS, with the camera, lens, aperture, shutter and ISO in the info panel (press I).</p></details>
+    <details class="reveal"><summary>Can I save a still frame or a short clip from a Google Drive video?</summary><p>Yes. In CloudFerry's video viewer, press ⌘S to save the current frame as a JPEG. To save a clip, press I and O to mark the range, then ⌘E: it's saved as a .mov, without re-encoding when the format allows.</p></details>
+    <details class="reveal"><summary>Why won't MXF, BRAW or R3D files play?</summary><p>CloudFerry's player is built on Apple's AVFoundation and doesn't play those camera formats. For them it shows a poster, the file's details, and Download and Open in Google Drive buttons, so you can open the file in an app that supports it.</p></details>
+  </section>
+
+  <section class="closing">
+    <h2 class="reveal">Check the take before you download it.</h2>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download CloudFerry — free</a>
+      <a class="btn" href="./#viewer">See the viewer on the homepage</a>
+    </div>
+    <p class="fine reveal">Free and open source (MIT) · macOS 13+ · Apple Silicon · not notarized, so the first launch needs <em>Open Anyway</em></p>
+    <p class="fine reveal related">Related: <a href="backup-sd-card-to-google-drive-mac.html">Back up an SD card to Google Drive</a> · <a href="download-google-drive-folder-without-zip.html">Download a Drive folder without zip files</a> · <a href="google-drive-for-desktop-alternative-mac.html">A Google Drive for desktop alternative</a> · <a href="./#finder">Finder-style browsing</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><a href="./">CloudFerry</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
+  <p>CloudFerry is an independent open-source project and is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
+</footer>
+<script src="site.js?v=20261205" defer></script>
+<script src="lang.js?v=20261205" defer></script>
+</body>
+</html>

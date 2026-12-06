@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Large Files to Google Drive Fast on Mac | CloudFerry</title>
+<meta name="description" content="Gigabit internet but slow Google Drive uploads? Why it happens, how to upload big files and thousands of photos faster from a Mac, and the 750 GB daily limit.">
+<link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CloudFerry">
+<meta property="og:title" content="How to upload large files to Google Drive faster on a Mac">
+<meta property="og:description" content="Fast line, slow uploads? What actually slows Google Drive down, how to fix it with parallel transfers and bigger chunks, and what the 750 GB/day limit means.">
+<meta property="og:url" content="https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html">
+<meta property="og:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Upload large files to Google Drive faster on a Mac">
+<meta name="twitter:description" content="Why Google Drive uploads crawl on gigabit internet, and how to fill your line: parallel transfers, bigger chunks, your own key, and the 750 GB/day limit.">
+<meta name="twitter:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<link rel="stylesheet" href="site.css?v=20261205">
+<style>
+.guide-head .cta{justify-content:flex-start;margin:28px 0 10px}
+.guide figure{margin:34px 0 0}
+.guide td{vertical-align:top;font-size:14.5px}
+.guide .pain p{font-size:16px}
+.guide pre{background:var(--panel);padding:16px 18px;margin:14px 0 6px;overflow-x:auto;clip-path:var(--cut);font:14px/1.6 ui-monospace,"SF Mono",Menlo,monospace}
+.guide pre code{background:none;padding:0;font-size:1em}
+.guide .list li b{color:var(--text)}
+.guide .table-wrap+.cols{margin-top:26px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html#article",
+      "headline": "How to upload large files to Google Drive faster on a Mac",
+      "description": "Why Google Drive uploads are slow even on gigabit internet, how to upload big files and thousands of photos faster from a Mac with parallel transfers and larger chunks, and how Google's 750 GB daily upload limit affects big backups.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "image": "https://brendanc321.github.io/cloudferry-site/img/transfers-dark.jpg",
+      "author": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "mainEntityOfPage": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CloudFerry",
+          "item": "https://brendanc321.github.io/cloudferry-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Upload large files to Google Drive faster on a Mac",
+          "item": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Upload large files and photo cards to Google Drive faster on a Mac with CloudFerry",
+      "description": "Upload many files in parallel, straight from the card or drive, with chunk sizes tuned for Google Drive and automatic handling of the 750 GB daily limit.",
+      "inLanguage": "en",
+      "totalTime": "PT10M",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "USD",
+        "value": "0"
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "CloudFerry for Mac"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "A Google account"
+        }
+      ],
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install CloudFerry",
+          "url": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html#how",
+          "text": "Drag it from the DMG into Applications. It isn't notarized by Apple, so the first launch needs System Settings → Privacy & Security → Open Anyway."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Connect with your own Google key",
+          "url": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html#how",
+          "text": "An in-app checklist walks you through creating a free key in about 5 minutes; Quick start (rclone's shared key) is fine for a first try. Guide: Connect CloudFerry to Google Drive."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Pick a preset or run the speed test",
+          "url": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html#how",
+          "text": "Pick a preset in Settings (Balanced, Photo card, Single huge file or Overnight), or run Speed test and click Apply recommended."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Add what you're uploading",
+          "url": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html#how",
+          "text": "Drag folders onto the window or the Dock icon, or right-click in Finder → Services → Upload with CloudFerry. Cards open the Back up cards window. Files stream from the source; nothing is copied to your Mac first."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Watch, or walk away",
+          "url": "https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html#how",
+          "text": "The live monitor shows MB/s, Mbps, connections and time left. CloudFerry keeps the Mac awake, retries network errors, pauses at the 750 GB daily limit and continues by itself, then checks every file."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is my Google Drive upload so slow when I have gigabit internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually because only a few files move at once, and the line idles between them; thousands of photos make it worse. A shared, throttled Google key, Wi-Fi or a slow card reader can also be the bottleneck. Parallel uploads with your own key fix most of it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the fastest way to upload large files to Google Drive from a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload many files in parallel, straight from the source disk, with large chunks and your own Google key. CloudFerry does this with up to 32 parallel transfers and presets for photo cards and huge videos; in Terminal, rclone with --transfers and --drive-chunk-size does the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Google limit upload speed to Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google doesn't publish a speed cap. It documents 750 GB of uploads and copies per user every 24 hours, plus API quotas. In practice Drive also limits how fast new files are created, and each file travels over one connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to upload 1 TB to Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plan on about a day, because of the 750 GB daily limit. At a full 1 Gbps (about 125 MB/s), the first 750 GB takes about 1 hour 40 minutes; then uploads pause until the limit refreshes, within 24 hours, and the rest follows. CloudFerry waits and continues by itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I upload a 500 GB video file to Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes: Google accepts files up to 5 TB, and the file that crosses the daily limit still finishes. Use CloudFerry's Single huge file preset and keep the Mac on and online. Network blips resume within the same run, but if the app or the Mac restarts, that file starts over."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I zip photos before uploading them to Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only for thousands of tiny files. Drive creates new files slowly (about two per second, according to rclone's documentation), so one archive goes up much faster. For RAW photos and video it isn't worth it, and you lose per-photo thumbnails in Drive."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
+  <nav>
+    <a class="nav-opt" href="#why">Why it's slow</a>
+    <a class="nav-opt" href="#how">Step by step</a>
+    <a href="#faq">FAQ</a>
+    <!-- i18n:switcher -->
+    <details class="lsw" data-cur="en" data-label="Language" data-close="Close">
+      <summary aria-label="Language: English" title="Language"><svg class="lsw-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13M2.7 4.7h10.6M2.7 11.3h10.6"/></svg><span>EN</span></summary>
+      <ul class="lsw-menu">
+        <li><a href="./" hreflang="en" lang="en" data-lang="en" data-hint="This page is available in English." data-go="View in English →" aria-current="true">English<small>EN</small></a></li>
+        <li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" data-hint="本页有简体中文版。" data-go="查看中文版 →">简体中文<small>简</small></a></li>
+        <li><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" data-hint="這個頁面也有繁體中文版。" data-go="以繁體中文瀏覽 →">繁體中文<small>繁</small></a></li>
+        <li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja" data-hint="このページは日本語でもご覧いただけます。" data-go="日本語で見る →">日本語<small>JA</small></a></li>
+        <li><a href="ko/" hreflang="ko" lang="ko" data-lang="ko" data-hint="이 페이지는 한국어로도 볼 수 있어요." data-go="한국어로 보기 →">한국어<small>KO</small></a></li>
+        <li><a href="es/" hreflang="es" lang="es" data-lang="es" data-hint="Esta página también está disponible en español." data-go="Ver en español →">Español<small>ES</small></a></li>
+        <li><a href="fr/" hreflang="fr" lang="fr" data-lang="fr" data-hint="Cette page existe aussi en français." data-go="Voir en français →">Français<small>FR</small></a></li>
+        <li><a href="de/" hreflang="de" lang="de" data-lang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen →">Deutsch<small>DE</small></a></li>
+        <li><a href="pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" data-hint="Esta página também está disponível em português." data-go="Ver em português →">Português (Brasil)<small>PT</small></a></li>
+      </ul>
+    </details>
+    <!-- /i18n:switcher -->
+    <a class="nav-cta" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download</a>
+  </nav>
+</header>
+
+<main id="top" class="guide">
+
+  <!-- ANSWER FIRST -->
+  <section class="guide-head" id="answer">
+    <p class="kicker">Guide · Speed</p>
+    <h1>How to upload large files to Google Drive <span class="grad">faster on a Mac</span>.</h1>
+    <p class="lede">Keep many files uploading at once, send big files in large chunks, stream straight from the card or drive instead of copying into the Drive folder first, and connect with your own Google key. <strong>CloudFerry</strong>, a free open-source Mac app, does all of this: up to 32 parallel transfers, presets for photo cards and huge videos, and automatic handling of Google's 750 GB daily upload limit.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download CloudFerry — free</a>
+      <a class="btn" href="./#speedcheck">Test your line</a>
+    </div>
+    <p class="fine">Last updated: December 5, 2026 · CloudFerry 1.5.0 · macOS 13+ on Apple Silicon</p>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <p class="kicker reveal">The problem</p>
+    <h2 class="reveal">Why Google Drive uploads crawl on a fast line</h2>
+    <p class="lede left reveal">You pay for 1 Gbps, yet the speed graph saws up and down and a one-hour card takes all afternoon. It's rarely your internet. It's usually one of these:</p>
+    <div class="pains">
+      <article class="pain reveal">
+        <div class="pain-q">Only a few files move at a time</div>
+        <p>Every file costs its own requests to create, send and confirm. With only a few in flight, the line idles between them. The website and Drive for desktop don't let you choose how many go at once.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Google limits how fast new files appear</div>
+        <p>rclone's documentation says Drive's rate limiting allows about two new files per second, while one file can move at hundreds of MiB/s. Big photos and videos can fill a fast line in parallel; folders of tiny files can't, whatever app you use.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">One huge file, one connection</div>
+        <p>Drive takes each file as one upload session, piece by piece, so a 300 GB video can't be split across connections. Bigger pieces help: Google's developer docs advise keeping upload chunks as large as possible.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Drive for desktop copies first</div>
+        <p>Files are moved into its cache before they upload, and Google says you can't upload a folder larger than the free space on that disk. More: <a href="google-drive-for-desktop-alternative-mac.html">a Drive for desktop alternative</a>.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Shared keys get throttled</div>
+        <p>rclone's built-in Google key is shared by every rclone user, and Google limits requests per key. rclone says that key is being retired and will stop working during 2026. Your own free key avoids the crowd.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Wi-Fi, card readers and disks</div>
+        <p>Busy Wi-Fi, an old USB 2 card reader or a slow disk can be the ceiling. Check your line with the <a href="./#speedcheck">live speed check</a>.</p>
+      </article>
+    </div>
+    <div class="callout-note reveal" style="margin-top:18px"><b>Then there's the daily limit.</b> Google documents 750 GB of uploads and copies per user every 24 hours. At a full 1 Gbps (about 125 MB/s) you hit it in about 1 hour 40 minutes, so for multi-terabyte backups the limit, not your speed, sets the pace. More: <a href="google-drive-750gb-upload-limit.html">the 750 GB upload limit, explained</a>.</div>
+    <p class="fine reveal">Sources: <a href="https://rclone.org/drive/" target="_blank" rel="noopener">rclone Google Drive docs</a>; Google Workspace Help on <a href="https://support.google.com/a/answer/172541" target="_blank" rel="noopener">upload limits</a> and <a href="https://support.google.com/a/answer/7644837" target="_blank" rel="noopener">Drive for desktop's cache</a>; Google for Developers on <a href="https://developers.google.com/workspace/drive/api/guides/manage-uploads" target="_blank" rel="noopener">uploads</a> and <a href="https://developers.google.com/workspace/drive/api/guides/limits" target="_blank" rel="noopener">usage limits</a>.</p>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <p class="kicker reveal">Step by step · about 10 minutes</p>
+    <h2 class="reveal">Upload faster with CloudFerry</h2>
+    <ol class="steps">
+      <li class="reveal"><b>Install CloudFerry.</b>
+        <p>Drag it from the DMG into Applications. It isn't notarized by Apple, so the first launch needs <em>System Settings → Privacy &amp; Security → Open Anyway</em>.</p></li>
+      <li class="reveal"><b>Connect with your own Google key.</b>
+        <p>An in-app checklist walks you through creating a free key in about 5 minutes; <em>Quick start</em> (rclone's shared key) is fine for a first try. Guide: <a href="setup-google.html">Connect CloudFerry to Google Drive</a>.</p></li>
+      <li class="reveal"><b>Pick a preset or run the speed test.</b>
+        <p>Pick a preset in <em>Settings</em> (see <a href="#tune">the table below</a>), or run <em>Speed test</em> and click <em>Apply recommended</em>.</p></li>
+      <li class="reveal"><b>Add what you're uploading.</b>
+        <p>Drag folders onto the window or the Dock icon, or right-click in Finder → <em>Services → Upload with CloudFerry</em>. Cards open the <a href="./#cards">Back up cards</a> window. Files stream from the source; nothing is copied to your Mac first.</p></li>
+      <li class="reveal"><b>Watch, or walk away.</b>
+        <p>The live monitor shows MB/s, Mbps, connections and time left. CloudFerry keeps the Mac awake, retries network errors, pauses at the 750 GB daily limit and continues by itself, then checks every file.</p></li>
+    </ol>
+    <figure class="reveal">
+      <img class="shot" src="img/transfers-dark.jpg" width="1600" height="1032" loading="lazy" alt="CloudFerry live monitor uploading a camera card to Google Drive at 104 MB/s (about 832 Mbps), with four files in flight, per-file speeds, time left and the amount uploaded today">
+      <figcaption class="cap"><b>The live monitor:</b> several files in flight, each with its own speed.</figcaption>
+    </figure>
+  </section>
+
+  <!-- TUNE -->
+  <section id="tune">
+    <p class="kicker reveal">Tuning</p>
+    <h2 class="reveal">What the settings actually do</h2>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>CloudFerry preset</th><th>Files at once</th><th>Upload chunk</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Balanced (default)</td><td>8</td><td>64 MiB</td><td>Most mixed uploads</td></tr>
+          <tr><td>Photo card · many small files</td><td>12</td><td>64 MiB</td><td>Thousands of RAW and JPG files</td></tr>
+          <tr><td>Single huge file · video</td><td>4</td><td>256 MiB</td><td>One 200–500 GB file</td></tr>
+          <tr><td>Overnight · multi-card + 750GB/day guard</td><td>10</td><td>128 MiB</td><td>Several cards queued overnight</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols">
+      <div class="reveal">
+        <h3>Parallel transfers (1–32)</h3>
+        <p class="dim">More files in flight fill the gaps. Past a point, Google's per-file limit and your disk decide, and each transfer uses more memory.</p>
+      </div>
+      <div class="reveal">
+        <h3>Upload chunk (8 MiB – 1 GiB)</h3>
+        <p class="dim">Bigger pieces mean fewer round trips for big files. Each transfer holds one chunk in memory, so 12 × 256 MiB is about 3 GB. Settings shows the estimate.</p>
+      </div>
+    </div>
+    <p class="fine reveal">Preset values as of CloudFerry 1.5.0.</p>
+  </section>
+
+  <!-- WITHOUT -->
+  <section id="without">
+    <p class="kicker reveal">Other ways</p>
+    <h2 class="reveal">Without CloudFerry</h2>
+    <ul class="list reveal">
+      <li><b>The website:</b> <em>New → Folder upload</em> at drive.google.com (<a href="https://support.google.com/drive/answer/2424368" target="_blank" rel="noopener">Google's instructions</a>). Keep the tab open and the Mac awake. Fine for a few gigabytes.</li>
+      <li><b>Drive for desktop:</b> copy into the Google Drive folder. It needs free disk space for the cache, and its settings cap the rate but not how many files go at once.</li>
+      <li><b>rclone in Terminal</b>, with your own client ID:</li>
+    </ul>
+    <pre class="reveal"><code>rclone copy "/Volumes/Untitled/DCIM" "gdrive:Brand Film/Cam A" \
+  --transfers 12 --drive-chunk-size 64M \
+  --drive-stop-on-upload-limit --progress</code></pre>
+    <p class="fine reveal"><b>Thousands of tiny files?</b> Zip them first: one archive is one file to create.</p>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare">
+    <p class="kicker reveal">Side by side</p>
+    <h2 class="reveal">Which tool gives you the knobs?</h2>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th></th><th>CloudFerry</th><th>drive.google.com</th><th>Drive for desktop</th><th>rclone (Terminal)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Choose how many files upload at once</td><td>✅ 1–32</td><td>❌</td><td>❌ Rate cap only</td><td>✅ <code>--transfers</code></td></tr>
+          <tr><td>Tune the upload chunk size</td><td>✅</td><td>❌</td><td>❌</td><td>✅ <code>--drive-chunk-size</code></td></tr>
+          <tr><td>Uploads straight from a card, no local copy</td><td>✅</td><td>✅</td><td>❌ Cache first</td><td>✅</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine reveal">All four are free; CloudFerry and rclone are open source (MIT).</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">Questions people ask</h2>
+    <details class="reveal"><summary>Why is my Google Drive upload so slow when I have gigabit internet?</summary><p>Usually because only a few files move at once, and the line idles between them; thousands of photos make it worse. A shared, throttled Google key, Wi-Fi or a slow card reader can also be the bottleneck. Parallel uploads with your own key fix most of it.</p></details>
+    <details class="reveal"><summary>What is the fastest way to upload large files to Google Drive from a Mac?</summary><p>Upload many files in parallel, straight from the source disk, with large chunks and your own Google key. CloudFerry does this with up to 32 parallel transfers and presets for photo cards and huge videos; in Terminal, rclone with --transfers and --drive-chunk-size does the same.</p></details>
+    <details class="reveal"><summary>Does Google limit upload speed to Google Drive?</summary><p>Google doesn't publish a speed cap. It documents 750 GB of uploads and copies per user every 24 hours, plus API quotas. In practice Drive also limits how fast new files are created, and each file travels over one connection.</p></details>
+    <details class="reveal"><summary>How long does it take to upload 1 TB to Google Drive?</summary><p>Plan on about a day, because of the 750 GB daily limit. At a full 1 Gbps (about 125 MB/s), the first 750 GB takes about 1 hour 40 minutes; then uploads pause until the limit refreshes, within 24 hours, and the rest follows. CloudFerry waits and continues by itself.</p></details>
+    <details class="reveal"><summary>Can I upload a 500 GB video file to Google Drive?</summary><p>Yes: Google accepts files up to 5 TB, and the file that crosses the daily limit still finishes. Use CloudFerry's Single huge file preset and keep the Mac on and online. Network blips resume within the same run, but if the app or the Mac restarts, that file starts over.</p></details>
+    <details class="reveal"><summary>Should I zip photos before uploading them to Google Drive?</summary><p>Only for thousands of tiny files. Drive creates new files slowly (about two per second, according to rclone's documentation), so one archive goes up much faster. For RAW photos and video it isn't worth it, and you lose per-photo thumbnails in Drive.</p></details>
+  </section>
+
+  <!-- RELATED -->
+  <section id="related">
+    <p class="kicker reveal">Related guides</p>
+    <h2 class="reveal">Keep going</h2>
+    <ul class="list reveal">
+      <li><a href="google-drive-750gb-upload-limit.html">Google Drive's 750 GB daily upload limit, explained</a></li>
+      <li><a href="backup-sd-card-to-google-drive-mac.html">Back up an SD card or SSD to Google Drive on a Mac</a></li>
+      <li><a href="remove-ds-store-files-google-drive.html">Keep .DS_Store files out of Google Drive</a></li>
+      <li>On the home page: <a href="./#speedcheck">live speed check</a> · <a href="./#cards">card backups</a> · <a href="./#faq">FAQ</a></li>
+    </ul>
+  </section>
+
+  <section class="closing">
+    <h2 class="reveal">Fill the line you pay for.</h2>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download CloudFerry — free</a>
+      <a class="btn" href="./">← Back to CloudFerry</a>
+    </div>
+    <p class="fine reveal">Free, open source (MIT) · Not notarized by Apple: first launch needs <em>Open Anyway</em> · Real speed depends on your line, your disk and Google's limits<br>Last updated: December 5, 2026</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><a href="./">CloudFerry</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
+  <p>CloudFerry is an independent open-source project and is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
+</footer>
+<script src="site.js?v=20261205" defer></script>
+<script src="lang.js?v=20261205" defer></script>
+</body>
+</html>

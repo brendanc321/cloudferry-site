@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back Up an SD Card to Google Drive on a Mac | CloudFerry</title>
+<meta name="description" content="Back up an SD card, camera card or SSD straight to Google Drive from a Mac: no copy to the Mac first, folders named by shoot, files checked before you format.">
+<link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CloudFerry">
+<meta property="og:title" content="Back up an SD card to Google Drive on a Mac, straight from the card">
+<meta property="og:description" content="No copy to your Mac first, folders named by shoot date, project and camera, and a check of every file before you format the card.">
+<meta property="og:url" content="https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html">
+<meta property="og:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Back up an SD card to Google Drive on a Mac">
+<meta name="twitter:description" content="Straight from the card, named by shoot, checked before you format. Free and open source.">
+<meta name="twitter:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<link rel="stylesheet" href="site.css?v=20261205">
+<style>
+.guide-head h1{font-size:clamp(34px,4.8vw,56px)}
+.guide .narrow{max-width:560px;margin:28px auto 0}
+.guide h3{margin-top:30px}
+.guide .related{margin-top:22px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#article",
+      "headline": "How to back up an SD card to Google Drive on a Mac",
+      "description": "Back up an SD card, camera card or SSD straight to Google Drive from a Mac: no copy to the Mac first, folders named by shoot, files checked before you format.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "image": "https://brendanc321.github.io/cloudferry-site/img/card-import-dark.jpg",
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html",
+        "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html",
+        "name": "Back Up an SD Card to Google Drive on a Mac | CloudFerry"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CloudFerry",
+          "item": "https://brendanc321.github.io/cloudferry-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Back up an SD card to Google Drive on a Mac",
+          "item": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I upload directly from an SD card to Google Drive without copying it to my Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CloudFerry streams each file from the mounted card to Google Drive, so the footage needs no free space on your Mac: a 1 TB card backs up from a laptop with 50 GB free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is it safe to format my SD card after uploading to Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only after a check confirms that every file on the card is in Drive at the same size or hash. In CloudFerry that's the Verified · safe to format badge. Partial backups, failed checks and unchecked cards never get it. If the card was unplugged before the check, the task says Insert card to verify and checks when it's back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I unplug the card in the middle of an upload?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The task waits for that card. Plug it back in, even at a different mount point, and it continues without re-sending finished files. CloudFerry recognises the card by its identity, not its name, so a different card with the same name is never uploaded by mistake."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can I upload to Google Drive in one day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google documents a limit of 750 GB of uploads per user in 24 hours. CloudFerry counts the past 24 hours per account, pauses uploads at the limit and continues by itself later. Downloads keep working."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I back up only some clips from a memory card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In the Back up cards window, click Choose… and pick by type, shooting day or folder. Sidecar and index files come along, and clips recorded as several files (Panasonic P2, GoPro chapters, RED, CinemaDNG) stay together. The backup is marked Partly backed up, so it's never shown as safe to format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the backup keep the card's folder structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The card's own folders, such as DCIM or PRIVATE/M4ROOT/CLIP, sit inside the shoot folder exactly as they were on the card. If you prefer the older CardName_date folders, choose Classic in Settings → Card backups."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#steps",
+      "name": "Back up an SD card or camera card to Google Drive on a Mac with CloudFerry",
+      "description": "Upload a camera card straight to Google Drive without copying it to the Mac first, into a folder named by shoot date, project and camera, then verify every file before formatting the card.",
+      "inLanguage": "en",
+      "image": "https://brendanc321.github.io/cloudferry-site/img/card-import-dark.jpg",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "USD",
+        "value": "0"
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "CloudFerry for Mac (free, macOS 13+, Apple Silicon)"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "A Google account"
+        }
+      ],
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install CloudFerry",
+          "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#step-1",
+          "text": "Download the DMG from GitHub and drag CloudFerry into Applications (macOS 13+, Apple Silicon). It isn't notarized by Apple, so the first launch needs System Settings → Privacy & Security → Open Anyway."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Connect Google Drive",
+          "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#step-2",
+          "text": "The first-run setup signs you in through your browser, with Quick start or your own free Google key. Backups go to CloudFerry-Backup unless you pick another folder or a Shared drive."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Insert the card",
+          "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#step-3",
+          "text": "The Back up cards window opens by itself. It recognises Sony, Canon, Panasonic (including P2), AVCHD, RED, Blackmagic and any DCIM card. If macOS asks, allow CloudFerry to access removable volumes."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Name the shoot",
+          "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#step-4",
+          "text": "Check the date (read from the clips), then type the project, an optional sub-shoot such as Day 2, and the camera, such as Cam A. A live preview shows the destination: 2026.11.25 Brand Film/Day 2/Cam A/. The card's own folders (DCIM, PRIVATE/M4ROOT/CLIP…) stay inside, exactly as they were on the card."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Choose the whole card or just some clips",
+          "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#step-5",
+          "text": "Whole card is the default; Choose… picks clips by type (Video, RAW, Photos, Audio, Proxies), shooting day or folder. Sidecar and index files come along, and the backup is marked Partly backed up."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Start the backup and walk away",
+          "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#step-6",
+          "text": "Queue several cards. Files stream from card to Drive, skipping .DS_Store-style junk. At Google's daily limit CloudFerry pauses that account and continues by itself, and a card pulled by mistake waits for that exact card, then resumes."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Format only when it says “Verified · safe to format”",
+          "url": "https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html#step-7",
+          "text": "While uploading, rclone (the engine inside CloudFerry) checks each file's checksum. Afterwards CloudFerry compares Drive's file list and sizes with the card, and shows the green badge only if the whole card passed. The shield icon on a task runs a stricter full hash compare."
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
+  <nav>
+    <a class="nav-opt" href="#steps">Steps</a>
+    <a class="nav-opt" href="#other-ways">Other ways</a>
+    <a href="#faq">FAQ</a>
+    <!-- i18n:switcher -->
+    <details class="lsw" data-cur="en" data-label="Language" data-close="Close">
+      <summary aria-label="Language: English" title="Language"><svg class="lsw-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13M2.7 4.7h10.6M2.7 11.3h10.6"/></svg><span>EN</span></summary>
+      <ul class="lsw-menu">
+        <li><a href="./" hreflang="en" lang="en" data-lang="en" data-hint="This page is available in English." data-go="View in English →" aria-current="true">English<small>EN</small></a></li>
+        <li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" data-hint="本页有简体中文版。" data-go="查看中文版 →">简体中文<small>简</small></a></li>
+        <li><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" data-hint="這個頁面也有繁體中文版。" data-go="以繁體中文瀏覽 →">繁體中文<small>繁</small></a></li>
+        <li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja" data-hint="このページは日本語でもご覧いただけます。" data-go="日本語で見る →">日本語<small>JA</small></a></li>
+        <li><a href="ko/" hreflang="ko" lang="ko" data-lang="ko" data-hint="이 페이지는 한국어로도 볼 수 있어요." data-go="한국어로 보기 →">한국어<small>KO</small></a></li>
+        <li><a href="es/" hreflang="es" lang="es" data-lang="es" data-hint="Esta página también está disponible en español." data-go="Ver en español →">Español<small>ES</small></a></li>
+        <li><a href="fr/" hreflang="fr" lang="fr" data-lang="fr" data-hint="Cette page existe aussi en français." data-go="Voir en français →">Français<small>FR</small></a></li>
+        <li><a href="de/" hreflang="de" lang="de" data-lang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen →">Deutsch<small>DE</small></a></li>
+        <li><a href="pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" data-hint="Esta página também está disponível em português." data-go="Ver em português →">Português (Brasil)<small>PT</small></a></li>
+      </ul>
+    </details>
+    <!-- /i18n:switcher -->
+    <a class="nav-cta" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download</a>
+  </nav>
+</header>
+
+<main id="top" class="guide">
+
+  <!-- ANSWER -->
+  <section class="guide-head" id="answer">
+    <p class="kicker reveal">Guide · Camera cards &amp; SSDs</p>
+    <h1 class="reveal">How to back up an SD card to <span class="grad">Google Drive</span> on a Mac</h1>
+    <p class="lede reveal">Plug the card in and upload straight from it. You don't need to copy it to your Mac first. <strong>CloudFerry</strong>, a free, open-source Mac app, does exactly that: it asks for the shoot date, project and camera, uploads into a folder like <code>2026.11.25 Brand Film/Cam A/</code>, checks every file against Google Drive, and only then tells you the card is safe to format.</p>
+    <p class="fine reveal">Works with SD, CFexpress and other camera cards; SSDs and other drives go straight into the queue. Last updated: <time datetime="2026-12-05">December 5, 2026</time>.</p>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <p class="kicker reveal">Why it's harder than it looks</p>
+    <h2 class="reveal">Dragging a card into Drive isn't a backup plan.</h2>
+    <div class="pains">
+      <article class="pain reveal">
+        <div class="pain-q">The card is bigger than your free space.</div>
+        <p>Copying a 512 GB card to the Mac first needs 512 GB free. Even with Drive for desktop, Google notes you can't upload a folder larger than the free space where its cache lives.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">EOS_DIGITAL, Untitled, DCIM…</div>
+        <p>Card names say nothing about the shoot, and two cards from one camera can share folder and clip names, so the second can land on top of the first.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Google stops you at 750 GB a day.</div>
+        <p>Google documents a limit of 750 GB of uploads per user in 24 hours. Two 512 GB cards don't fit in one day, so the second stops partway.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">“Can I format it yet?”</div>
+        <p>Formatting can't be undone, so you want proof that every file is in Drive at the same size, not a progress bar at 100%.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <p class="kicker reveal">Step by step</p>
+    <h2 class="reveal">Back up a card with CloudFerry</h2>
+    <ol class="steps">
+      <li class="reveal" id="step-1"><b>Install CloudFerry.</b>
+        <p>Download the DMG from GitHub and drag CloudFerry into Applications (macOS 13+, Apple Silicon). It isn't notarized by Apple, so the first launch needs <em>System Settings → Privacy &amp; Security → Open Anyway</em>.</p></li>
+      <li class="reveal" id="step-2"><b>Connect Google Drive.</b>
+        <p>The first-run setup signs you in through your browser, with <a href="setup-google.html">Quick start or your own free Google key</a>. Backups go to <code>CloudFerry-Backup</code> unless you pick another folder or a Shared drive.</p></li>
+      <li class="reveal" id="step-3"><b>Insert the card.</b>
+        <p>The <em>Back up cards</em> window opens by itself. It recognises Sony, Canon, Panasonic (including P2), AVCHD, RED, Blackmagic and any <code>DCIM</code> card. If macOS asks, allow CloudFerry to access removable volumes.</p></li>
+      <li class="reveal" id="step-4"><b>Name the shoot.</b>
+        <p>Check the date (read from the clips), then type the project, an optional sub-shoot such as <em>Day 2</em>, and the camera, such as <em>Cam A</em>. A live preview shows the destination: <code>2026.11.25 Brand Film/Day 2/Cam A/</code>. The card's own folders (<code>DCIM</code>, <code>PRIVATE/M4ROOT/CLIP</code>…) stay inside, exactly as they were on the card.</p></li>
+      <li class="reveal" id="step-5"><b>Choose the whole card or just some clips.</b>
+        <p><em>Whole card</em> is the default; <em>Choose…</em> picks clips by type (Video, RAW, Photos, Audio, Proxies), shooting day or folder. Sidecar and index files come along, and the backup is marked <em>Partly backed up</em>.</p></li>
+      <li class="reveal" id="step-6"><b>Start the backup and walk away.</b>
+        <p>Queue several cards. Files stream from card to Drive, skipping <code>.DS_Store</code>-style junk. At Google's daily limit CloudFerry pauses that account and continues by itself, and a card pulled by mistake waits for that exact card, then resumes.</p></li>
+      <li class="reveal" id="step-7"><b>Format only when it says “Verified · safe to format”.</b>
+        <p>While uploading, rclone (the engine inside CloudFerry) checks each file's checksum. Afterwards CloudFerry compares Drive's file list and sizes with the card, and shows the green badge only if the whole card passed. The shield icon on a task runs a stricter full hash compare.</p></li>
+    </ol>
+    <div class="narrow reveal"><img class="shot" src="img/card-import-dark.jpg" width="1000" height="1124" loading="lazy" alt="CloudFerry Back up cards window with the shoot date, project and camera for each card, and a second Cam A card filed under Card 2"></div>
+    <div class="callout-note reveal" style="margin-top:28px"><b>Two cards from one camera?</b> The second goes into <code>Cam A/Card 2</code>, and a Drive file that would be replaced is moved to <code>_CloudFerry-replaced</code>, never lost.</div>
+  </section>
+
+  <!-- OTHER WAYS -->
+  <section id="other-ways">
+    <p class="kicker reveal">Without CloudFerry</p>
+    <h2 class="reveal">Other ways to do it</h2>
+    <h3 class="reveal">Google Drive for desktop</h3>
+    <p class="reveal dim">Google's app can prompt you to back up a USB device, such as a flash drive or a camera, when it detects one (<em>Settings → Preferences → Advanced settings → Prompt me to back up devices</em>).</p>
+    <h3 class="reveal">drive.google.com in a browser</h3>
+    <p class="reveal dim">Create a folder for the shoot, then use <em>New → Folder upload</em> or drag the card's folders into it. Keep the tab open until it finishes, and compare file counts and sizes yourself before formatting.</p>
+    <h3 class="reveal">rclone in Terminal</h3>
+    <p class="reveal dim">rclone is the open-source engine inside CloudFerry. Copy, then check:</p>
+    <p class="reveal"><code>rclone copy "/Volumes/Untitled" "gdrive:Backups/2026.11.25 Brand Film/Cam A" --progress --drive-stop-on-upload-limit</code></p>
+    <p class="reveal"><code>rclone check "/Volumes/Untitled" "gdrive:Backups/2026.11.25 Brand Film/Cam A" --one-way</code></p>
+    <p class="reveal dim">The second lists anything missing or different. Add <code>--exclude</code> rules to keep <a href="remove-ds-store-files-google-drive.html">.DS_Store and ._ files</a> out, or get the same engine without typing: <a href="rclone-gui-mac.html">rclone GUI for Mac</a>.</p>
+
+    <div class="table-wrap reveal" style="margin-top:34px">
+    <table>
+      <thead><tr><th></th><th>CloudFerry</th><th>Browser (drive.google.com)</th><th>rclone in Terminal</th></tr></thead>
+      <tbody>
+        <tr><td>Uploads straight from the card</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Folder named by shoot, project &amp; camera</td><td>From what you type</td><td>You create and name it</td><td>You type the path</td></tr>
+        <tr><td>Second card from the same camera</td><td>Goes to <code>Card 2</code></td><td>You keep them apart</td><td>You pick a new path</td></tr>
+        <tr><td>Check before formatting</td><td>Automatic; badge only if it passes</td><td>Compare it yourself</td><td><code>rclone check</code></td></tr>
+        <tr><td>Google's 750 GB/day limit</td><td>Pauses, then resumes by itself</td><td>No more uploads until it resets</td><td>Stops with a flag; run it again later</td></tr>
+        <tr><td>Needs Terminal</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Price</td><td>Free, open source (MIT)</td><td>Free</td><td>Free, open source (MIT)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine reveal">Time depends on your upload speed, card reader and Google's limits: at a steady 100 MB/s (about 800 Mbps), 256 GB takes about 43 minutes. Estimate your line with the <a href="./#speedcheck">live speed check</a>, or read <a href="google-drive-750gb-upload-limit.html">how the 750 GB daily limit works</a>.</p>
+    <p class="fine reveal">Sources: Google, <a href="https://support.google.com/drive/answer/13470231" target="_blank" rel="noopener">Drive for desktop settings</a>, <a href="https://support.google.com/drive/answer/2424368" target="_blank" rel="noopener">uploading folders</a>, <a href="https://support.google.com/a/answer/172541" target="_blank" rel="noopener">upload limits</a>; rclone, <a href="https://rclone.org/docs/#ignore-checksum" target="_blank" rel="noopener">checksums</a>, <a href="https://rclone.org/commands/rclone_check/" target="_blank" rel="noopener">rclone check</a>, <a href="https://rclone.org/drive/#drive-stop-on-upload-limit" target="_blank" rel="noopener">upload-limit flag</a>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">Card backup questions</h2>
+    <details class="reveal"><summary>Can I upload directly from an SD card to Google Drive without copying it to my Mac?</summary><p>Yes. CloudFerry streams each file from the mounted card to Google Drive, so the footage needs no free space on your Mac: a 1 TB card backs up from a laptop with 50 GB free.</p></details>
+    <details class="reveal"><summary>When is it safe to format my SD card after uploading to Google Drive?</summary><p>Only after a check confirms that every file on the card is in Drive at the same size or hash. In CloudFerry that's the Verified · safe to format badge. Partial backups, failed checks and unchecked cards never get it. If the card was unplugged before the check, the task says Insert card to verify and checks when it's back.</p></details>
+    <details class="reveal"><summary>What happens if I unplug the card in the middle of an upload?</summary><p>The task waits for that card. Plug it back in, even at a different mount point, and it continues without re-sending finished files. CloudFerry recognises the card by its identity, not its name, so a different card with the same name is never uploaded by mistake.</p></details>
+    <details class="reveal"><summary>How much can I upload to Google Drive in one day?</summary><p>Google documents a limit of 750 GB of uploads per user in 24 hours. CloudFerry counts the past 24 hours per account, pauses uploads at the limit and continues by itself later. Downloads keep working.</p></details>
+    <details class="reveal"><summary>Can I back up only some clips from a memory card?</summary><p>Yes. In the Back up cards window, click Choose… and pick by type, shooting day or folder. Sidecar and index files come along, and clips recorded as several files (Panasonic P2, GoPro chapters, RED, CinemaDNG) stay together. The backup is marked Partly backed up, so it's never shown as safe to format.</p></details>
+    <details class="reveal"><summary>Does the backup keep the card's folder structure?</summary><p>Yes. The card's own folders, such as DCIM or PRIVATE/M4ROOT/CLIP, sit inside the shoot folder exactly as they were on the card. If you prefer the older CardName_date folders, choose Classic in Settings → Card backups.</p></details>
+  </section>
+
+  <section class="closing">
+    <h2 class="reveal">Back up tonight. Format tomorrow.</h2>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download CloudFerry — free</a>
+      <a class="btn" href="./#cards">See card backup on the homepage</a>
+    </div>
+    <p class="fine reveal">Free and open source (MIT) · macOS 13+ · Apple Silicon · not notarized, so the first launch needs <em>Open Anyway</em></p>
+    <p class="fine reveal related">Related: <a href="preview-google-drive-videos-mac.html">Preview Google Drive videos without downloading</a> · <a href="./#faq">CloudFerry FAQ</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><a href="./">CloudFerry</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
+  <p>CloudFerry is an independent open-source project and is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
+</footer>
+<script src="site.js?v=20261205" defer></script>
+<script src="lang.js?v=20261205" defer></script>
+</body>
+</html>

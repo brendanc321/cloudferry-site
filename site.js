@@ -75,6 +75,9 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const go = $('scGo'); if (!go) return;
+  // Localized strings live in <template id="cf-str"> (translated pages); English is the fallback.
+  const strT = document.getElementById('cf-str');
+  const S = (k, d) => { const n = strT && strT.content && strT.content.querySelector('[data-k="' + k + '"]'); return n ? n.innerHTML.trim() : d; };
   const DOWN = 'https://speed.cloudflare.com/__down?bytes=';
   const UP = 'https://speed.cloudflare.com/__up';
   let workload = 'photos';
@@ -158,8 +161,8 @@
   const fmtT = (sec) => {
     if (!isFinite(sec)) return '—';
     if (sec < 90) return Math.round(sec) + ' s';
-    const m = Math.round(sec / 60); if (m < 90) return m + ' min';
-    const h = sec / 3600; return (h < 10 ? h.toFixed(1) : Math.round(h)) + ' h';
+    const m = Math.round(sec / 60); if (m < 90) return m + ' ' + S('u.min', 'min');
+    const h = sec / 3600; return (h < 10 ? h.toFixed(1) : Math.round(h)) + ' ' + S('u.h', 'h');
   };
 
   let last = null;
@@ -167,23 +170,24 @@
     const upM = r.up, mem = navigator.deviceMemory || 8; // GB (Chrome only; others assume 8)
     const tier = upM < 50 ? 0 : upM < 300 ? 1 : upM < 700 ? 2 : 3;
     let preset, transfers, checkers, chunk, note;
-    if (workload === 'photos') { preset = 'Photo card · many small files'; transfers = [6, 12, 16, 24][tier]; checkers = 16; chunk = 64; note = 'Lots of small files are where parallel transfers shine — more files in flight keeps your line full.'; }
-    else if (workload === 'video') { preset = 'Single huge file · video'; transfers = 4; checkers = 4; chunk = mem >= 8 ? 256 : 128; note = 'Google Drive uploads each file over one connection, so a single huge file is limited by that one stream; queue several clips together to use your whole line. Big chunks and extra retries keep long uploads alive.'; }
-    else if (workload === 'overnight') { preset = 'Overnight · multi-card + 750GB/day guard'; transfers = [6, 10, 12, 16][tier]; checkers = 12; chunk = 128; note = 'Stops cleanly near Google’s 750 GB/day cap and resumes the next day by itself.'; }
-    else { preset = 'Balanced (default)'; transfers = [4, 8, 12, 16][tier]; checkers = 8; chunk = 64; note = 'A good all-rounder for whole cards with a mix of photos and video.'; }
+    if (workload === 'photos') { preset = S('p.photos', 'Photo card · many small files'); transfers = [6, 12, 16, 24][tier]; checkers = 16; chunk = 64; note = S('n.photos', 'Lots of small files are where parallel transfers shine — more files in flight keeps your line full.'); }
+    else if (workload === 'video') { preset = S('p.video', 'Single huge file · video'); transfers = 4; checkers = 4; chunk = mem >= 8 ? 256 : 128; note = S('n.video', 'Google Drive uploads each file over one connection, so a single huge file is limited by that one stream; queue several clips together to use your whole line. Big chunks and extra retries keep long uploads alive.'); }
+    else if (workload === 'overnight') { preset = S('p.overnight', 'Overnight · multi-card + 750GB/day guard'); transfers = [6, 10, 12, 16][tier]; checkers = 12; chunk = 128; note = S('n.overnight', 'Stops cleanly near Google’s 750 GB/day cap and resumes the next day by itself.'); }
+    else { preset = S('p.mixed', 'Balanced (default)'); transfers = [4, 8, 12, 16][tier]; checkers = 8; chunk = 64; note = S('n.mixed', 'A good all-rounder for whole cards with a mix of photos and video.'); }
     const ramGB = (transfers * chunk) / 1024;
     const estUp = workload === 'video' ? Math.min(r.up, Math.max(r.singleUp, r.up / 3)) : r.up * 0.9;
     const estDown = r.down * 0.9;
     const MBps = (m) => (m / 8).toFixed(m >= 80 ? 0 : 1);
     const t = (gb, mbps) => fmtT((gb * 8e9) / (mbps * 1e6));
     const capHours = (750 * 8e9) / (estUp * 1e6) / 3600;
-    return { preset, settings: [`Transfers ${transfers}`, `Checkers ${checkers}`, `Chunk ${chunk} MiB`, `≈ ${ramGB.toFixed(ramGB < 1 ? 2 : 1)} GB RAM`],
+    const F = (k, d, n) => S(k, d).replace('{n}', n);
+    return { preset, settings: [F('s.transfers', 'Transfers {n}', transfers), F('s.checkers', 'Checkers {n}', checkers), F('s.chunk', 'Chunk {n} MiB', chunk), F('s.ram', '≈ {n} GB RAM', ramGB.toFixed(ramGB < 1 ? 2 : 1))],
       est: [
-        ['Upload speed with CloudFerry', `≈ ${Math.round(estUp)} Mbps (${MBps(estUp)} MB/s)`],
-        ['Download speed', `≈ ${Math.round(estDown)} Mbps (${MBps(estDown)} MB/s)`],
-        ['Back up a 256 GB card', '≈ ' + t(256, estUp)],
-        ['Download a 100 GB shared folder', '≈ ' + t(100, estDown)],
-        ['Google’s 750 GB/day cap reached after', capHours < 24 ? '≈ ' + fmtT(capHours * 3600) : 'not in one day'],
+        [S('e.up', 'Upload speed with CloudFerry'), `≈ ${Math.round(estUp)} Mbps (${MBps(estUp)} MB/s)`],
+        [S('e.down', 'Download speed'), `≈ ${Math.round(estDown)} Mbps (${MBps(estDown)} MB/s)`],
+        [S('e.card', 'Back up a 256 GB card'), '≈ ' + t(256, estUp)],
+        [S('e.folder', 'Download a 100 GB shared folder'), '≈ ' + t(100, estDown)],
+        [S('e.cap', 'Google’s 750 GB/day cap reached after'), capHours < 24 ? '≈ ' + fmtT(capHours * 3600) : S('e.never', 'not in one day')],
       ], note };
   }
 
@@ -195,34 +199,34 @@
     $('vSingle').textContent = Math.round(r.singleUp) + ' Mbps'; $('vMulti').textContent = Math.round(r.up) + ' Mbps';
     requestAnimationFrame(() => { $('bSingle').style.width = (r.singleUp / max * 100) + '%'; $('bMulti').style.width = (r.up / max * 100) + '%'; });
     const k = r.up / Math.max(r.singleUp, 0.1);
-    $('rMult').innerHTML = k >= 1.3 ? `Parallel uploads were <b>${k.toFixed(1)}× faster</b> on your connection.` : 'Your line is already saturated by one connection — CloudFerry will keep it that way.';
+    $('rMult').innerHTML = k >= 1.3 ? S('m.faster', 'Parallel uploads were <b>{x}× faster</b> on your connection.').replace('{x}', k.toFixed(1)) : S('m.saturated', 'Your line is already saturated by one connection — CloudFerry will keep it that way.');
     const a = advise(r);
     $('rPreset').textContent = a.preset;
     $('rSettings').innerHTML = a.settings.map((x) => `<li>${x}</li>`).join('');
     $('rEst').innerHTML = a.est.map(([k2, v]) => `<li><span>${k2}</span><b>${v}</b></li>`).join('');
-    $('rNote').textContent = a.note + ' Estimates are based on your connection to Cloudflare’s servers; real Google Drive speed also depends on Google and your disk, and browsers often under-read very fast uploads. CloudFerry’s built-in Speed test measures your real Drive speed.';
+    $('rNote').textContent = a.note + ' ' + S('note', 'Estimates are based on your connection to Cloudflare’s servers; real Google Drive speed also depends on Google and your disk, and browsers often under-read very fast uploads. CloudFerry’s built-in Speed test measures your real Drive speed.');
   }
 
   go.addEventListener('click', async () => {
-    go.disabled = true; go.textContent = 'Testing…'; peak = 1;
+    go.disabled = true; go.textContent = S('testing', 'Testing…'); peak = 1;
     const watchdog = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 45000));
     try {
       await Promise.race([watchdog, (async () => {
-      show(null, 'PING');
+      show(null, S('ph.ping', 'PING'));
       const p = await ping();
-      const singleDown = await down(1, 3, 'DOWNLOAD · 1 CONNECTION');
-      const dn = await down(8, 4, 'DOWNLOAD · PARALLEL');
-      show(null, 'UPLOAD · PROBE');
+      const singleDown = await down(1, 3, S('ph.down1', 'DOWNLOAD · 1 CONNECTION'));
+      const dn = await down(8, 4, S('ph.downN', 'DOWNLOAD · PARALLEL'));
+      show(null, S('ph.probe', 'UPLOAD · PROBE'));
       const chunk = await probeUp();
-      const singleUp = await up(1, 3, 'UPLOAD · 1 CONNECTION', chunk);
-      const upP = await up(12, 5, 'UPLOAD · PARALLEL', chunk);
-      show(upP, 'DONE');
+      const singleUp = await up(1, 3, S('ph.up1', 'UPLOAD · 1 CONNECTION'), chunk);
+      const upP = await up(12, 5, S('ph.upN', 'UPLOAD · PARALLEL'), chunk);
+      show(upP, S('ph.done', 'DONE'));
       render({ ping: p, down: Math.max(dn, singleDown), singleDown, up: Math.max(upP, singleUp), singleUp });
-      go.textContent = '↻ Test again';
+      go.textContent = S('again', '↻ Test again');
       })()]);
     } catch (e) {
-      show(null, 'TEST FAILED — CHECK YOUR CONNECTION');
-      go.textContent = '↻ Try again';
+      show(null, S('failed', 'TEST FAILED — CHECK YOUR CONNECTION'));
+      go.textContent = S('retry', '↻ Try again');
     }
     go.disabled = false;
   });

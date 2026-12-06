@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove .DS_Store and ._ Files from Google Drive | CloudFerry</title>
+<meta name="description" content="Why .DS_Store and ._ files show up in Google Drive, how to stop uploading them from your Mac, and how to clean up the ones already there via the Drive Trash.">
+<link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CloudFerry">
+<meta property="og:title" content="Stop and remove .DS_Store and ._ files in Google Drive">
+<meta property="og:description" content="Where those hidden Mac files come from, how to keep them out of uploads, and how to clear the ones already in your Drive without risk.">
+<meta property="og:url" content="https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html">
+<meta property="og:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stop and remove .DS_Store and ._ files in Google Drive">
+<meta name="twitter:description" content="Keep hidden Mac files out of uploads, and move the ones already in Drive to the Trash. Free and open source.">
+<meta name="twitter:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<link rel="stylesheet" href="site.css?v=20261205">
+<style>
+.guide-head h1{font-size:clamp(34px,4.8vw,56px)}
+.guide h3{margin-top:34px}
+.guide .src li{font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#article",
+      "headline": "How to stop and remove .DS_Store and ._ files in Google Drive",
+      "description": "Why .DS_Store and ._ files show up in Google Drive, how to stop uploading them from your Mac, and how to clean up the ones already there via the Drive Trash.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "image": "https://brendanc321.github.io/cloudferry-site/img/organize-dark.jpg",
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html",
+        "url": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html",
+        "name": "Remove .DS_Store and ._ Files from Google Drive | CloudFerry"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CloudFerry",
+          "item": "https://brendanc321.github.io/cloudferry-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How to stop and remove .DS_Store and ._ files in Google Drive",
+          "item": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it safe to delete .DS_Store files from Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. They only hold Finder's view settings for a folder, such as icon positions and view style. Nothing in Google Drive uses them, and Finder makes a new one on your Mac when it needs to."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to delete ._ files from Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Almost always. A ._ file holds the Mac metadata of the file next to it, such as Finder info and tags, which Google Drive doesn't use. The exception is very old Mac files that keep their data in a resource fork, such as some classic Mac fonts: off a Mac disk, that data lives in the ._ file, so zip those files before uploading them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do ._ files come from memory cards and external drives?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mac disks (APFS and Mac OS Extended) store this metadata inside the file system. Memory cards and many external drives use exFAT or FAT32, which can't, so macOS writes a ._ file next to the original instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I stop my Mac from creating .DS_Store files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only partly. Apple documents a Terminal setting, DSDontWriteNetworkStores, for SMB network shares, but nothing for your own disks or memory cards. It's simpler to leave them on your Mac and keep them out of your uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will deleting them free up Google Drive storage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A little: each one is usually a few kilobytes. The real gain is tidy shared folders and fewer files per backup. Trashed files still count toward your storage until they're deleted for good, after 30 days or when you empty the Trash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CloudFerry also skip Windows files like Thumbs.db and desktop.ini?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Its filter also skips Thumbs.db, desktop.ini, $RECYCLE.BIN and System Volume Information, and Organize finds them in your Drive as junk too."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#howto",
+      "name": "Stop uploading and remove .DS_Store and ._ files in Google Drive with CloudFerry",
+      "description": "Keep .DS_Store, ._ (AppleDouble) and other system junk out of Google Drive uploads, then find the ones already in Drive with CloudFerry's Organize page and move them to the Google Drive Trash.",
+      "inLanguage": "en",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "CloudFerry for Mac"
+        }
+      ],
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Leave “Ignore system junk” on",
+          "url": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#step-1",
+          "text": "It's in CloudFerry's Settings → Filters and is on by default. It skips .DS_Store, ._ files, .Spotlight-V100, .fseventsd, .Trashes, .TemporaryItems, .DocumentRevisions-V100, .apdisk, Thumbs.db, desktop.ini, $RECYCLE.BIN and System Volume Information."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Upload the way you like",
+          "url": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#step-2",
+          "text": "Drag folders onto the window, the Dock icon or a folder in Browse, use Finder's Services → Upload with CloudFerry, or plug in a camera card. When you pick clips from a card with Choose…, junk isn't even listed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Let the check use the same rules",
+          "url": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#step-3",
+          "text": "The check after each upload ignores the same files, so skipped junk never shows up as “missing” and never holds back Safe to format."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Scan with Organize",
+          "url": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#step-4",
+          "text": "Open Organize, pick the account, choose Whole drive or One folder (Shared drives work too) and click Scan. It reads only the file list: nothing is downloaded or changed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Review the junk",
+          "url": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#step-5",
+          "text": "On the Junk files card, click Review… to see every item with its folder and size. Whole system folders such as .Spotlight-V100 are listed once. Select some, or select none to handle them all."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Move them to the Trash",
+          "url": "https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html#step-6",
+          "text": "Click Move to Trash. Everything goes to the Google Drive Trash, where you can restore it; Google deletes Trash items for good after 30 days. Items are re-checked right before they move, and files a transfer is using are skipped. A Shared drive has its own Trash."
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
+  <nav>
+    <a class="nav-opt" href="#steps">Steps</a>
+    <a class="nav-opt" href="#other-ways">Other ways</a>
+    <a href="#faq">FAQ</a>
+    <!-- i18n:switcher -->
+    <details class="lsw" data-cur="en" data-label="Language" data-close="Close">
+      <summary aria-label="Language: English" title="Language"><svg class="lsw-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13M2.7 4.7h10.6M2.7 11.3h10.6"/></svg><span>EN</span></summary>
+      <ul class="lsw-menu">
+        <li><a href="./" hreflang="en" lang="en" data-lang="en" data-hint="This page is available in English." data-go="View in English →" aria-current="true">English<small>EN</small></a></li>
+        <li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" data-hint="本页有简体中文版。" data-go="查看中文版 →">简体中文<small>简</small></a></li>
+        <li><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" data-hint="這個頁面也有繁體中文版。" data-go="以繁體中文瀏覽 →">繁體中文<small>繁</small></a></li>
+        <li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja" data-hint="このページは日本語でもご覧いただけます。" data-go="日本語で見る →">日本語<small>JA</small></a></li>
+        <li><a href="ko/" hreflang="ko" lang="ko" data-lang="ko" data-hint="이 페이지는 한국어로도 볼 수 있어요." data-go="한국어로 보기 →">한국어<small>KO</small></a></li>
+        <li><a href="es/" hreflang="es" lang="es" data-lang="es" data-hint="Esta página también está disponible en español." data-go="Ver en español →">Español<small>ES</small></a></li>
+        <li><a href="fr/" hreflang="fr" lang="fr" data-lang="fr" data-hint="Cette page existe aussi en français." data-go="Voir en français →">Français<small>FR</small></a></li>
+        <li><a href="de/" hreflang="de" lang="de" data-lang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen →">Deutsch<small>DE</small></a></li>
+        <li><a href="pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" data-hint="Esta página também está disponível em português." data-go="Ver em português →">Português (Brasil)<small>PT</small></a></li>
+      </ul>
+    </details>
+    <!-- /i18n:switcher -->
+    <a class="nav-cta" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download</a>
+  </nav>
+</header>
+
+<main id="top" class="guide">
+
+  <!-- ANSWER -->
+  <section class="guide-head" id="answer">
+    <p class="kicker reveal">Guide · Google Drive on Mac</p>
+    <h1 class="reveal">How to stop and remove <span class="grad">.DS_Store and ._ files</span> in Google Drive</h1>
+    <p class="lede reveal"><code>.DS_Store</code> and <code>._</code> files are hidden macOS files: Finder writes .DS_Store to remember how a folder looks, and ._ files hold Mac metadata on drives such as exFAT memory cards. Google Drive doesn't need either. CloudFerry skips them automatically when it uploads, and its Organize page finds the ones already in your Drive and moves them to the Drive Trash.</p>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <p class="kicker reveal">Where they come from</p>
+    <h2 class="reveal">Hidden on your Mac. Very visible in Drive.</h2>
+    <div class="cols">
+      <div class="reveal">
+        <h3>.DS_Store</h3>
+        <p class="dim">Short for Desktop Services Store. Finder creates one in folders it opens and keeps the folder's view settings in it: icon positions, list or icon view and so on (<a href="https://en.wikipedia.org/wiki/.DS_Store" target="_blank" rel="noopener">Wikipedia</a>). The setting Apple documents for them, <code>DSDontWriteNetworkStores</code>, is for SMB network shares (<a href="https://support.apple.com/en-us/102064" target="_blank" rel="noopener">Apple Support</a>); it doesn't cover your own disks or memory cards.</p>
+      </div>
+      <div class="reveal">
+        <h3>._ files (AppleDouble)</h3>
+        <p class="dim">Mac disks store extra information about a file, such as Finder info, tags and other extended attributes, inside the file system. Memory cards and many external drives use exFAT or FAT32, which can't, so macOS writes it to a hidden companion file instead: <code>._IMG_4801.JPG</code> next to <code>IMG_4801.JPG</code> (<a href="https://en.wikipedia.org/wiki/AppleSingle_and_AppleDouble_formats" target="_blank" rel="noopener">AppleDouble format</a>).</p>
+      </div>
+    </div>
+    <p class="lede left reveal" style="margin-top:22px">Drives and cards your Mac has used also collect system folders such as <code>.Spotlight-V100</code>, <code>.fseventsd</code> and <code>.Trashes</code>, and Windows adds <code>Thumbs.db</code> and <code>desktop.ini</code>. Finder hides all of them, so you never notice. But a tool that uploads a folder exactly as it sits on disk takes the hidden files along, and in Google Drive they're ordinary files.</p>
+    <div class="pains small3">
+      <article class="pain reveal">
+        <div class="pain-q">Clients see the clutter</div>
+        <p>You share a folder of selects, and next to every <code>IMG_4801.JPG</code> sits a <code>._IMG_4801.JPG</code> that looks like a broken copy.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Thousands of extra files</div>
+        <p>Drive rate-limits new files: <a href="https://rclone.org/drive/" target="_blank" rel="noopener">rclone's docs</a> say it holds rclone to about 2 files per second, so 2,000 junk files can add over a quarter of an hour to a backup.</p>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">Noisy checks</div>
+        <p>Junk on the card but not in Drive, or the other way round, makes “are all my files there?” harder to answer.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <p class="kicker reveal">Step by step</p>
+    <h2 class="reveal">Stop uploading them</h2>
+    <ol class="steps">
+      <li class="reveal" id="step-1"><b>Leave “Ignore system junk” on.</b>
+        <p>It's in CloudFerry's <em>Settings → Filters</em> and is on by default. It skips <code>.DS_Store</code>, <code>._</code> files, <code>.Spotlight-V100</code>, <code>.fseventsd</code>, <code>.Trashes</code>, <code>.TemporaryItems</code>, <code>.DocumentRevisions-V100</code>, <code>.apdisk</code>, <code>Thumbs.db</code>, <code>desktop.ini</code>, <code>$RECYCLE.BIN</code> and <code>System Volume Information</code>.</p></li>
+      <li class="reveal" id="step-2"><b>Upload the way you like.</b>
+        <p>Drag folders onto the window, the Dock icon or a folder in Browse, use Finder's <em>Services → Upload with CloudFerry</em>, or plug in a camera card. When you pick clips from a card with <em>Choose…</em>, junk isn't even listed.</p></li>
+      <li class="reveal" id="step-3"><b>Let the check use the same rules.</b>
+        <p>The check after each upload ignores the same files, so skipped junk never shows up as “missing” and never holds back <em>Safe to format</em>.</p></li>
+    </ol>
+
+    <h2 class="reveal" id="clean-up" style="margin-top:70px">Clean up the ones already in Drive</h2>
+    <ol class="steps">
+      <li class="reveal" id="step-4"><b>Scan with Organize.</b>
+        <p>Open <em>Organize</em>, pick the account, choose <em>Whole drive</em> or <em>One folder</em> (Shared drives work too) and click <em>Scan</em>. It reads only the file list: nothing is downloaded or changed.</p></li>
+      <li class="reveal" id="step-5"><b>Review the junk.</b>
+        <p>On the <em>Junk files</em> card, click <em>Review…</em> to see every item with its folder and size. Whole system folders such as <code>.Spotlight-V100</code> are listed once. Select some, or select none to handle them all.</p></li>
+      <li class="reveal" id="step-6"><b>Move them to the Trash.</b>
+        <p>Click <em>Move to Trash</em>. Everything goes to the Google Drive Trash, where you can restore it; Google deletes Trash items for good after 30 days. Items are re-checked right before they move, and files a transfer is using are skipped. A Shared drive has its own Trash.</p></li>
+    </ol>
+    <div class="reveal" style="margin-top:26px"><img class="shot" src="img/organize-dark.jpg" width="1400" height="1139" loading="lazy" alt="CloudFerry Organize page after scanning a Google Drive: storage overview, largest folders, and cards for duplicates, large files, junk files such as .DS_Store and ._ files, and empty folders"></div>
+    <p class="cap reveal">One scan finds junk, <a href="google-drive-duplicate-finder.html">duplicates</a>, large files and empty folders. More on the <a href="./#organize">Organize page</a>.</p>
+  </section>
+
+  <!-- OTHER WAYS -->
+  <section id="other-ways">
+    <p class="kicker reveal">Without CloudFerry</p>
+    <h2 class="reveal">Other ways to deal with them</h2>
+    <h3 class="reveal">rclone in Terminal</h3>
+    <p class="reveal dim">Exclude them when you upload: <code>rclone copy "$HOME/Pictures/Brand Film" "gdrive:Brand Film" --exclude ".DS_Store" --exclude "._*" -P</code>. To clear existing ones, preview first, as rclone's docs advise: <code>rclone delete "gdrive:Brand Film" --include ".DS_Store" --include "._*" --dry-run</code>, then run it again without <code>--dry-run</code>. On Google Drive, rclone moves deleted files to the Trash by default (<a href="https://rclone.org/commands/rclone_delete/" target="_blank" rel="noopener">rclone delete</a>, <a href="https://rclone.org/drive/" target="_blank" rel="noopener"><code>--drive-use-trash</code></a>). CloudFerry does both of these with buttons (<a href="rclone-gui-mac.html">rclone GUI for Mac</a>).</p>
+    <h3 class="reveal">Tidy a folder on your Mac before uploading</h3>
+    <p class="reveal dim">In Terminal, inside a folder on your Mac (not on a camera card), <code>find . -name .DS_Store -delete</code> removes .DS_Store files, and <code>dot_clean -m .</code> merges ._ files back into their originals and deletes them (see <code>man dot_clean</code>). Finder will write new .DS_Store files the next time you browse those folders, so this only helps if you upload right away.</p>
+
+    <div class="table-wrap reveal" style="margin-top:30px">
+    <table>
+      <thead><tr><th></th><th>CloudFerry</th><th>rclone (CLI)</th><th>Cleaning on the Mac</th></tr></thead>
+      <tbody>
+        <tr><td>Skips junk on every upload</td><td>✅ on by default</td><td>⚠️ with <code>--exclude</code> rules</td><td>❌ Finder makes new ones</td></tr>
+        <tr><td>Finds junk already in Drive</td><td>✅ Organize</td><td>⚠️ <code>rclone delete --include</code></td><td>❌</td></tr>
+        <tr><td>Removed files go to the Drive Trash</td><td>✅</td><td>✅ by default</td><td>—</td></tr>
+        <tr><td>No Terminal</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">Questions people ask</h2>
+    <details class="reveal"><summary>Is it safe to delete .DS_Store files from Google Drive?</summary><p>Yes. They only hold Finder's view settings for a folder, such as icon positions and view style. Nothing in Google Drive uses them, and Finder makes a new one on your Mac when it needs to.</p></details>
+    <details class="reveal"><summary>Is it safe to delete ._ files from Google Drive?</summary><p>Almost always. A ._ file holds the Mac metadata of the file next to it, such as Finder info and tags, which Google Drive doesn't use. The exception is very old Mac files that keep their data in a resource fork, such as some classic Mac fonts: off a Mac disk, that data lives in the ._ file, so zip those files before uploading them.</p></details>
+    <details class="reveal"><summary>Why do ._ files come from memory cards and external drives?</summary><p>Mac disks (APFS and Mac OS Extended) store this metadata inside the file system. Memory cards and many external drives use exFAT or FAT32, which can't, so macOS writes a ._ file next to the original instead.</p></details>
+    <details class="reveal"><summary>Can I stop my Mac from creating .DS_Store files?</summary><p>Only partly. Apple documents a Terminal setting, DSDontWriteNetworkStores, for SMB network shares, but nothing for your own disks or memory cards. It's simpler to leave them on your Mac and keep them out of your uploads.</p></details>
+    <details class="reveal"><summary>Will deleting them free up Google Drive storage?</summary><p>A little: each one is usually a few kilobytes. The real gain is tidy shared folders and fewer files per backup. Trashed files still count toward your storage until they're deleted for good, after 30 days or when you empty the Trash.</p></details>
+    <details class="reveal"><summary>Does CloudFerry also skip Windows files like Thumbs.db and desktop.ini?</summary><p>Yes. Its filter also skips Thumbs.db, desktop.ini, $RECYCLE.BIN and System Volume Information, and Organize finds them in your Drive as junk too.</p></details>
+    <p class="fine reveal">Related: <a href="backup-sd-card-to-google-drive-mac.html">Back up an SD card to Google Drive</a> · <a href="google-drive-duplicate-finder.html">Find duplicate files in Google Drive</a> · <a href="upload-large-files-google-drive-fast-mac.html">Upload large files to Google Drive fast</a> · <a href="./#faq">CloudFerry FAQ</a></p>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources" style="padding-top:60px">
+    <p class="kicker reveal">Sources</p>
+    <ul class="list src reveal">
+      <li><a href="https://support.apple.com/en-us/102064" target="_blank" rel="noopener">Apple Support: Adjust SMB browsing behavior in macOS</a> (DSDontWriteNetworkStores)</li>
+      <li><a href="https://en.wikipedia.org/wiki/.DS_Store" target="_blank" rel="noopener">Wikipedia: .DS_Store</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/AppleSingle_and_AppleDouble_formats" target="_blank" rel="noopener">Wikipedia: AppleSingle and AppleDouble formats</a></li>
+      <li><a href="https://support.google.com/drive/answer/2375102" target="_blank" rel="noopener">Google Drive Help: delete files</a> (Trash kept for 30 days; still counts toward storage)</li>
+      <li><a href="https://rclone.org/drive/" target="_blank" rel="noopener">rclone documentation: Google Drive</a> (file-rate limits, Trash by default) · <a href="https://rclone.org/commands/rclone_delete/" target="_blank" rel="noopener">rclone delete</a></li>
+    </ul>
+  </section>
+
+  <section class="closing">
+    <h2 class="reveal">Only your real files, every time.</h2>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download CloudFerry — free</a>
+      <a class="btn" href="./">← Back to CloudFerry</a>
+    </div>
+    <p class="fine reveal">Free and open source (MIT) · macOS 13+ on Apple Silicon · not notarized by Apple, so the first launch needs <em>Open Anyway</em>.</p>
+    <p class="fine reveal">Last updated: <time datetime="2026-12-05">December 5, 2026</time></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><a href="./">CloudFerry</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
+  <p>CloudFerry is an independent open-source project and is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
+</footer>
+<script src="site.js?v=20261205" defer></script>
+<script src="lang.js?v=20261205" defer></script>
+</body>
+</html>

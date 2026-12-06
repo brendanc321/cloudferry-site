@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Drive Mac 客户端（谷歌网盘）：满速上传下载 | CloudFerry</title>
+<meta name="description" content="CloudFerry 是免费开源的 Mac 版 Google Drive（谷歌云端硬盘）客户端：最多 32 个文件同时传，把宽带跑满；不同步、不占本机空间，储存卡直传网盘；像访达一样浏览，支持多个 Google 账号和共享云端硬盘，还能查重整理、查看照片和视频。适合摄影师和经常传大量文件的人。">
+<link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CloudFerry">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="CloudFerry：Mac 版 Google Drive 客户端，满速上传下载">
+<meta property="og:description" content="免费开源。多线程上传下载，像访达一样浏览谷歌网盘，储存卡直传，多账号和共享云端硬盘，查重整理，照片视频查看。">
+<meta property="og:url" content="https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html">
+<meta property="og:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CloudFerry：Mac 版 Google Drive 客户端">
+<meta name="twitter:description" content="免费开源。多线程上传下载、像访达一样浏览谷歌网盘、储存卡直传、多账号、查重整理。">
+<meta name="twitter:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<link rel="stylesheet" href="../site.css?v=20261205">
+<style>
+  /* Chinese page: CJK font fallbacks and looser heading tracking (site.css is tuned for Latin text) */
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Helvetica,Arial,sans-serif}
+  h1,h2{letter-spacing:-.01em}
+  .guide-head h1{line-height:1.15}
+  h2{line-height:1.2}
+  .guide-head .cta{justify-content:flex-start}
+  .hero-shot{margin-top:44px}
+  .shot.tall{max-width:460px;margin:0 auto}
+  .src{font-size:14px;color:var(--muted)}
+  #compare td,#compare th{font-size:14.5px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html#article",
+      "headline": "Mac 版 Google Drive 客户端：把宽带跑满。",
+      "description": "CloudFerry 是免费开源的 Mac 版 Google Drive（谷歌云端硬盘）客户端：最多 32 个文件同时传，把宽带跑满；不同步、不占本机空间，储存卡直传网盘；像访达一样浏览，支持多个 Google 账号和共享云端硬盘，还能查重整理、查看照片和视频。适合摄影师和经常传大量文件的人。",
+      "inLanguage": "zh-Hans",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "image": "https://brendanc321.github.io/cloudferry-site/img/og.png",
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html",
+        "url": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html",
+        "inLanguage": "zh-Hans"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CloudFerry",
+          "item": "https://brendanc321.github.io/cloudferry-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mac 版 Google Drive 客户端（中文）",
+          "item": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "在 Mac 上开始使用 CloudFerry（Google Drive 客户端）",
+      "description": "下载安装 CloudFerry，第一次打开时放行一次，连接 Google Drive，然后插卡或拖进文件夹开始上传。",
+      "inLanguage": "zh-Hans",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "USD",
+        "value": "0"
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Apple 芯片的 Mac（macOS 13 或更新版本）"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Google 账号"
+        }
+      ],
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "下载安装",
+          "text": "下载安装。从 GitHub 下载 DMG，把 CloudFerry 拖进「应用程序」。",
+          "url": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html#start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "第一次打开时放行一次",
+          "text": "第一次打开时放行一次。App 没有经过苹果公证：先打开一次，提示无法验证时点「完成」，再到「系统设置 → 隐私与安全性」点「仍要打开」。",
+          "url": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html#start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "连接 Google Drive",
+          "text": "连接 Google Drive。第一次打开会出现设置向导：「快速开始」约 1 分钟；经常大量备份的话，推荐花约 5 分钟设置免费的「你自己的 Google 通道」。",
+          "url": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html#start"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "插卡或拖进文件夹",
+          "text": "插卡或拖进文件夹。储存卡会弹出「备份储存卡」窗口；别的文件夹拖进窗口，或在访达里右键「服务 → Upload with CloudFerry」。",
+          "url": "https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html#start"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mac 上用什么上传 Google Drive 最快？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "关键是让很多文件同时传，而且不要先拷到本机。CloudFerry 最多 32 个文件同时上传，分块大小按 Google Drive 调好，文件很多的上传能把千兆宽带跑满。实际速度取决于网络、磁盘和 Google 的限制，可以先用实时测速看看并行能快多少。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google Drive 桌面版太占空间，有不用同步的 Mac 客户端吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有。CloudFerry 不同步、不在本机缓存，只传你选的东西，不占额外磁盘空间。但它不是同步工具：如果你需要一个本地文件夹和网盘自动保持一致，还是要用 Google 官方的桌面版。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么把相机储存卡直接备份到谷歌云盘？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "插上储存卡，在「备份储存卡」窗口填好拍摄日期、项目和机位，点「开始备份」。文件直接从卡传到网盘，传完自动核对，显示「已校验 · 可放心格式化」后再格式化。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google Drive 每天 750 GB 的上传上限是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google 规定每个用户 24 小时内最多向云端硬盘上传和复制 750 GB（Google Workspace 帮助中心），任何软件都没法提高。CloudFerry 按账号统计过去 24 小时的上传量，到了上限就暂停这个账号的上传，之后自动继续；下载不受影响。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "在中国大陆能用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "需要能访问 Google 服务的网络。CloudFerry 直接连接 Google，没有自己的服务器中转。传输由内置的 rclone 完成，它会自动使用标准的代理环境变量（如 HTTPS_PROXY），但 CloudFerry 不会把 macOS「系统设置」里的代理传给它，所以浏览器能打开 Google、App 却连不上时，可能就是这个原因。登录后浏览器回不到 CloudFerry 的，请看登录问题排查。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "免费吗？安全吗？为什么 macOS 说无法验证？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "免费开源（MIT 许可证），没有服务器、没有统计和遥测；Google 登录信息只存在你 Mac 上的 rclone 配置文件里。App 没有经过苹果公证（公证需要付费开发者账号），所以第一次打开会被拦下：点「完成」，再到「系统设置 → 隐私与安全性」点「仍要打开」，每个新版本放行一次。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="../img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
+  <nav>
+    <a class="nav-opt" href="#problems">为什么</a>
+    <a class="nav-opt" href="#features">功能</a>
+    <a class="nav-opt" href="#compare">对比</a>
+    <a href="../setup-google.html#zh">设置教程</a>
+    <a href="#faq">常见问题</a>
+    <!-- i18n:switcher -->
+    <details class="lsw" data-cur="zh" data-label="语言" data-close="关闭">
+      <summary aria-label="语言: 简体中文" title="语言"><svg class="lsw-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13M2.7 4.7h10.6M2.7 11.3h10.6"/></svg><span>简</span></summary>
+      <ul class="lsw-menu">
+        <li><a href="../" hreflang="en" lang="en" data-lang="en" data-hint="This page is available in English." data-go="View in English →">English<small>EN</small></a></li>
+        <li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" data-hint="本页有简体中文版。" data-go="查看中文版 →" aria-current="true">简体中文<small>简</small></a></li>
+        <li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" data-hint="這個頁面也有繁體中文版。" data-go="以繁體中文瀏覽 →">繁體中文<small>繁</small></a></li>
+        <li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja" data-hint="このページは日本語でもご覧いただけます。" data-go="日本語で見る →">日本語<small>JA</small></a></li>
+        <li><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko" data-hint="이 페이지는 한국어로도 볼 수 있어요." data-go="한국어로 보기 →">한국어<small>KO</small></a></li>
+        <li><a href="../es/" hreflang="es" lang="es" data-lang="es" data-hint="Esta página también está disponible en español." data-go="Ver en español →">Español<small>ES</small></a></li>
+        <li><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr" data-hint="Cette page existe aussi en français." data-go="Voir en français →">Français<small>FR</small></a></li>
+        <li><a href="../de/" hreflang="de" lang="de" data-lang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen →">Deutsch<small>DE</small></a></li>
+        <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" data-hint="Esta página também está disponível em português." data-go="Ver em português →">Português (Brasil)<small>PT</small></a></li>
+      </ul>
+    </details>
+    <!-- /i18n:switcher -->
+    <a class="nav-cta" href="https://github.com/brendanc321/CloudFerry/releases/latest">下载</a>
+  </nav>
+</header>
+
+<main id="top" class="guide">
+
+  <!-- INTRO -->
+  <section class="guide-head" id="intro">
+    <p class="kicker reveal">免费开源 · macOS 13+ · Apple 芯片</p>
+    <h1 class="reveal">Mac 版 Google Drive 客户端：<br><span class="grad">把宽带跑满</span>。</h1>
+    <p class="lede reveal" id="answer">想在 Mac 上又快又省心地用 Google Drive（谷歌云端硬盘），可以用 <strong>CloudFerry</strong>：一款免费开源的原生 Mac App。它最多让 32 个文件同时上传下载，大文件下载自动分成多条连接；不同步、不缓存，储存卡直接传到网盘；还能像访达一样浏览和预览，多个 Google 账号和共享云端硬盘并排显示。</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">下载 CloudFerry（免费）</a>
+      <a class="btn" href="../setup-google.html#zh">中文设置教程 →</a>
+    </div>
+    <p class="fine reveal">需要 macOS 13+、Apple 芯片的 Mac。App 未经苹果公证，第一次打开需在「系统设置 → 隐私与安全性」点「仍要打开」。基于 <a href="https://rclone.org">rclone</a>。</p>
+    <p class="lang-links reveal"><a href="../" lang="en" hreflang="en">English</a> · 中文</p>
+    <img class="shot hero-shot reveal" src="../img/transfers-dark.jpg" width="1600" height="1032" alt="CloudFerry 正在把多个文件同时上传到 Google Drive，界面实时显示速度曲线和剩余时间">
+  </section>
+
+  <!-- PROBLEMS -->
+  <section id="problems">
+    <p class="kicker reveal">是不是很熟悉？</p>
+    <h2 class="reveal">在 Mac 上用 Google Drive，常见这几个坑。</h2>
+    <div class="pains big2">
+      <article class="pain hero-pain reveal">
+        <div class="pain-q">“千兆宽带，Google Drive 上传却只有几百 Mbps。”</div>
+        <p>传几千张照片时最明显：每个文件都要单独开始、单独确认，同时在传的文件一少，线路就在文件之间空着。</p>
+        <div class="fix">→ CloudFerry <b>最多 32 个文件同时传</b>，让线路一直是满的。（Google Drive 单个文件上传只走一条连接，提速来自多个文件同时传。）</div>
+      </article>
+      <article class="pain hero-pain reveal">
+        <div class="pain-q">“桌面版 Google 云端硬盘把我的 Mac 塞满了。”</div>
+        <p>按 Google 的说明，桌面版的「镜像」模式会在电脑上保留<a href="https://support.google.com/drive/answer/13401938?hl=zh-Hans" target="_blank" rel="noopener">完整副本</a>，「在线访问」模式也会在本机存放最近或经常使用的文件；而且上传的文件夹<a href="https://support.google.com/drive/answer/13470231?hl=zh-Hans" target="_blank" rel="noopener">不能超过缓存文件夹所在分区的可用空间</a>。</p>
+        <div class="fix">→ <b>CloudFerry 不同步、不缓存</b>：文件直接从储存卡流向网盘，只剩 50 GB 空间的笔记本也能备份 1 TB 的卡。</div>
+      </article>
+    </div>
+    <div class="pains small3">
+      <article class="pain reveal">
+        <div class="pain-q">🧩 “下载一个文件夹，变成好几个 zip。”</div>
+        <p>网页版下载文件夹会先打包成 zip，大的会拆成多个 2 GB 的 zip（<a href="https://workspaceupdates.googleblog.com/2016/08/improvements-to-downloading-files-and-folders-in-Drive.html" target="_blank" rel="noopener">Google 官方博客</a>）。</p>
+        <div class="fix">→ <b>拖到访达就行</b>：下载下来还是文件夹，多线程。</div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">🖱 “在浏览器里管理文件太累。”</div>
+        <p>几千个文件在网页里挑、搬、找出最占空间的文件夹，都不如在访达里顺手。</p>
+        <div class="fix">→ <b>像访达一样的窗口</b>：缩略图、空格预览、文件夹大小自动算好。</div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-q">😵 “真的都传完了？卡能格式化吗？”</div>
+        <p>进度条到了 100%，可几千个文件真的都在网盘里吗？</p>
+        <div class="fix">→ <b>传完逐个核对</b>。整张卡都备份、核对通过，才显示「已校验 · 可放心格式化」。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="split" id="features">
+    <div class="split-text reveal">
+      <p class="kicker">像访达一样浏览</p>
+      <h2>把 Google Drive 当访达用。</h2>
+      <p>照片和视频都有缩略图；按空格预览，视频不用下载就能拖进度看。从访达拖进来就是上传，拖到桌面就是下载。文件夹大小自动算好。</p>
+      <ul class="ticks">
+        <li>「与我共享」，打开朋友发来的分享链接直接下载</li>
+        <li>上传时自动跳过 <code>.DS_Store</code>、<code>._*</code> 这类系统杂项</li>
+      </ul>
+    </div>
+    <div class="reveal"><img class="shot" src="../img/browse-dark.jpg" width="1600" height="1032" loading="lazy" alt="CloudFerry 的浏览网盘页面：像访达一样以缩略图显示 Google Drive 里的照片"></div>
+  </section>
+
+  <section class="split reverse" id="cards">
+    <div class="split-text reveal">
+      <p class="kicker">储存卡直传</p>
+      <h2>储存卡直接备份到谷歌云盘。</h2>
+      <p>插上相机储存卡，CloudFerry 会问你拍摄日期（自动读取片段的拍摄时间）、项目和机位，网盘里的文件夹就像 <code>2026.11.25 Brand Film/Cam A/</code>，卡里的目录结构原样保留。同一机位的第二张卡进 <code>Card 2</code>。</p>
+      <ul class="ticks">
+        <li>整张卡，或点「挑选…」按类型、拍摄日、文件夹只传一部分</li>
+        <li>传到一半拔了卡，任务会等这张卡，插回去接着传</li>
+        <li>多卡排队整夜挂机，自动处理每天约 750 GB 的上传上限</li>
+      </ul>
+    </div>
+    <div class="reveal"><img class="shot tall" src="../img/card-import-dark.jpg" width="1000" height="1124" loading="lazy" alt="CloudFerry「备份储存卡」窗口：为每张卡填写拍摄日期、项目和机位，同一机位的第二张卡自动放进 Card 2"></div>
+  </section>
+
+  <section class="split" id="accounts">
+    <div class="split-text reveal">
+      <p class="kicker">多账号 · 共享云端硬盘</p>
+      <h2>个人和公司账号，并排放着。</h2>
+      <p>每个 Google 账号按邮箱（或你起的名字）分组，下面是「我的云端硬盘」、共享云端硬盘和「与我共享」。点「添加 Google 账号…」接上公司的 Google Workspace，储存卡也能直接备份进团队的共享云端硬盘。</p>
+      <ul class="ticks">
+        <li>每天约 750 GB 的上传上限按账号分别计算</li>
+        <li>跨账号拖文件会先问你，再通过队列复制</li>
+      </ul>
+    </div>
+    <div class="reveal"><img class="shot" src="../img/browse-accounts-dark.jpg" width="1600" height="1032" loading="lazy" alt="CloudFerry 侧边栏同时显示两个 Google 账号，各自有我的云端硬盘、共享云端硬盘和与我共享"></div>
+  </section>
+
+  <section class="split reverse" id="organize">
+    <div class="split-text reveal">
+      <p class="kicker">查重整理</p>
+      <h2>找回被重复文件占掉的空间。</h2>
+      <p>「整理网盘」扫描一次（只读文件清单，不下载任何东西），就能找出<b>重复文件</b>（按校验码比对）、最占空间的<b>大文件</b>、<code>.DS_Store</code> 这类<b>系统杂项</b>和<b>空文件夹</b>；还能按日期归档照片、批量重命名。清理掉的文件都先进 Google Drive 回收站，可以恢复；只有「清空回收站」是永久删除，而且会问你两次。</p>
+    </div>
+    <div class="reveal"><img class="shot" src="../img/organize-dark.jpg" width="1400" height="1139" loading="lazy" alt="CloudFerry 整理网盘页面：存储空间概览、重复文件、大文件、系统杂项和空文件夹"></div>
+  </section>
+
+  <section id="viewer">
+    <p class="kicker reveal">照片 · 视频查看</p>
+    <h2 class="reveal">不下载，先看清楚。</h2>
+    <p class="lede left reveal">在「浏览网盘」里按空格：照片放大时才加载原图，旁边列出相机、镜头、光圈、快门、ISO 和拍摄地点。视频直接从网盘播放，<b>J / K / L</b> 变速，<b>← / →</b> 逐帧，<b>I / O</b> 设入出点，<b>⌘E</b> 导出这一段，<b>⌘S</b> 保存当前画面。</p>
+    <div class="mini-grid">
+      <div class="reveal"><img class="shot" src="../img/viewer-photo-dark.jpg" width="1200" height="816" loading="lazy" alt="CloudFerry 照片查看器：右侧显示相机、镜头和曝光参数，底部是同一文件夹的胶片条"></div>
+      <div class="reveal"><img class="shot" src="../img/viewer-video-dark.jpg" width="1200" height="816" loading="lazy" alt="CloudFerry 视频查看器：时间码、入出点、保存画面和导出片段"></div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare">
+    <p class="kicker reveal">对比</p>
+    <h2 class="reveal">和 Google 官方工具、rclone 比一比。</h2>
+    <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th></th><th>CloudFerry</th><th>桌面版 Google 云端硬盘</th><th>网页版</th><th>rclone 命令行</th></tr></thead>
+      <tbody>
+        <tr><td>不在 Mac 上留副本或缓存</td><td>✅</td><td>⚠️ 镜像存完整副本；在线访问也存常用文件</td><td>✅</td><td>✅</td></tr>
+        <tr><td>文件夹下载后还是文件夹</td><td>✅</td><td>✅</td><td>❌ 打包成 zip</td><td>✅</td></tr>
+        <tr><td>能设定同时传几个文件</td><td>✅ 最多 32 个</td><td>❌ 只能限速</td><td>❌</td><td>✅</td></tr>
+        <tr><td>储存卡按日期、项目、机位归档</td><td>✅</td><td>❌</td><td>❌</td><td>⚠️ 要写脚本</td></tr>
+        <tr><td>同时用多个 Google 账号</td><td>✅</td><td>✅ 最多 4 个</td><td>⚠️ 可同时登录，要来回切换</td><td>✅</td></tr>
+        <tr><td>不用命令行</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        <tr><td>价格</td><td>免费开源（MIT）</td><td>免费</td><td>免费</td><td>免费开源（MIT）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine reveal">Google 产品的说明来自 Google 帮助中心：<a href="https://support.google.com/drive/answer/13401938?hl=zh-Hans" target="_blank" rel="noopener">在线访问与镜像文件</a>、<a href="https://support.google.com/drive/answer/13470231?hl=zh-Hans" target="_blank" rel="noopener">桌面版设置（多账号、限速）</a>、<a href="https://support.google.com/accounts/answer/1721977?hl=zh-Hans" target="_blank" rel="noopener">同时登录多个账号</a>，以及 <a href="https://workspaceupdates.googleblog.com/2016/08/improvements-to-downloading-files-and-folders-in-Drive.html" target="_blank" rel="noopener">Google Workspace 官方博客</a>。实际速度取决于你的网络、磁盘和 Google 的限制。</p>
+  </section>
+
+  <!-- GET STARTED -->
+  <section id="start">
+    <p class="kicker reveal">开始使用</p>
+    <h2 class="reveal">几分钟就能用上。</h2>
+    <ol class="steps">
+      <li class="reveal"><b>下载安装。</b>从 <a href="https://github.com/brendanc321/CloudFerry/releases/latest">GitHub</a> 下载 DMG，把 CloudFerry 拖进「应用程序」。</li>
+      <li class="reveal"><b>第一次打开时放行一次。</b>App 没有经过苹果公证：先打开一次，提示无法验证时点「完成」，再到「系统设置 → 隐私与安全性」点「仍要打开」。</li>
+      <li class="reveal"><b>连接 Google Drive。</b>第一次打开会出现设置向导：「快速开始」约 1 分钟；经常大量备份的话，推荐花约 5 分钟设置免费的「你自己的 Google 通道」。</li>
+      <li class="reveal"><b>插卡或拖进文件夹。</b>储存卡会弹出「备份储存卡」窗口；别的文件夹拖进窗口，或在访达里右键「服务 → Upload with CloudFerry」。</li>
+    </ol>
+    <div class="callout-note reveal"><b>网络要能访问 Google。</b>CloudFerry 直接连接 Google，没有自己的服务器中转，所以你所在的网络需要能正常使用 Google 服务。界面支持简体中文。详细步骤和登录报错的解决办法见<a href="../setup-google.html#zh">中文设置教程</a>，也可以看 GitHub 上<a href="https://github.com/brendanc321/CloudFerry#readme">项目说明页底部的「简体中文简介」</a>和<a href="https://github.com/brendanc321/CloudFerry/blob/main/docs/getting-started.md#%E4%B8%AD%E6%96%87">中文开始使用指南</a>。</div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="kicker reveal">常见问题</p>
+    <h2 class="reveal">常见问题</h2>
+    <details class="reveal"><summary>Mac 上用什么上传 Google Drive 最快？</summary><p>关键是让很多文件同时传，而且不要先拷到本机。CloudFerry 最多 32 个文件同时上传，分块大小按 Google Drive 调好，文件很多的上传能把千兆宽带跑满。实际速度取决于网络、磁盘和 Google 的限制，可以先用<a href="../#speedcheck">实时测速</a>看看并行能快多少。</p></details>
+    <details class="reveal"><summary>Google Drive 桌面版太占空间，有不用同步的 Mac 客户端吗？</summary><p>有。CloudFerry 不同步、不在本机缓存，只传你选的东西，不占额外磁盘空间。但它不是同步工具：如果你需要一个本地文件夹和网盘自动保持一致，还是要用 Google 官方的桌面版。</p></details>
+    <details class="reveal"><summary>怎么把相机储存卡直接备份到谷歌云盘？</summary><p>插上储存卡，在「备份储存卡」窗口填好拍摄日期、项目和机位，点「开始备份」。文件直接从卡传到网盘，传完自动核对，显示「已校验 · 可放心格式化」后再格式化。</p></details>
+    <details class="reveal"><summary>Google Drive 每天 750 GB 的上传上限是什么？</summary><p>Google 规定每个用户 24 小时内最多向云端硬盘上传和复制 750 GB（<a href="https://support.google.com/a/answer/172541?hl=zh-Hans" target="_blank" rel="noopener">Google Workspace 帮助中心</a>），任何软件都没法提高。CloudFerry 按账号统计过去 24 小时的上传量，到了上限就暂停这个账号的上传，之后自动继续；下载不受影响。</p></details>
+    <details class="reveal"><summary>在中国大陆能用吗？</summary><p>需要能访问 Google 服务的网络。CloudFerry 直接连接 Google，没有自己的服务器中转。传输由内置的 rclone 完成，它会自动使用<a href="https://rclone.org/docs/" target="_blank" rel="noopener">标准的代理环境变量</a>（如 <code>HTTPS_PROXY</code>），但 CloudFerry 不会把 macOS「系统设置」里的代理传给它，所以浏览器能打开 Google、App 却连不上时，可能就是这个原因。登录后浏览器回不到 CloudFerry 的，请看<a href="../setup-google.html#zh-troubleshooting">登录问题排查</a>。</p></details>
+    <details class="reveal"><summary>免费吗？安全吗？为什么 macOS 说无法验证？</summary><p>免费开源（MIT 许可证），没有服务器、没有统计和遥测；Google 登录信息只存在你 Mac 上的 rclone 配置文件里。App 没有经过苹果公证（公证需要付费开发者账号），所以第一次打开会被拦下：点「完成」，再到「系统设置 → 隐私与安全性」点「仍要打开」，每个新版本放行一次。</p></details>
+  </section>
+
+  <!-- MORE GUIDES -->
+  <section id="guides">
+    <p class="kicker reveal">更多教程（英文）</p>
+    <h2 class="reveal">按问题找答案。</h2>
+    <ul class="list reveal">
+      <li><a href="../upload-large-files-google-drive-fast-mac.html">在 Mac 上快速上传大文件到 Google Drive</a></li>
+      <li><a href="../download-google-drive-folder-without-zip.html">下载 Google Drive 文件夹，不被打包成 zip</a></li>
+      <li><a href="../backup-sd-card-to-google-drive-mac.html">把 SD 卡、储存卡备份到 Google Drive</a></li>
+      <li><a href="../google-drive-for-desktop-alternative-mac.html">不想用 Google Drive 桌面版？Mac 上的替代方案</a></li>
+      <li><a href="../google-drive-750gb-upload-limit.html">Google Drive 每天 750 GB 上传上限</a></li>
+    </ul>
+    <p class="fine reveal">英文主页的功能详解：<a href="../#cards" lang="en">Card backup</a> · <a href="../#organize" lang="en">Organize</a> · <a href="../#faq" lang="en">FAQ</a></p>
+  </section>
+
+  <section class="closing">
+    <h2 class="reveal">给 Google Drive 配一个像样的 Mac 客户端。</h2>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">下载 CloudFerry（免费）</a>
+      <a class="btn" href="https://github.com/brendanc321/CloudFerry">在 GitHub 查看源代码</a>
+    </div>
+    <p class="fine reveal">最后更新：2026 年 12 月 5 日</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><a href="./">CloudFerry</a> · <a href="../privacy.html">隐私政策</a> · <a href="https://github.com/brendanc321/CloudFerry">源代码</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">报告问题</a> · <a href="../" lang="en" hreflang="en">English</a></p>
+  <p>CloudFerry 是独立的开源项目，与 Google 没有关联，也未获得 Google 认可。Google Drive 是 Google LLC 的商标。</p>
+</footer>
+<script src="../site.js?v=20261205" defer></script>
+<script src="../lang.js?v=20261205" defer></script>
+</body>
+</html>

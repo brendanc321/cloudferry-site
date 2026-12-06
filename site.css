@@ -375,3 +375,40 @@ main code{overflow-wrap:anywhere}
   .spin{display:none}
 }
 .w-row .rec{background:var(--warn)}
+
+/* ---------- language switcher (nav globe menu) + "view in your language" hint — shared by every page ---------- */
+.lsw{position:relative;margin:0 0 0 18px;padding:0;background:none;clip-path:none}  /* undo the FAQ details{} style */
+.lsw>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:7px 9px;cursor:pointer;user-select:none;-webkit-user-select:none;
+  color:var(--muted);font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;clip-path:var(--cut);transition:color .2s ease,background .2s ease}
+.lsw>summary::-webkit-details-marker{display:none}
+.lsw>summary:hover,.lsw[open]>summary{color:var(--text);background:var(--panel2)}
+.lsw>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lsw-globe{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.25}
+.lsw-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:30;min-width:210px;margin:0;padding:6px;list-style:none;
+  background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  transform-origin:100% 0;animation:lswIn .18s cubic-bezier(.2,.7,.2,1)}
+@keyframes lswIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.nav nav .lsw .lsw-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:8px 10px;color:var(--muted);font-size:14.5px;line-height:1.3}
+.nav nav .lsw .lsw-menu a:hover{color:var(--text);background:var(--panel2);text-decoration:none}
+.nav nav .lsw .lsw-menu a[aria-current]{color:var(--text)}
+.nav nav .lsw .lsw-menu a[aria-current]::after{content:"";width:10px;height:6px;margin-top:-3px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.lsw-menu small{font:600 11px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:640px){.lsw{margin-left:8px}.lsw-menu{right:-60px}}
+.lhint{position:fixed;left:50%;bottom:18px;z-index:40;display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px);padding:10px 8px 10px 16px;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:var(--cut);color:var(--text);font-size:14.5px;transform:translateX(-50%);animation:lhintIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lhintIn{from{opacity:0;transform:translate(-50%,14px)}}
+.lhint a{font-weight:700;white-space:nowrap}
+.lhint button{all:unset;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;color:var(--muted);font-size:20px;line-height:1}
+.lhint button:hover{color:var(--text)}
+.lhint button:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:640px){
+  .lhint{left:10px;right:10px;bottom:10px;max-width:none;gap:10px;padding:8px 6px 8px 12px;font-size:13.5px;transform:none;animation-name:lhintInM}
+  .lhint span{flex:1;min-width:0}
+}
+@keyframes lhintInM{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.lsw-menu,.lhint{animation:none}}
+/* body{overflow-x:hidden} makes <body> a scroll container that focus/scrollIntoView can shift sideways
+   (by the hero glow's overflow); clip cuts the overflow without making it scrollable */
+@supports (overflow:clip){body{overflow-x:clip}}

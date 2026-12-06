@@ -1,6 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://brendanc321.github.io/cloudferry-site/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://brendanc321.github.io/cloudferry-site/setup-google.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://brendanc321.github.io/cloudferry-site/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/zh-hant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/pt-br/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brendanc321.github.io/cloudferry-site/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://brendanc321.github.io/cloudferry-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://brendanc321.github.io/cloudferry-site/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brendanc321.github.io/cloudferry-site/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brendanc321.github.io/cloudferry-site/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brendanc321.github.io/cloudferry-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brendanc321.github.io/cloudferry-site/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brendanc321.github.io/cloudferry-site/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://brendanc321.github.io/cloudferry-site/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brendanc321.github.io/cloudferry-site/"/></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/google-drive-for-desktop-alternative-mac.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/upload-large-files-google-drive-fast-mac.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/download-google-drive-folder-without-zip.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/remove-ds-store-files-google-drive.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/backup-sd-card-to-google-drive-mac.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/preview-google-drive-videos-mac.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/google-drive-duplicate-finder.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/multiple-google-drive-accounts-mac.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/rclone-gui-mac.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/zh/google-drive-mac-client.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://brendanc321.github.io/cloudferry-site/setup-google.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://brendanc321.github.io/cloudferry-site/privacy.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Drive 750 GB Upload Limit Explained | CloudFerry</title>
+<meta name="description" content="Google Drive lets each user upload about 750 GB per 24 hours across My Drive and shared drives. What happens when you hit it, and how to plan big backups.">
+<link rel="canonical" href="https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CloudFerry">
+<meta property="og:title" content="Google Drive's 750 GB daily upload limit, explained">
+<meta property="og:description" content="What counts, when it refreshes, what happens to the upload in progress, and how to plan a multi-terabyte backup around it.">
+<meta property="og:url" content="https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html">
+<meta property="og:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Drive's 750 GB daily upload limit, explained">
+<meta name="twitter:description" content="What counts, when it refreshes, and how to plan big backups around it, with sources from Google's own help pages.">
+<meta name="twitter:image" content="https://brendanc321.github.io/cloudferry-site/img/og.png">
+<link rel="stylesheet" href="site.css?v=20261205">
+<style>
+.guide-head h1{font-size:clamp(34px,4.8vw,56px)}
+.guide h3{margin-top:30px}
+.guide .src li{font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html#article",
+      "headline": "Google Drive's 750 GB daily upload limit, explained",
+      "description": "Google Drive lets each user upload about 750 GB per 24 hours across My Drive and shared drives. What happens when you hit it, and how to plan big backups.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CloudFerry",
+        "url": "https://brendanc321.github.io/cloudferry-site/"
+      },
+      "image": "https://brendanc321.github.io/cloudferry-site/img/transfers-dark.jpg",
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html",
+        "url": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html",
+        "name": "Google Drive 750 GB Upload Limit Explained | CloudFerry"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CloudFerry",
+          "item": "https://brendanc321.github.io/cloudferry-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Google Drive's 750 GB daily upload limit, explained",
+          "item": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When does Google Drive's 750 GB upload limit reset?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google says the limit refreshes within 24 hours, and it doesn't publish a fixed reset time. CloudFerry treats it as a rolling 24 hours: it counts what you uploaded in the past 24 hours, and once Google refuses an upload it waits 24 hours before trying that account again. You can try sooner from the task."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the 750 GB limit include shared drives and copies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Google counts uploads and copies together, across My Drive and all shared drives, for each user. Uploading into a company Shared drive uses your own allowance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I upload a single file larger than 750 GB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Google Drive accepts files up to 5 TB, and the first file that crosses the limit still completes. After that, nothing more uploads until the limit refreshes. Files over 750 GB can't be copied inside Drive, so download and upload them again instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the 750 GB limit apply to downloads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it covers uploads and copies. Google doesn't publish a daily download cap; rclone's documentation mentions an undocumented limit of about 10 TiB a day. Separately, Google may temporarily block a file that many people download in a short time, and says this typically resets within 24 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a bigger storage plan or my own Google key raise the limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google describes the limit per user and doesn't document a plan that raises it. Using a different app, or your own Google key in CloudFerry, doesn't change it either. Your own key helps with throttling, not with the daily allowance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I see how much I've uploaded today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google's help pages don't describe a counter for it. CloudFerry's live monitor shows how much you've uploaded in the past 24 hours and how much is left, and a card or drive that won't fit into what's left is flagged before you start."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html#howto",
+      "name": "Plan a large Google Drive backup around the 750 GB daily upload limit with CloudFerry",
+      "description": "Queue cards, drives and folders in CloudFerry, see how many days the upload will take, and let it pause and resume around Google Drive's 750 GB per 24 hours upload limit automatically.",
+      "inLanguage": "en",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "CloudFerry for Mac"
+        }
+      ],
+      "about": {
+        "@id": "https://brendanc321.github.io/cloudferry-site/#app"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Queue everything",
+          "url": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html#step-1",
+          "text": "Plug in your cards, or drag SSDs and folders onto the window or the Dock icon. Camera cards open the Back up cards window; everything else joins the queue. New to CloudFerry? It's free; the first launch needs Open Anyway because it isn't notarized by Apple, and connecting Google Drive takes about a minute."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "See the plan before you leave",
+          "url": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html#step-2",
+          "text": "On the Transfers page, a card or drive that holds more than what's left of today's allowance is marked, for example More than today's remaining quota (~460 GB); will finish over 2 days automatically. The live monitor's upload tile counts the past 24 hours and shows what's left, and the all done ≈ forecast already includes the pauses."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Walk away",
+          "url": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html#step-3",
+          "text": "When Google says stop, CloudFerry pauses uploads to that account and shows when they'll resume. Downloads keep going, and your other Google accounts keep uploading. Your Mac may sleep in the meantime; the queue picks up again when it wakes. Click ⚡︎ on a task to try sooner."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Come back to a checked backup",
+          "url": "https://brendanc321.github.io/cloudferry-site/google-drive-750gb-upload-limit.html#step-4",
+          "text": "Uploads resume without re-sending finished files, and every file is checked against Drive at the end. Safe to format only appears when a whole card is there and the check passed."
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="img/favicon.png" alt="" width="28" height="28">CloudFerry</a>
+  <nav>
+    <a class="nav-opt" href="#plan">Plan</a>
+    <a class="nav-opt" href="#steps">Steps</a>
+    <a href="#faq">FAQ</a>
+    <!-- i18n:switcher -->
+    <details class="lsw" data-cur="en" data-label="Language" data-close="Close">
+      <summary aria-label="Language: English" title="Language"><svg class="lsw-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13M2.7 4.7h10.6M2.7 11.3h10.6"/></svg><span>EN</span></summary>
+      <ul class="lsw-menu">
+        <li><a href="./" hreflang="en" lang="en" data-lang="en" data-hint="This page is available in English." data-go="View in English →" aria-current="true">English<small>EN</small></a></li>
+        <li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" data-hint="本页有简体中文版。" data-go="查看中文版 →">简体中文<small>简</small></a></li>
+        <li><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant" data-hint="這個頁面也有繁體中文版。" data-go="以繁體中文瀏覽 →">繁體中文<small>繁</small></a></li>
+        <li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja" data-hint="このページは日本語でもご覧いただけます。" data-go="日本語で見る →">日本語<small>JA</small></a></li>
+        <li><a href="ko/" hreflang="ko" lang="ko" data-lang="ko" data-hint="이 페이지는 한국어로도 볼 수 있어요." data-go="한국어로 보기 →">한국어<small>KO</small></a></li>
+        <li><a href="es/" hreflang="es" lang="es" data-lang="es" data-hint="Esta página también está disponible en español." data-go="Ver en español →">Español<small>ES</small></a></li>
+        <li><a href="fr/" hreflang="fr" lang="fr" data-lang="fr" data-hint="Cette page existe aussi en français." data-go="Voir en français →">Français<small>FR</small></a></li>
+        <li><a href="de/" hreflang="de" lang="de" data-lang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen →">Deutsch<small>DE</small></a></li>
+        <li><a href="pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" data-hint="Esta página também está disponível em português." data-go="Ver em português →">Português (Brasil)<small>PT</small></a></li>
+      </ul>
+    </details>
+    <!-- /i18n:switcher -->
+    <a class="nav-cta" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download</a>
+  </nav>
+</header>
+
+<main id="top" class="guide">
+
+  <!-- ANSWER -->
+  <section class="guide-head" id="answer">
+    <p class="kicker reveal">Guide · Google Drive limits</p>
+    <h1 class="reveal">Google Drive's <span class="grad">750 GB daily upload limit</span>, explained</h1>
+    <p class="lede reveal">Google Drive lets each user upload or copy about 750 GB in 24 hours, counting My Drive and all shared drives together. When you reach it, new uploads are refused until the limit refreshes, within 24 hours; the file already crossing the line still finishes, and downloads aren't affected. CloudFerry tracks this per account, pauses at the limit and resumes on its own.</p>
+  </section>
+
+  <!-- WHAT -->
+  <section id="what">
+    <p class="kicker reveal">The rules</p>
+    <h2 class="reveal">What counts toward the 750 GB</h2>
+    <p class="lede left reveal">Google spells the limit out in its <a href="https://support.google.com/a/answer/172541" target="_blank" rel="noopener">Google Workspace help</a> and its <a href="https://developers.google.com/drive/api/guides/limits" target="_blank" rel="noopener">Drive API documentation</a>. rclone's <a href="https://rclone.org/drive/" target="_blank" rel="noopener">Google Drive documentation</a> describes the same daily upload limit.</p>
+    <ul class="ticks reveal">
+      <li><b>Per user, per 24 hours.</b> About 750 GB of uploads <em>and</em> copies, across My Drive and every shared drive you upload to.</li>
+      <li><b>Big files are allowed.</b> A single file can be up to 5 TB. Only the first file that breaks the limit completes; after that, nothing more uploads until the limit refreshes.</li>
+      <li><b>Copies count too.</b> <em>Make a copy</em> uses the same allowance, and files larger than 750 GB can't be copied inside Drive. Google's advice is to download and upload them again.</li>
+      <li><b>It refreshes within 24 hours.</b> Google doesn't publish a fixed reset time.</li>
+      <li><b>Downloads are separate.</b> They don't use the 750 GB. rclone's documentation mentions a separate, undocumented download limit of about 10 TiB a day.</li>
+    </ul>
+    <p class="fine reveal">CloudFerry counts 750 GB as 750,000,000,000 bytes, the way Finder shows sizes, which is the cautious reading.</p>
+  </section>
+
+  <!-- WHY IT HURTS -->
+  <section id="why">
+    <p class="kicker reveal">Why it catches people out</p>
+    <h2 class="reveal">A fast line hits the wall before lunch.</h2>
+    <div class="pains big2">
+      <article class="pain hero-pain reveal">
+        <div class="pain-q">“It was flying, then everything stopped.”</div>
+        <p>At a full 1 Gbps, 750 GB takes about <b>1 hour 40 minutes</b>. Queue three 512 GB cards before bed and the upload stops partway through the second one. Google refuses new files with a <code>403</code> error that looks a lot like ordinary rate limiting.</p>
+        <div class="fix">→ CloudFerry recognises the limit, <b>pauses uploads to that account</b> and carries on by itself when Google allows uploads again.</div>
+      </article>
+      <article class="pain hero-pain reveal">
+        <div class="pain-q">“What made it, and what didn't?”</div>
+        <p>Without special handling, a tool may keep retrying for hours or fail the whole job. In the morning you're guessing what arrived and whether the card is safe to format.</p>
+        <div class="fix">→ Finished files are <b>never sent again</b>, and every file is <b>checked against Drive</b> when the queue is done.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan">
+    <p class="kicker reveal">Planning</p>
+    <h2 class="reveal">How many days will my backup take?</h2>
+    <p class="lede left reveal">Divide what you're uploading by 750 GB and round up. On a fast connection the daily limit, not your line, sets the pace. These figures assume nothing else was uploaded to the same account in the previous 24 hours.</p>
+    <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>Data to upload</th><th>Days needed (at least)</th><th>Time on the wire at a full 1 Gbps</th></tr></thead>
+      <tbody>
+        <tr><td>500 GB (a couple of cards)</td><td>1</td><td>≈ 1 h 7 min</td></tr>
+        <tr><td>1 TB (one big card or SSD)</td><td>2</td><td>≈ 2 h 13 min</td></tr>
+        <tr><td>2 TB</td><td>3</td><td>≈ 4 h 27 min</td></tr>
+        <tr><td>4 TB (a full drive)</td><td>6</td><td>≈ 8 h 53 min</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine reveal">Wire times are simple arithmetic (bytes ÷ 125 MB/s), not a benchmark; real speed depends on your connection, your disk and Google. Check yours with the <a href="./#speedcheck">live speed check</a>.</p>
+    <h3 class="reveal">Tips that actually help</h3>
+    <ul class="list reveal">
+      <li><b>Queue everything once and let it run.</b> A queue that resumes on its own beats restarting by hand each morning.</li>
+      <li><b>Put the most important card first.</b> If something has to wait a day, let it be the B-roll.</li>
+      <li><b>Remember that shared drives count.</b> Uploading into a company Shared drive uses your own allowance; a colleague uploading from their account uses theirs.</li>
+    </ul>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <p class="kicker reveal">Step by step</p>
+    <h2 class="reveal">Let CloudFerry handle the limit for you</h2>
+    <ol class="steps">
+      <li class="reveal" id="step-1"><b>Queue everything.</b>
+        <p>Plug in your cards, or drag SSDs and folders onto the window or the Dock icon. Camera cards open the <a href="./#cards">Back up cards</a> window; everything else joins the queue. New to CloudFerry? It's free; the first launch needs <em>Open Anyway</em> because it isn't notarized by Apple, and <a href="setup-google.html">connecting Google Drive</a> takes about a minute.</p></li>
+      <li class="reveal" id="step-2"><b>See the plan before you leave.</b>
+        <p>On the Transfers page, a card or drive that holds more than what's left of today's allowance is marked, for example <em>More than today's remaining quota (~460 GB); will finish over 2 days automatically</em>. The live monitor's upload tile counts the past 24 hours and shows what's left, and the <em>all done ≈</em> forecast already includes the pauses.</p></li>
+      <li class="reveal" id="step-3"><b>Walk away.</b>
+        <p>When Google says stop, CloudFerry pauses uploads to that account and shows when they'll resume. Downloads keep going, and your other Google accounts keep uploading. Your Mac may sleep in the meantime; the queue picks up again when it wakes. Click <em>⚡︎</em> on a task to try sooner.</p></li>
+      <li class="reveal" id="step-4"><b>Come back to a checked backup.</b>
+        <p>Uploads resume without re-sending finished files, and every file is checked against Drive at the end. <em>Safe to format</em> only appears when a whole card is there and the check passed.</p></li>
+    </ol>
+    <div class="reveal" style="margin-top:26px"><img class="shot" src="img/transfers-dark.jpg" width="1600" height="1032" loading="lazy" alt="CloudFerry Transfers page uploading a camera card, with a live speed graph and an Uploaded today tile showing how much of the daily Google Drive limit is left"></div>
+    <p class="cap reveal">The upload tile in the <b>live monitor</b> counts the past 24 hours and shows what's left before Google's limit.</p>
+  </section>
+
+  <!-- OTHER WAYS -->
+  <section id="other-ways">
+    <p class="kicker reveal">Without CloudFerry</p>
+    <h2 class="reveal">Doing it with rclone</h2>
+    <p class="reveal dim">rclone, which CloudFerry runs underneath, has a flag for this: <code>--drive-stop-on-upload-limit</code> makes the upload-limit error fatal, so a copy stops cleanly instead of retrying. You restart it yourself once the limit has refreshed, and files that already arrived are skipped. rclone notes that spotting the limit relies on undocumented Google error messages. The waiting and restarting is the part CloudFerry automates (<a href="rclone-gui-mac.html">rclone GUI for Mac</a>).</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">Questions people ask</h2>
+    <details class="reveal"><summary>When does Google Drive's 750 GB upload limit reset?</summary><p>Google says the limit refreshes within 24 hours, and it doesn't publish a fixed reset time. CloudFerry treats it as a rolling 24 hours: it counts what you uploaded in the past 24 hours, and once Google refuses an upload it waits 24 hours before trying that account again. You can try sooner from the task.</p></details>
+    <details class="reveal"><summary>Does the 750 GB limit include shared drives and copies?</summary><p>Yes. Google counts uploads and copies together, across My Drive and all shared drives, for each user. Uploading into a company Shared drive uses your own allowance.</p></details>
+    <details class="reveal"><summary>Can I upload a single file larger than 750 GB?</summary><p>Yes. Google Drive accepts files up to 5 TB, and the first file that crosses the limit still completes. After that, nothing more uploads until the limit refreshes. Files over 750 GB can't be copied inside Drive, so download and upload them again instead.</p></details>
+    <details class="reveal"><summary>Does the 750 GB limit apply to downloads?</summary><p>No, it covers uploads and copies. Google doesn't publish a daily download cap; rclone's documentation mentions an undocumented limit of about 10 TiB a day. Separately, Google may temporarily block a file that many people download in a short time, and says this typically resets within 24 hours.</p></details>
+    <details class="reveal"><summary>Will a bigger storage plan or my own Google key raise the limit?</summary><p>Google describes the limit per user and doesn't document a plan that raises it. Using a different app, or your own Google key in CloudFerry, doesn't change it either. Your own key helps with throttling, not with the daily allowance.</p></details>
+    <details class="reveal"><summary>How can I see how much I've uploaded today?</summary><p>Google's help pages don't describe a counter for it. CloudFerry's live monitor shows how much you've uploaded in the past 24 hours and how much is left, and a card or drive that won't fit into what's left is flagged before you start.</p></details>
+    <p class="fine reveal">Related: <a href="upload-large-files-google-drive-fast-mac.html">Upload large files to Google Drive fast</a> · <a href="backup-sd-card-to-google-drive-mac.html">Back up an SD card to Google Drive</a> · <a href="multiple-google-drive-accounts-mac.html">Several Google Drive accounts on one Mac</a> · <a href="download-google-drive-folder-without-zip.html">Download a Drive folder without zip files</a></p>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources" style="padding-top:60px">
+    <p class="kicker reveal">Sources</p>
+    <ul class="list src reveal">
+      <li><a href="https://support.google.com/a/answer/172541" target="_blank" rel="noopener">Google Workspace Help: storage and upload limits</a> (750 GB in 24 hours, refresh, 5 TB files, copies)</li>
+      <li><a href="https://developers.google.com/drive/api/guides/limits" target="_blank" rel="noopener">Google Drive API: usage limits</a> (750 GB between My Drive and all shared drives; applies to copies)</li>
+      <li><a href="https://support.google.com/drive/answer/2423534" target="_blank" rel="noopener">Google Drive Help: Download a file</a> (temporary limits on popular files)</li>
+      <li><a href="https://rclone.org/drive/" target="_blank" rel="noopener">rclone documentation: Google Drive</a> (<code>--drive-stop-on-upload-limit</code>, download limit)</li>
+    </ul>
+  </section>
+
+  <section class="closing">
+    <h2 class="reveal">Queue it tonight. It finishes on its own.</h2>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/brendanc321/CloudFerry/releases/latest">Download CloudFerry — free</a>
+      <a class="btn" href="./">← Back to CloudFerry</a>
+    </div>
+    <p class="fine reveal">Free and open source (MIT) · macOS 13+ on Apple Silicon · not notarized by Apple, so the first launch needs <em>Open Anyway</em>.</p>
+    <p class="fine reveal">Last updated: <time datetime="2026-12-05">December 5, 2026</time></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><a href="./">CloudFerry</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/brendanc321/CloudFerry">Source code</a> · <a href="https://github.com/brendanc321/CloudFerry/issues">Report an issue</a></p>
+  <p>CloudFerry is an independent open-source project and is not affiliated with or endorsed by Google. Google Drive is a trademark of Google LLC.</p>
+</footer>
+<script src="site.js?v=20261205" defer></script>
+<script src="lang.js?v=20261205" defer></script>
+</body>
+</html>
