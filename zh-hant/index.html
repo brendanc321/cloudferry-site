@@ -77,7 +77,7 @@
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Cloud storage client / file transfer",
       "operatingSystem": "macOS 13 or later (Apple Silicon)",
-      "softwareVersion": "1.5.0",
+      "softwareVersion": "1.6.0",
       "url": "https://brendanc321.github.io/cloudferry-site/",
       "downloadUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
       "installUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
@@ -287,6 +287,14 @@
         },
         {
           "@type": "Question",
+          "name": "CloudFerry 有我的語言嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有 9 種：English、简体中文、繁體中文、日本語、한국어、Español、Français、Deutsch 和 Português (Brasil)。第一次開啟時會請你選擇，並推薦你 Mac 的語言；之後在「設定 → 語言」隨時切換，不用重新啟動。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "怎麼更新 CloudFerry？",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -343,7 +351,7 @@
   <!-- HERO -->
   <section class="hero hx" id="hero">
     <div class="hx-bg" aria-hidden="true"><div class="hx-glow" id="hxGlow"></div></div>
-    <p class="new14-wrap hx-in"><a class="new14" href="#accounts"><span class="pill">1.5 新功能</span>多帳號、共用雲端硬碟、整理雲端硬碟、照片與影片檢視器 →</a></p>
+    <p class="new14-wrap hx-in"><a class="new14" href="https://github.com/brendanc321/CloudFerry/releases/tag/v1.6.0"><span class="pill">1.6 新功能</span>9 種語言、可還原的右鍵「移動到…」、上傳位置與命名設定 →</a></p>
     <h1 class="hx-h1" id="main">
       <span class="hx-kicker">Mac 版高速 Google 雲端硬碟用戶端</span><span class="vh"> — </span>
       <span class="hx-l1">Mac 上最好用的</span>
@@ -678,7 +686,7 @@
   <!-- ACCOUNTS + SHARED DRIVES (1.5) -->
   <section class="split" id="accounts">
     <div class="split-text reveal">
-      <p class="kicker">1.5 新功能 · 多帳號和共用雲端硬碟</p>
+      <p class="kicker">多帳號和共用雲端硬碟</p>
       <h2>個人和工作帳號，並排使用。</h2>
       <p>兩個 Google 帳號，通常意味著兩個瀏覽器設定檔和沒完沒了的登出登入。在 CloudFerry 裡，每個帳號按電子郵件（或你取的暱稱）列在側邊欄，下面是<b>我的雲端硬碟</b>、它的<b>共用雲端硬碟</b>和<b>與我共用</b>。</p>
       <p><b>加入 Google 帳號…</b>可以把公司的 Google Workspace 接到你自己的帳號旁邊。記憶卡也能直接備份進團隊的共用雲端硬碟。每天 750&nbsp;GB 的上限仍按帳號分別計算。</p>
@@ -695,7 +703,7 @@
   <!-- ORGANIZE (1.5) -->
   <section class="split reverse" id="organize">
     <div class="split-text reveal">
-      <p class="kicker">1.5 新功能 · 整理雲端硬碟</p>
+      <p class="kicker">整理雲端硬碟</p>
       <h2>找回你忘掉的那些 GB。</h2>
       <p>備份幾年下來，同一批素材躺在三個資料夾裡，<code>.DS_Store</code> 到處都是，還有一堆空資料夾。掃描一次只讀取檔案清單（不下載任何東西），就能看出空間都去哪了。</p>
       <p>然後動手整理：每組<b>重複檔案</b>（以總和檢查碼比對）只留一份，清掉<b>垃圾檔案</b>和<b>空資料夾</b>，檢視<b>最大的檔案</b>，<b>把照片按日期歸檔</b>，或<b>批次重新命名</b>選取的檔案。所有東西都<b>先進 Google Drive 垃圾桶</b>，不會誤刪。</p>
@@ -711,7 +719,7 @@
 
   <!-- VIEWER (1.5) -->
   <section id="viewer">
-    <p class="kicker reveal">1.5 新功能 · 照片和影片檢視器</p>
+    <p class="kicker reveal">照片和影片檢視器</p>
     <h2 class="reveal">下載之前，先看清這條素材。</h2>
     <p class="lede left reveal">在「瀏覽雲端硬碟」裡按空白鍵。照片立刻打開，放大時才載入原圖，旁邊列出相機、鏡頭、光圈、快門、ISO 和拍攝地點。影片直接從雲端硬碟串流播放：<b>J / K / L</b> 變速，方向鍵逐格前進，<b>I / O</b> 設定入出點，<b>⌘E</b> 只匯出這一段，<b>⌘S</b> 儲存目前畫面。</p>
     <div class="mini-grid">
@@ -1015,6 +1023,7 @@
     <details class="reveal"><summary>需要 Google Cloud 帳號或自己的 API 金鑰嗎？</summary><p>不需要。第一次打開 CloudFerry 時，簡短的設定流程會幫你連上 Google Drive。<em>快速開始</em>用 rclone 的公用通道，大約一分鐘就能登入。如果經常大量備份，我們建議建立你自己的免費 Google 通道（約 5 分鐘，只需一次）：公用通道有很多 App 同時在用，所以會被 Google 限速。App 裡有逐步清單，我們的 <a href="../setup-google.html#zh">Google Drive 設定教學</a>也有。</p></details>
     <details class="reveal"><summary>往朋友的共用資料夾裡上傳，佔的是誰的空間？</summary><p>檔案佔用的是上傳者（擁有者）的空間——往朋友的資料夾裡上傳，佔用你的空間，反過來也一樣。</p></details>
     <details class="reveal"><summary>支援 Dropbox、OneDrive 或 S3 嗎？</summary><p>支援——它是 rclone 的原生 Mac 前端，所以支援 70 多種雲端服務，也能用你現有的 rclone 遠端設定。Google Drive 在 App 內就能設定好；其他雲端服務，CloudFerry 會幫你在終端機裡打開 rclone 內建的設定精靈。縮圖、資料夾大小和共用是 Google Drive 專屬功能。</p></details>
+    <details class="reveal"><summary>CloudFerry 有我的語言嗎？</summary><p>有 9 種：English、简体中文、繁體中文、日本語、한국어、Español、Français、Deutsch 和 Português (Brasil)。第一次開啟時會請你選擇，並推薦你 Mac 的語言；之後在「設定 → 語言」隨時切換，不用重新啟動。</p></details>
     <details class="reveal"><summary>怎麼更新 CloudFerry？</summary><p>選擇 <em>CloudFerry → 檢查更新…</em>（選單列選單和 ⌘K 裡也有）。它只向 GitHub 發一個匿名請求；如果有新版本，會顯示更新內容，並附一個打開下載頁的按鈕。CloudFerry 從不自己下載或安裝任何東西。也可以開啟每週自動檢查，預設是關閉的。</p></details>
     <details class="reveal"><summary>它免費嗎？安全嗎？</summary><p>免費開源（MIT）。沒有伺服器，沒有遙測；你的 Google 登入資訊只存在本機的 rclone 設定裡，檔案直接在你的 Mac 和雲端之間傳輸。檢查更新只在你主動按一下、或開啟每週檢查時，向 GitHub 發一個匿名請求。</p></details>
   </section>

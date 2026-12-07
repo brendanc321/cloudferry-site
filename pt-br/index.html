@@ -77,7 +77,7 @@
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Cloud storage client / file transfer",
       "operatingSystem": "macOS 13 or later (Apple Silicon)",
-      "softwareVersion": "1.5.0",
+      "softwareVersion": "1.6.0",
       "url": "https://brendanc321.github.io/cloudferry-site/",
       "downloadUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
       "installUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
@@ -287,6 +287,14 @@
         },
         {
           "@type": "Question",
+          "name": "O CloudFerry está no meu idioma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, em 9: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch e Português (Brasil). Ele pergunta na primeira abertura, recomenda o idioma do seu Mac e você pode trocar quando quiser em Ajustes → Idioma, sem reiniciar."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Como atualizo o CloudFerry?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -343,7 +351,7 @@
   <!-- HERO -->
   <section class="hero hx" id="hero">
     <div class="hx-bg" aria-hidden="true"><div class="hx-glow" id="hxGlow"></div></div>
-    <p class="new14-wrap hx-in"><a class="new14" href="#accounts"><span class="pill">Novo na 1.5</span>Duas contas, drives compartilhados, Organizar, visualizador de fotos e vídeos →</a></p>
+    <p class="new14-wrap hx-in"><a class="new14" href="https://github.com/brendanc321/CloudFerry/releases/tag/v1.6.0"><span class="pill">Novo na 1.6</span>9 idiomas, “Mover para…” com desfazer, para onde vão os envios e como nomear →</a></p>
     <h1 class="hx-h1" id="main">
       <span class="hx-kicker">Cliente rápido do Google Drive para Mac</span><span class="vh"> — </span>
       <span class="hx-l1">O app do Google Drive</span>
@@ -678,7 +686,7 @@
   <!-- ACCOUNTS + SHARED DRIVES (1.5) -->
   <section class="split" id="accounts">
     <div class="split-text reveal">
-      <p class="kicker">Novo na 1.5 · Contas e drives compartilhados</p>
+      <p class="kicker">Contas e drives compartilhados</p>
       <h2>Pessoal e trabalho, lado a lado.</h2>
       <p>Duas contas Google geralmente significam dois perfis no navegador e muito sai e entra de conta. No CloudFerry, cada conta fica na barra lateral com o seu e-mail, ou um apelido que você escolher, com <b>Meu Drive</b>, os seus <b>drives compartilhados</b> e <b>Compartilhados comigo</b>.</p>
       <p><b>Adicionar conta Google…</b> conecta o Google Workspace da sua empresa ao lado da sua conta pessoal. Faça backup de um cartão direto no drive compartilhado da equipe. O limite de 750&nbsp;GB/dia continua sendo controlado por conta.</p>
@@ -695,7 +703,7 @@
   <!-- ORGANIZE (1.5) -->
   <section class="split reverse" id="organize">
     <div class="split-text reveal">
-      <p class="kicker">Novo na 1.5 · Organizar</p>
+      <p class="kicker">Organizar</p>
       <h2>Encontre os gigabytes que você esqueceu.</h2>
       <p>Anos de backups deixam os mesmos clipes em três pastas, arquivos <code>.DS_Store</code> por toda parte e pastas sem nada dentro. Uma análise lê só a lista de arquivos (sem downloads) e mostra para onde foi o espaço.</p>
       <p>Depois, arrume tudo: mantenha uma cópia de cada <b>duplicado</b> (identificado por checksum), elimine <b>lixo</b> e <b>pastas vazias</b>, revise os <b>maiores arquivos</b>, <b>organize fotos em pastas por data</b> ou <b>renomeie em lote</b> uma seleção. Tudo vai <b>primeiro para a Lixeira do Google Drive</b>, então nada se perde por acidente.</p>
@@ -711,7 +719,7 @@
 
   <!-- VIEWER (1.5) -->
   <section id="viewer">
-    <p class="kicker reveal">Novo na 1.5 · Visualizador de fotos e vídeos</p>
+    <p class="kicker reveal">Visualizador de fotos e vídeos</p>
     <h2 class="reveal">Confira o take antes de baixar.</h2>
     <p class="lede left reveal">Pressione Espaço em Navegar. As fotos abrem na hora e só carregam o original quando você amplia, com câmera, lente, abertura, obturador, ISO e local ao lado. Os vídeos são transmitidos direto do Drive: <b>J / K / L</b> para avançar e voltar, setas para ir quadro a quadro, <b>I / O</b> para marcar um trecho, <b>⌘E</b> para exportar só esse clipe e <b>⌘S</b> para salvar um quadro.</p>
     <div class="mini-grid">
@@ -1015,6 +1023,7 @@
     <details class="reveal"><summary>Preciso de uma conta no Google Cloud ou da minha própria chave de API?</summary><p>Não. Na primeira vez que você abre o CloudFerry, uma configuração curta conecta o Google Drive. O <em>Início rápido</em> faz login com a chave compartilhada do rclone em cerca de um minuto. Para backups grandes ou diários, recomendamos a sua própria chave grátis do Google (cerca de 5 minutos, uma vez só): a chave compartilhada é usada por muitos apps ao mesmo tempo, então o Google a limita. O app tem um passo a passo, e o nosso <a href="../setup-google.html">guia de configuração do Google Drive</a> também.</p></details>
     <details class="reveal"><summary>Quando eu envio arquivos para a pasta compartilhada de um amigo, o armazenamento de quem é usado?</summary><p>No Google Drive, os arquivos contam no armazenamento de quem os envia (o proprietário) — enviar para a pasta de um amigo usa o seu armazenamento, e vice-versa.</p></details>
     <details class="reveal"><summary>Funciona com Dropbox, OneDrive ou S3?</summary><p>Sim — o CloudFerry é uma interface nativa de Mac para o rclone, então funciona com mais de 70 nuvens e com os remotos do rclone que você já tem. O Google Drive é configurado dentro do app; para outras nuvens, o CloudFerry abre para você o assistente de configuração do próprio rclone no Terminal. Miniaturas, tamanhos de pastas e compartilhamento são específicos do Google Drive.</p></details>
+    <details class="reveal"><summary>O CloudFerry está no meu idioma?</summary><p>Sim, em 9: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch e Português (Brasil). Ele pergunta na primeira abertura, recomenda o idioma do seu Mac e você pode trocar quando quiser em Ajustes → Idioma, sem reiniciar.</p></details>
     <details class="reveal"><summary>Como atualizo o CloudFerry?</summary><p>Escolha <em>CloudFerry → Verificar Atualizações…</em> (também no menu da barra de menus e no ⌘K). Ele envia uma solicitação anônima ao GitHub e, se houver uma versão mais nova, mostra as novidades com um botão que abre a página de download. O CloudFerry nunca baixa nem instala nada sozinho. Há uma verificação automática semanal, desativada por padrão.</p></details>
     <details class="reveal"><summary>É grátis e seguro?</summary><p>O CloudFerry é grátis e de código aberto (MIT). Sem servidores, sem telemetria; o seu login do Google fica na sua configuração local do rclone e os arquivos vão direto entre o seu Mac e a sua nuvem. Verificar Atualizações envia uma solicitação anônima ao GitHub, só quando você pede ou se você ativar a verificação semanal.</p></details>
   </section>

@@ -76,7 +76,7 @@
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Cloud storage client / file transfer",
       "operatingSystem": "macOS 13 or later (Apple Silicon)",
-      "softwareVersion": "1.5.0",
+      "softwareVersion": "1.6.0",
       "url": "https://brendanc321.github.io/cloudferry-site/",
       "downloadUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
       "installUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
@@ -96,6 +96,8 @@
         "priceCurrency": "USD"
       },
       "featureList": [
+        "Available in 9 languages: English, Simplified and Traditional Chinese, Japanese, Korean, Spanish, French, German and Brazilian Portuguese",
+        "Right-click Move to… with a folder tree, a prompt before anything with the same name is replaced, and Command-Z undo",
         "Keeps fast connections full: dozens of Google Drive transfers in flight, even with thousands of small photos",
         "Multi-threaded downloads; folders download as folders, not split zip files",
         "No sync, no cache, no 'System Data': files stream directly between disk and Google Drive",
@@ -262,6 +264,14 @@
         },
         {
           "@type": "Question",
+          "name": "Is CloudFerry available in my language?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in 9: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch and Português (Brasil). It asks on first launch, recommends your Mac’s language, and you can switch any time in Settings → Language without restarting."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do I update CloudFerry?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -318,7 +328,7 @@
   <!-- HERO -->
   <section class="hero hx" id="hero">
     <div class="hx-bg" aria-hidden="true"><div class="hx-glow" id="hxGlow"></div></div>
-    <p class="new14-wrap hx-in"><a class="new14" href="#accounts" data-i18n="hero.new"><span class="pill">New in 1.5</span>Two accounts, Shared drives, Organize, photo &amp; video viewer →</a></p>
+    <p class="new14-wrap hx-in"><a class="new14" href="https://github.com/brendanc321/CloudFerry/releases/tag/v1.6.0" data-i18n="hero.new"><span class="pill">New in 1.6</span>9 languages, Move to… with undo, upload naming →</a></p>
     <h1 class="hx-h1" id="main">
       <span class="hx-kicker" data-i18n="hero.kicker">Fast Google Drive client for Mac</span><span class="vh"> — </span>
       <span class="hx-l1" data-i18n="hero.line1">The Google Drive app</span>
@@ -654,7 +664,7 @@
   <!-- ACCOUNTS + SHARED DRIVES (1.5) -->
   <section class="split" id="accounts">
     <div class="split-text reveal">
-      <p data-i18n="accounts.p1" class="kicker">New in 1.5 · Accounts &amp; Shared drives</p>
+      <p data-i18n="accounts.p1" class="kicker">Accounts &amp; Shared drives</p>
       <h2 data-i18n="accounts.h21">Personal and work, side by side.</h2>
       <p data-i18n="accounts.p2">Two Google accounts usually means two browser profiles and a lot of signing out. In CloudFerry each account sits in the sidebar under its email, or a nickname you pick, with <b>My Drive</b>, its <b>Shared drives</b> and <b>Shared with me</b>.</p>
       <p data-i18n="accounts.p3"><b>Add Google account…</b> connects your company's Google Workspace next to your own. Back up a card straight into the team's Shared drive. The 750&nbsp;GB/day limit is still tracked per account.</p>
@@ -671,7 +681,7 @@
   <!-- ORGANIZE (1.5) -->
   <section class="split reverse" id="organize">
     <div class="split-text reveal">
-      <p data-i18n="organize.p1" class="kicker">New in 1.5 · Organize</p>
+      <p data-i18n="organize.p1" class="kicker">Organize</p>
       <h2 data-i18n="organize.h21">Find the gigabytes you forgot about.</h2>
       <p data-i18n="organize.p2">Years of backups leave the same clips in three folders, <code>.DS_Store</code> files everywhere and folders with nothing in them. One scan reads just the file list (no downloads) and shows you where the space went.</p>
       <p data-i18n="organize.p3">Then tidy up: keep one copy of each <b>duplicate</b> (matched by checksum), clear out <b>junk</b> and <b>empty folders</b>, review the <b>largest files</b>, <b>sort photos into date folders</b> or <b>batch-rename</b> a selection. Everything goes to the <b>Google Drive Trash first</b>, so nothing is lost by accident.</p>
@@ -687,7 +697,7 @@
 
   <!-- VIEWER (1.5) -->
   <section id="viewer">
-    <p data-i18n="viewer.p1" class="kicker reveal">New in 1.5 · Photo &amp; video viewer</p>
+    <p data-i18n="viewer.p1" class="kicker reveal">Photo &amp; video viewer</p>
     <h2 data-i18n="viewer.h21" class="reveal">Check the take before you download it.</h2>
     <p data-i18n="viewer.p2" class="lede left reveal">Press Space in Browse. Photos open instantly and load the original only when you zoom in, with camera, lens, aperture, shutter, ISO and location beside them. Videos stream straight from Drive: <b>J / K / L</b> to shuttle, arrow keys to step frame by frame, <b>I / O</b> to mark a range, <b>⌘E</b> to export just that clip and <b>⌘S</b> to save a frame.</p>
     <div class="mini-grid">
@@ -991,6 +1001,7 @@
     <details class="reveal"><summary data-i18n="faq.q16">Do I need a Google Cloud account or my own API key?</summary><p data-i18n="faq.p17">No. The first time you open CloudFerry, a short setup connects Google Drive. <em>Quick start</em> signs in with rclone's shared key in about a minute. For big or daily backups we recommend your own free Google key (about 5 minutes, once): the shared key is used by many apps at once, so Google throttles it. The app has a step-by-step checklist, and so does our <a href="setup-google.html">Google Drive setup guide</a>.</p></details>
     <details class="reveal"><summary data-i18n="faq.q17">When I upload into a friend's shared folder, whose storage does it use?</summary><p data-i18n="faq.p18">Files count against the storage of whoever uploads (owns) them — uploading into a friend's folder uses your storage, and vice versa.</p></details>
     <details class="reveal"><summary data-i18n="faq.q18">Does it work with Dropbox, OneDrive or S3?</summary><p data-i18n="faq.p19">Yes — it's a native Mac front-end for rclone, so it works with 70+ clouds and your existing rclone remotes. Google Drive is set up inside the app; for other clouds, CloudFerry opens rclone's own setup wizard in Terminal for you. Thumbnails, folder sizes and sharing are Google Drive specific.</p></details>
+    <details class="reveal"><summary data-i18n="faq.qlang">Is CloudFerry available in my language?</summary><p data-i18n="faq.plang">Yes, in 9: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch and Português (Brasil). It asks on first launch, recommends your Mac’s language, and you can switch any time in Settings → Language without restarting.</p></details>
     <details class="reveal"><summary data-i18n="faq.q19">How do I update CloudFerry?</summary><p data-i18n="faq.p20">Choose <em>CloudFerry → Check for Updates…</em> (also in the menu bar menu and ⌘K). It sends one anonymous request to GitHub and, if there's a newer version, shows what's new with a button that opens the download page. CloudFerry never downloads or installs anything by itself. A weekly automatic check is available and off by default.</p></details>
     <details class="reveal"><summary data-i18n="faq.q20">Is it free and safe?</summary><p data-i18n="faq.p21">Free and open source (MIT). No servers, no telemetry; your Google sign-in stays in your local rclone config and files go directly between your Mac and your cloud. Check for Updates sends one anonymous request to GitHub, only when you ask or if you turn on the weekly check.</p></details>
   </section>

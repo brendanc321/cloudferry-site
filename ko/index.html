@@ -77,7 +77,7 @@
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Cloud storage client / file transfer",
       "operatingSystem": "macOS 13 or later (Apple Silicon)",
-      "softwareVersion": "1.5.0",
+      "softwareVersion": "1.6.0",
       "url": "https://brendanc321.github.io/cloudferry-site/",
       "downloadUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
       "installUrl": "https://github.com/brendanc321/CloudFerry/releases/latest",
@@ -287,6 +287,14 @@
         },
         {
           "@type": "Question",
+          "name": "CloudFerry를 한국어로 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil) 9개 언어를 지원합니다. 처음 실행할 때 Mac 언어를 추천하며 고를 수 있고, 이후 설정 → 언어에서 재시작 없이 언제든 바꿀 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "CloudFerry는 어떻게 업데이트하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -343,7 +351,7 @@
   <!-- HERO -->
   <section class="hero hx" id="hero">
     <div class="hx-bg" aria-hidden="true"><div class="hx-glow" id="hxGlow"></div></div>
-    <p class="new14-wrap hx-in"><a class="new14" href="#accounts"><span class="pill">1.5 새 기능</span>두 개의 계정, 공유 드라이브, 정리, 사진 &amp; 비디오 뷰어 →</a></p>
+    <p class="new14-wrap hx-in"><a class="new14" href="https://github.com/brendanc321/CloudFerry/releases/tag/v1.6.0"><span class="pill">1.6 새 기능</span>9개 언어, 실행 취소되는 ‘다음으로 이동…’, 업로드 위치와 이름 규칙 →</a></p>
     <h1 class="hx-h1" id="main">
       <span class="hx-kicker">Mac용 빠른 Google Drive 클라이언트</span><span class="vh"> — </span>
       <span class="hx-l1">Mac에 어울리는</span>
@@ -678,7 +686,7 @@
   <!-- ACCOUNTS + SHARED DRIVES (1.5) -->
   <section class="split" id="accounts">
     <div class="split-text reveal">
-      <p class="kicker">1.5 새 기능 · 계정 &amp; 공유 드라이브</p>
+      <p class="kicker">계정 &amp; 공유 드라이브</p>
       <h2>개인 계정과 회사 계정을 나란히.</h2>
       <p>Google 계정이 두 개면 보통 브라우저 프로필도 두 개, 로그아웃도 수없이 해야 하죠. CloudFerry에서는 각 계정이 이메일 또는 직접 정한 별명 아래 사이드바에 자리 잡고, <b>내 드라이브</b>, <b>공유 드라이브</b>, <b>공유 문서함</b>을 함께 보여 줘요.</p>
       <p><b>Google 계정 추가…</b>로 회사의 Google Workspace를 개인 계정 옆에 연결하세요. 카드를 팀 공유 드라이브로 바로 백업할 수도 있어요. 하루 750&nbsp;GB 한도는 계정별로 따로 계산돼요.</p>
@@ -695,7 +703,7 @@
   <!-- ORGANIZE (1.5) -->
   <section class="split reverse" id="organize">
     <div class="split-text reveal">
-      <p class="kicker">1.5 새 기능 · 정리</p>
+      <p class="kicker">정리</p>
       <h2>잊고 있던 기가바이트를 찾아 드려요.</h2>
       <p>몇 년 치 백업이 쌓이면 같은 클립이 폴더 세 곳에 있고, <code>.DS_Store</code> 파일이 여기저기 있고, 텅 빈 폴더도 생기죠. 스캔 한 번이면 파일 목록만 읽어서(다운로드 없음) 공간이 어디에 쓰였는지 보여 줘요.</p>
       <p>그다음 정리하세요: <b>중복 파일</b>은 하나만 남기고(체크섬으로 비교), <b>정크</b>와 <b>빈 폴더</b>를 치우고, <b>가장 큰 파일</b>을 검토하고, <b>사진을 날짜 폴더로 정리</b>하거나 선택한 항목의 <b>이름을 일괄 변경</b>하세요. 모든 항목은 <b>먼저 Google Drive 휴지통으로</b> 가니 실수로 잃어버릴 일이 없어요.</p>
@@ -711,7 +719,7 @@
 
   <!-- VIEWER (1.5) -->
   <section id="viewer">
-    <p class="kicker reveal">1.5 새 기능 · 사진 &amp; 비디오 뷰어</p>
+    <p class="kicker reveal">사진 &amp; 비디오 뷰어</p>
     <h2 class="reveal">다운로드하기 전에 테이크를 확인하세요.</h2>
     <p class="lede left reveal">탐색에서 스페이스 바를 누르세요. 사진은 즉시 열리고 확대할 때만 원본을 불러오며, 옆에 카메라, 렌즈, 조리개, 셔터, ISO, 위치가 표시돼요. 비디오는 Drive에서 바로 스트리밍돼요: <b>J / K / L</b>로 셔틀, 화살표 키로 프레임 단위 이동, <b>I / O</b>로 구간 지정, <b>⌘E</b>로 그 클립만 내보내고 <b>⌘S</b>로 프레임 저장.</p>
     <div class="mini-grid">
@@ -1015,6 +1023,7 @@
     <details class="reveal"><summary>Google Cloud 계정이나 개인 API 키가 필요한가요?</summary><p>아니요. CloudFerry를 처음 열면 짧은 설정으로 Google Drive를 연결해요. <em>빠른 시작</em>은 rclone의 공유 키로 약 1분 만에 로그인해요. 대용량 또는 매일 하는 백업에는 무료 개인 Google 키를 추천해요(약 5분, 한 번만): 공유 키는 여러 앱이 동시에 쓰기 때문에 Google이 속도를 제한해요. 앱에 단계별 체크리스트가 있고, <a href="../setup-google.html">Google Drive 설정 가이드</a>에도 있어요.</p></details>
     <details class="reveal"><summary>친구의 공유 폴더에 업로드하면 누구의 저장용량이 쓰이나요?</summary><p>Google Drive에서 파일은 업로드한(소유한) 사람의 저장용량으로 계산돼요 — 친구 폴더에 업로드하면 내 저장용량이 쓰이고, 그 반대도 마찬가지예요.</p></details>
     <details class="reveal"><summary>Dropbox, OneDrive, S3에서도 작동하나요?</summary><p>네 — CloudFerry는 rclone의 네이티브 Mac 프런트엔드라서 70개 이상의 클라우드와 기존 rclone 리모트에서 작동해요. Google Drive는 앱 안에서 설정하고, 다른 클라우드는 CloudFerry가 터미널에서 rclone 자체 설정 마법사를 열어 줘요. 썸네일, 폴더 크기, 공유는 Google Drive 전용 기능이에요.</p></details>
+    <details class="reveal"><summary>CloudFerry를 한국어로 쓸 수 있나요?</summary><p>네. English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil) 9개 언어를 지원합니다. 처음 실행할 때 Mac 언어를 추천하며 고를 수 있고, 이후 설정 → 언어에서 재시작 없이 언제든 바꿀 수 있습니다.</p></details>
     <details class="reveal"><summary>CloudFerry는 어떻게 업데이트하나요?</summary><p><em>CloudFerry → 업데이트 확인…</em>을 선택하세요(메뉴 막대 메뉴와 ⌘K에도 있어요). GitHub에 익명 요청을 한 번 보내고, 새 버전이 있으면 새로운 기능과 다운로드 페이지를 여는 버튼을 보여 줘요. CloudFerry는 스스로 아무것도 다운로드하거나 설치하지 않아요. 매주 자동 확인 기능이 있으며 기본적으로 꺼져 있어요.</p></details>
     <details class="reveal"><summary>무료이고 안전한가요?</summary><p>CloudFerry는 무료 오픈 소스(MIT)예요. 서버도 원격 측정도 없고, Google 로그인 정보는 로컬 rclone 설정에 남으며, 파일은 Mac과 클라우드 사이를 바로 오가요. 업데이트 확인은 직접 요청할 때나 매주 확인을 켰을 때만 GitHub에 익명 요청을 한 번 보내요.</p></details>
   </section>
