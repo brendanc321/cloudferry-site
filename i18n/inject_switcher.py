@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add (or refresh) the CloudFerry language switcher in the nav of other pages (guide pages etc.).
+"""Add (or refresh) the Gigaferry language switcher in the nav of other pages (guide pages etc.).
 
   python3 i18n/inject_switcher.py              all *.html in the site root (except index.html, privacy.html and
                                                the google<hex>.html verification file) and hand-written pages inside language folders

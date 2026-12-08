@@ -8,10 +8,10 @@
   "Values are HTML fragments. Keep every tag and attribute exactly (<b>, <a href=\"…\">, <code>, <span class=\"…\">, <i class=\"…\"></i>, <span id=\"vcount\">0</span>); translate only the text between tags. You may move a tag within the sentence.",
   "Keep entities such as &amp; and &nbsp; (or write the character itself). Do not add new links: hrefs are fixed by the build.",
   "Keep placeholders {n} and {x} exactly once each.",
-  "Do not translate: CloudFerry, Google Drive (product name; you may add the local name once in meta.title/meta.description, e.g. zh 谷歌云端硬盘), rclone, GitHub, Mac, macOS, Apple Silicon, MIT, file names, folder names inside <code>, keyboard shortcuts (⌘E, J/K/L, I/O), units (GB, TB, MB/s, Mbps, MiB), Card 2, Cam A, A001.",
+  "Do not translate: Gigaferry, Google Drive (product name; you may add the local name once in meta.title/meta.description, e.g. zh 谷歌云端硬盘), rclone, GitHub, Mac, macOS, Apple Silicon, MIT, file names, folder names inside <code>, keyboard shortcuts (⌘E, J/K/L, I/O), units (GB, TB, MB/s, Mbps, MiB), Card 2, Cam A, A001.",
   "Use Apple's and Google's OFFICIAL localized UI names for your language: Finder, Quick Look, System Settings → Storage, Privacy & Security → Open Anyway, Dock, menu bar; My Drive, Shared drives, Shared with me, Google Drive for desktop, Google Docs/Sheets/Slides, Trash.",
-  "CloudFerry's own UI names (Browse, Organize, Back up cards, Choose…, Whole card, Speed test, Check for Updates…, Add Google account…, Quick start): the app is only English/Simplified Chinese, so translate them descriptively and consistently; the Simplified Chinese file uses the app's real Chinese labels (浏览网盘, 整理网盘, 备份储存卡, 挑选…).",
-  "Voice: confident, concrete, lived-in, never exaggerated. Lead with the everyday pain. 'Best' is attitude in the slogan only, never a measured claim. Never call CloudFerry an 'agent' or 'AI'. Never say it replaces Google entirely: Docs/Sheets/Slides still open in the browser, offline sync is Drive for desktop's job.",
+  "Gigaferry's own UI names (Browse, Organize, Back up cards, Choose…, Whole card, Speed test, Check for Updates…, Add Google account…, Quick start): the app is only English/Simplified Chinese, so translate them descriptively and consistently; the Simplified Chinese file uses the app's real Chinese labels (浏览网盘, 整理网盘, 备份储存卡, 挑选…).",
+  "Voice: confident, concrete, lived-in, never exaggerated. Lead with the everyday pain. 'Best' is attitude in the slogan only, never a measured claim. Never call Gigaferry an 'agent' or 'AI'. Never say it replaces Google entirely: Docs/Sheets/Slides still open in the browser, offline sync is Drive for desktop's job.",
   "Honesty lines must survive translation: 'illustration' labels; Google Drive uploads each single file over one connection; 'safe to format' only after a whole-card check; the app is not notarized.",
   "Keep it short: hero lines, tile titles and chips are space-limited (see per-key notes). German/French may run ~30% longer: prefer shorter wording over hyphenated monsters."
  ],
@@ -49,7 +49,7 @@
  },
  "keys": {
   "meta.title": "Browser tab + search result title.",
-  "hero.new": "Small 'what's new' chip; keep the <span class=\"pill\"> label very short (e.g. 'New in 1.5').",
+  "hero.new": "Small 'what's new' chip; keep the <span class=\"pill\"> label very short (e.g. 'New').",
   "hero.sub": "Subheadline under the slogan; the <b> part is the punchline.",
   "hero.cta": "Primary button: download the free Mac app.",
   "hero.jobsLabel": "Tiny mono label before the rotating example, like 'JOB 01/07'. 1 short word.",

@@ -1,4 +1,4 @@
-// CloudFerry language switcher (nav globe menu) + a dismissible "view in your language" hint.
+// Gigaferry language switcher (nav globe menu) + a dismissible "view in your language" hint.
 // No automatic redirects: crawlers and visitors always get the page they asked for.
 (() => {
   const sw = document.querySelector('.lsw'); if (!sw) return;

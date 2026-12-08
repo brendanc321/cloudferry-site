@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CloudFerry site i18n: build translated homepages from the English index.html.
+"""Gigaferry site i18n: build translated homepages from the English index.html.
 
 The English index.html is the source of truth. Translatable content is marked in it:
   data-i18n="key"                  the element's inner HTML is replaced by the translation

@@ -1,4 +1,4 @@
-// CloudFerry homepage: ferry-lanes simulator, rotating "jobs" line, "What it does" tabs, cursor glow.
+// Gigaferry homepage: ferry-lanes simulator, rotating "jobs" line, "What it does" tabs, cursor glow.
 // Vanilla JS. Everything pauses off-screen and settles to a static frame under prefers-reduced-motion.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

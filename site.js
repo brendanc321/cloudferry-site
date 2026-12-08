@@ -1,4 +1,4 @@
-// CloudFerry site: scroll reveals + small illustrative demos (no libraries)
+// Gigaferry site: scroll reveals + small illustrative demos (no libraries)
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -183,7 +183,7 @@
     const F = (k, d, n) => S(k, d).replace('{n}', n);
     return { preset, settings: [F('s.transfers', 'Transfers {n}', transfers), F('s.checkers', 'Checkers {n}', checkers), F('s.chunk', 'Chunk {n} MiB', chunk), F('s.ram', '≈ {n} GB RAM', ramGB.toFixed(ramGB < 1 ? 2 : 1))],
       est: [
-        [S('e.up', 'Upload speed with CloudFerry'), `≈ ${Math.round(estUp)} Mbps (${MBps(estUp)} MB/s)`],
+        [S('e.up', 'Upload speed with Gigaferry'), `≈ ${Math.round(estUp)} Mbps (${MBps(estUp)} MB/s)`],
         [S('e.down', 'Download speed'), `≈ ${Math.round(estDown)} Mbps (${MBps(estDown)} MB/s)`],
         [S('e.card', 'Back up a 256 GB card'), '≈ ' + t(256, estUp)],
         [S('e.folder', 'Download a 100 GB shared folder'), '≈ ' + t(100, estDown)],
@@ -199,12 +199,12 @@
     $('vSingle').textContent = Math.round(r.singleUp) + ' Mbps'; $('vMulti').textContent = Math.round(r.up) + ' Mbps';
     requestAnimationFrame(() => { $('bSingle').style.width = (r.singleUp / max * 100) + '%'; $('bMulti').style.width = (r.up / max * 100) + '%'; });
     const k = r.up / Math.max(r.singleUp, 0.1);
-    $('rMult').innerHTML = k >= 1.3 ? S('m.faster', 'Parallel uploads were <b>{x}× faster</b> on your connection.').replace('{x}', k.toFixed(1)) : S('m.saturated', 'Your line is already saturated by one connection — CloudFerry will keep it that way.');
+    $('rMult').innerHTML = k >= 1.3 ? S('m.faster', 'Parallel uploads were <b>{x}× faster</b> on your connection.').replace('{x}', k.toFixed(1)) : S('m.saturated', 'Your line is already saturated by one connection — Gigaferry will keep it that way.');
     const a = advise(r);
     $('rPreset').textContent = a.preset;
     $('rSettings').innerHTML = a.settings.map((x) => `<li>${x}</li>`).join('');
     $('rEst').innerHTML = a.est.map(([k2, v]) => `<li><span>${k2}</span><b>${v}</b></li>`).join('');
-    $('rNote').textContent = a.note + ' ' + S('note', 'Estimates are based on your connection to Cloudflare’s servers; real Google Drive speed also depends on Google and your disk, and browsers often under-read very fast uploads. CloudFerry’s built-in Speed test measures your real Drive speed.');
+    $('rNote').textContent = a.note + ' ' + S('note', 'Estimates are based on your connection to Cloudflare’s servers; real Google Drive speed also depends on Google and your disk, and browsers often under-read very fast uploads. Gigaferry’s built-in Speed test measures your real Drive speed.');
   }
 
   go.addEventListener('click', async () => {
@@ -246,7 +246,7 @@
     d += ` L${x + 4} ${y(burst)} L${x + 8} ${y(burst * (0.6 + rnd() * 0.3))} L${x + 12} ${y(0.04 + rnd() * 0.12)}`;
   }
   jag.setAttribute('d', d);
-  // CloudFerry: ramps up, then stays near the top
+  // Gigaferry: ramps up, then stays near the top
   let f = `M0 ${y(0.05)} C 30 ${y(0.05)}, 40 ${y(0.9)}, 70 ${y(0.9)}`;
   for (let x = 80; x <= W; x += 20) f += ` L${x} ${y(0.88 + rnd() * 0.07)}`;
   flat.setAttribute('d', f);
